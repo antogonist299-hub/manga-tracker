@@ -4136,6 +4136,240 @@
             opacity: 1;
             transform: translate(-50%, 0);
         }
+
+        /* Поле ціни з підписом валюти */
+        .price-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .price-input-wrap .modal-input {
+            width: 100%;
+            padding-right: 52px;
+        }
+        
+        .price-currency-suffix {
+            position: absolute;
+            right: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-gray);
+            pointer-events: none;
+        }
+        
+        /* Блок «Бюджет колекції» у Кабінеті */
+        .budget-hero-box {
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(107, 208, 38, 0.14) 0%, #171717 70%);
+            border: 1px solid rgba(107, 208, 38, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        
+        .budget-hero-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        
+        .budget-hero-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-white);
+            line-height: 1.1;
+        }
+        
+        .budget-hero-value span {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+        
+        .budget-hero-sub {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+        
+        .budget-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .budget-mini-card {
+            background: #1a1a1a;
+            border: 1px solid #282828;
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+        
+        .budget-mini-label {
+            font-size: 11px;
+            color: var(--text-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .budget-mini-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .budget-mini-val.accent {
+            color: var(--accent-green);
+        }
+        
+        .budget-tobuy-box {
+            background: linear-gradient(135deg, rgba(245, 185, 66, 0.1) 0%, #1a1a1a 68%);
+            border: 1px solid rgba(245, 185, 66, 0.32);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .budget-tobuy-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .budget-tobuy-left {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        
+        .budget-tobuy-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f5b942;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .budget-tobuy-sub {
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+        
+        .budget-tobuy-sum {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-white);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .budget-breakdown-toggle {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid #323232;
+            color: var(--text-white);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: border-color 0.18s;
+        }
+        
+        .budget-breakdown-toggle:hover {
+            border-color: #f5b942;
+        }
+        
+        .budget-breakdown-list {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .budget-breakdown-list.open {
+            display: flex;
+        }
+        
+        .budget-breakdown-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 9px;
+            background: rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+        
+        .budget-breakdown-row:hover {
+            background: rgba(245, 185, 66, 0.12);
+        }
+        
+        .budget-breakdown-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+        
+        .budget-breakdown-right {
+            font-size: 12px;
+            font-weight: 700;
+            color: #f5b942;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .budget-breakdown-right span {
+            font-weight: 500;
+            color: var(--text-gray);
+            margin-right: 6px;
+        }
+        
+        .budget-planned-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 11px;
+            border-radius: 10px;
+            background: #171717;
+            border: 1px solid #262626;
+        }
+        
+        .budget-planned-note strong {
+            color: var(--text-white);
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
@@ -4381,6 +4615,15 @@
                    <i class="ph ph-caret-right wrapped-launch-arrow"></i>
                </div>
 
+               <!-- Бюджет колекції -->
+               <div class="analytics-card" id="profileBudgetSection">
+                   <div class="analytics-title">
+                       <span>Бюджет колекції</span>
+                       <span class="collection-meta-badge" id="budgetHeaderBadge" style="display: none;"></span>
+                   </div>
+                   <div id="budgetContentWrap"></div>
+               </div>
+
                <!-- Трекер збору серій («Що докупити») -->
                <div class="analytics-card" id="profileCollectionSection">
                    <div class="analytics-title">
@@ -4521,6 +4764,19 @@
                         </div>
                     </div>
 
+                    <div class="detail-row" id="detailPriceRow">
+                        <div class="review-header">
+                            <span class="detail-row-title">Ціна видання</span>
+                            <span class="save-status" id="priceSaveStatus">Збережено ✓</span>
+                        </div>
+                        <div class="price-input-wrap">
+                            <input type="number" id="detailPriceInput" class="modal-input" min="0" step="any" inputmode="decimal" placeholder="Вказати ціну..." oninput="handleDetailPriceInput()" onblur="saveBookPrice()" onkeydown="if (event.key === 'Enter') { this.blur(); }">
+                            <span class="price-currency-suffix">грн</span>
+                        </div>
+                        <button type="button" class="author-series-btn" id="applyPriceSeriesBtn" style="display: none;" onclick="applyPriceToWholeSeries()">
+                            <i class="ph ph-stack"></i> Застосувати ціну до всієї серії
+                        </button>
+                    </div>
                     
                     <div class="detail-row" id="detailProgressRow" style="display: none;">
                         <div class="review-header">
@@ -4674,6 +4930,13 @@
                         <div class="pill-group" id="formatGroup">
                             <button type="button" class="pill-btn active" onclick="selectPill('format', 'paper')">Папір</button>
                             <button type="button" class="pill-btn" onclick="selectPill('format', 'web')">Веб</button>
+                        </div>
+                        <div class="form-group" id="addPriceGroup">
+                            <label>Ціна <span style="color: var(--text-gray); font-size: 12px;">(необов'язково, для паперу)</span></label>
+                            <div class="price-input-wrap">
+                                <input type="number" id="addPriceInput" class="modal-input" min="0" step="any" inputmode="decimal" placeholder="Наприклад: 250">
+                                <span class="price-currency-suffix">грн</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -5431,6 +5694,8 @@
             const itemFormat = formatSource ? formatSource.format : 'paper';
             const authorSource = currentSeriesVolumes.find(v => v.author && v.author.trim());
             const itemAuthor = authorSource ? authorSource.author.trim() : null;
+            const priceSource = currentSeriesVolumes.find(v => parseFloat(v.price) > 0);
+            const itemPrice = (itemFormat === 'paper' && priceSource) ? parseFloat(priceSource.price) : null;
             
             const targetStatus = ['reading', 'read', 'unread', 'planned'].includes(currentActiveTab)
                 ? currentActiveTab
@@ -5442,6 +5707,7 @@
                 author: itemAuthor,
                 item_type: itemType,
                 format: itemFormat,
+                price: itemPrice,
                 status: targetStatus,
                 cover_url: finalCoverUrl,
                 series_id: currentSeriesId
@@ -5716,6 +5982,7 @@
         renderDetailAuthorField(book);
         renderDetailShelves(book);
         renderDetailFormatPills(book.format || 'paper');
+        renderDetailPriceField(book);
         const finRow = document.getElementById('detailFinishedRow');
         const finInput = document.getElementById('detailFinishedAt');
         if (finRow) finRow.style.display = book.status === 'read' ? 'flex' : 'none';
@@ -5913,6 +6180,8 @@
         document.getElementById('addTitle').value = '';
         const authEl = document.getElementById('addAuthorInput');
         if (authEl) authEl.value = '';
+        const priceEl = document.getElementById('addPriceInput');
+        if (priceEl) priceEl.value = '';
         newItemData.existingCoverUrl = '';
         newItemData.coverFile = null;
         document.getElementById('coverGalleryInputDisplay').value = 'Обрати зображення...';
@@ -5947,6 +6216,8 @@
         selectPill('type', book.item_type);
         selectPill('status', book.status);
         selectPill('format', book.format || 'paper');
+        const priceEl = document.getElementById('addPriceInput');
+        if (priceEl) priceEl.value = (book.price !== null && book.price !== undefined) ? book.price : '';
         
         if (book.cover_url && book.cover_url.startsWith('http')) {
             selectPill('cover', 'link');
@@ -5981,6 +6252,10 @@
         if (group === 'cover') {
             document.getElementById('coverGalleryWrapper').style.display = value === 'gallery' ? 'flex' : 'none';
             document.getElementById('coverLinkWrapper').style.display = value === 'link' ? 'flex' : 'none';
+        }
+        if (group === 'format') {
+            const priceGroup = document.getElementById('addPriceGroup');
+            if (priceGroup) priceGroup.style.display = value === 'paper' ? '' : 'none';
         }
     }
 
@@ -6032,11 +6307,15 @@
             }
             
             const authorVal = (document.getElementById('addAuthorInput')?.value || '').trim() || null;
+            const priceVal = (newItemData.format || 'paper') === 'paper'
+                ? parsePriceValue(document.getElementById('addPriceInput')?.value)
+                : null;
             const dbData = {
                 title: title,
                 author: authorVal,
                 item_type: newItemData.type,
                 format: newItemData.format || 'paper',
+                price: priceVal,
                 status: newItemData.status,
                 cover_url: finalCoverUrl,
                 series_id: finalSeriesId
@@ -6682,6 +6961,7 @@
         renderCollectionTracker(diaryAllItems);
         renderAuthorsStats(diaryAllItems);
         renderProfileShelves(diaryAllItems);
+        renderBudgetStats(diaryAllItems);
 
         try {
             const { data: { session } } = await supaClient.auth.getSession();
@@ -6927,6 +7207,8 @@
 
     async function updateBookFormat(newFormat) {
         renderDetailFormatPills(newFormat);
+        const priceRow = document.getElementById('detailPriceRow');
+        if (priceRow) priceRow.style.display = newFormat === 'paper' ? 'flex' : 'none';
         const book = loadedItems.find(b => b.id === currentBookId);
         if (book) book.format = newFormat;
 
@@ -11365,6 +11647,341 @@
         const bd = document.getElementById('bulkAuthorDropdown');
         if (bd) bd.style.display = 'none';
     });
+
+    // --- Бюджет колекції (вартість паперових томів) ---
+    let budgetItemsCache = [];
+    let budgetBreakdownOpen = false;
+    let priceSaveTimer = null;
+
+    function parsePriceValue(raw) {
+        if (raw === null || raw === undefined) return null;
+        const cleaned = String(raw).trim().replace(',', '.');
+        if (!cleaned) return null;
+        const num = parseFloat(cleaned);
+        if (isNaN(num) || num < 0) return null;
+        return Math.round(num * 100) / 100;
+    }
+
+    function formatUAH(amount) {
+        const rounded = Math.round(Number(amount) || 0);
+        return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' грн';
+    }
+
+    function budgetEscapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function renderDetailPriceField(book) {
+        const row = document.getElementById('detailPriceRow');
+        const input = document.getElementById('detailPriceInput');
+        const statusEl = document.getElementById('priceSaveStatus');
+        const seriesBtn = document.getElementById('applyPriceSeriesBtn');
+        if (!row || !input) return;
+
+        const isPaper = (book.format || 'paper') !== 'web';
+        row.style.display = isPaper ? 'flex' : 'none';
+        input.value = (book.price !== null && book.price !== undefined) ? book.price : '';
+
+        if (statusEl) statusEl.classList.remove('visible');
+        if (seriesBtn) {
+            seriesBtn.style.display = book.series_id ? 'inline-flex' : 'none';
+            seriesBtn.disabled = false;
+            seriesBtn.innerHTML = '<i class="ph ph-stack"></i> Застосувати ціну до всієї серії';
+        }
+    }
+
+    function handleDetailPriceInput() {
+        const statusEl = document.getElementById('priceSaveStatus');
+        if (statusEl) statusEl.classList.remove('visible');
+
+        if (priceSaveTimer) clearTimeout(priceSaveTimer);
+        priceSaveTimer = setTimeout(() => {
+            saveBookPrice();
+        }, 900);
+    }
+
+    async function saveBookPrice() {
+        if (priceSaveTimer) {
+            clearTimeout(priceSaveTimer);
+            priceSaveTimer = null;
+        }
+        const book = loadedItems.find(b => b.id === currentBookId);
+        const input = document.getElementById('detailPriceInput');
+        if (!book || !input) return;
+
+        const newPrice = parsePriceValue(input.value);
+        const prevPrice = parsePriceValue(book.price);
+        if (newPrice === prevPrice) return;
+
+        book.price = newPrice;
+        if (typeof diaryAllItems !== 'undefined' && Array.isArray(diaryAllItems)) {
+            const cached = diaryAllItems.find(b => String(b.id) === String(book.id));
+            if (cached) cached.price = newPrice;
+        }
+
+        const { error } = await supaClient
+            .from('reading_items')
+            .update({ price: newPrice })
+            .eq('id', book.id);
+
+        if (error) {
+            alert('Помилка збереження ціни: ' + error.message);
+            return;
+        }
+
+        const statusEl = document.getElementById('priceSaveStatus');
+        if (statusEl) {
+            statusEl.classList.add('visible');
+            setTimeout(() => statusEl.classList.remove('visible'), 1800);
+        }
+    }
+
+    async function applyPriceToWholeSeries() {
+        const book = loadedItems.find(b => b.id === currentBookId);
+        const input = document.getElementById('detailPriceInput');
+        const btn = document.getElementById('applyPriceSeriesBtn');
+        if (!book || !book.series_id || !input || !btn) return;
+
+        const priceVal = parsePriceValue(input.value);
+        if (priceVal === null) {
+            input.focus();
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph ph-spinner"></i> Оновлення...';
+
+        const { error } = await supaClient
+            .from('reading_items')
+            .update({ price: priceVal })
+            .eq('series_id', book.series_id)
+            .or('format.is.null,format.neq.web');
+
+        if (error) {
+            alert('Помилка оновлення серії: ' + error.message);
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ph ph-stack"></i> Застосувати ціну до всієї серії';
+            return;
+        }
+
+        const syncPool = (arr) => {
+            if (!Array.isArray(arr)) return;
+            arr.forEach(item => {
+                if (item.series_id === book.series_id && (item.format || 'paper') !== 'web') {
+                    item.price = priceVal;
+                }
+            });
+        };
+        syncPool(loadedItems);
+        if (typeof diaryAllItems !== 'undefined') syncPool(diaryAllItems);
+
+        btn.innerHTML = '<i class="ph ph-check"></i> Оновлено для всієї серії!';
+        setTimeout(() => {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ph ph-stack"></i> Застосувати ціну до всієї серії';
+        }, 2000);
+    }
+
+    function toggleBudgetBreakdown() {
+        budgetBreakdownOpen = !budgetBreakdownOpen;
+        const list = document.getElementById('budgetBreakdownList');
+        const btn = document.getElementById('budgetBreakdownBtn');
+        if (list) list.classList.toggle('open', budgetBreakdownOpen);
+        if (btn) {
+            btn.innerHTML = budgetBreakdownOpen
+                ? '<i class="ph ph-caret-up"></i> Сховати розбивку'
+                : '<i class="ph ph-caret-down"></i> Розбивка по серіях';
+        }
+    }
+
+    async function renderBudgetStats(items) {
+        budgetItemsCache = Array.isArray(items) ? items : [];
+
+        if (typeof allSeries !== 'undefined' && allSeries.length === 0) {
+            try {
+                const { data: { session } } = await supaClient.auth.getSession();
+                if (session) {
+                    const { data } = await supaClient
+                        .from('series')
+                        .select('*')
+                        .eq('user_id', session.user.id);
+                    if (Array.isArray(data)) {
+                        allSeries.splice(0, allSeries.length, ...data);
+                    }
+                }
+            } catch (e) {}
+        }
+
+        renderBudgetStatsUI();
+    }
+
+    function renderBudgetStatsUI() {
+        const wrap = document.getElementById('budgetContentWrap');
+        const badge = document.getElementById('budgetHeaderBadge');
+        if (!wrap) return;
+
+        const isPaper = item => (item.format || 'paper') !== 'web';
+        const isOwned = item => item.status === 'read' || item.status === 'unread' || item.status === 'reading';
+
+        const ownedPaper = budgetItemsCache.filter(item => isPaper(item) && isOwned(item));
+        const pricedOwned = ownedPaper.filter(item => parsePriceValue(item.price) > 0);
+        const plannedPriced = budgetItemsCache.filter(item =>
+            isPaper(item) && item.status === 'planned' && parsePriceValue(item.price) > 0
+        );
+
+        if (pricedOwned.length === 0 && plannedPriced.length === 0) {
+            if (badge) badge.style.display = 'none';
+            wrap.innerHTML = '<p style="color: var(--text-gray); font-size: 13px; margin: 0;">Вкажи ціну для паперових томів на сторінці твору (або одразу для всієї серії) — і тут зʼявиться вартість колекції, витрати за період та прогноз на докупівлю.</p>';
+            return;
+        }
+
+        const totalValue = pricedOwned.reduce((sum, i) => sum + parsePriceValue(i.price), 0);
+        const avgPrice = pricedOwned.length > 0 ? (totalValue / pricedOwned.length) : 0;
+
+        // Витрати за поточний місяць і рік (за датою додавання created_at)
+        const now = new Date();
+        const curYear = now.getFullYear();
+        const curMonth = now.getMonth();
+
+        let yearSpent = 0;
+        let monthSpent = 0;
+        pricedOwned.forEach(item => {
+            const p = parsePriceValue(item.price);
+            if (!item.created_at) return;
+            const d = new Date(item.created_at);
+            if (isNaN(d.getTime())) return;
+            if (d.getFullYear() === curYear) {
+                yearSpent += p;
+                if (d.getMonth() === curMonth) monthSpent += p;
+            }
+        });
+
+        if (badge) {
+            badge.innerText = `${pricedOwned.length} / ${ownedPaper.length} з ціною`;
+            badge.style.display = 'inline-block';
+        }
+
+        // Орієнтовна сума, щоб закрити неповні паперові серії з «Що докупити»
+        const seriesList = (typeof allSeries !== 'undefined' && Array.isArray(allSeries)) ? allSeries : [];
+        const bySeries = new Map();
+        budgetItemsCache.forEach(item => {
+            if (!item.series_id) return;
+            if (!bySeries.has(item.series_id)) bySeries.set(item.series_id, []);
+            bySeries.get(item.series_id).push(item);
+        });
+
+        const toBuyBreakdown = [];
+        let totalToBuySum = 0;
+        let totalToBuyMissing = 0;
+
+        seriesList.forEach(series => {
+            const totalVols = parseInt(series.total_volumes, 10) || 0;
+            if (totalVols <= 0) return;
+
+            const vols = bySeries.get(series.id) || [];
+            if (vols.length === 0) return;
+            if (vols.every(v => !isPaper(v))) return; // Пропускаємо суто веб-серії
+
+            const ownedCount = vols.filter(isOwned).length;
+            if (ownedCount >= totalVols) return;
+
+            const missing = totalVols - ownedCount;
+            const seriesPriced = vols.filter(v => isPaper(v) && parsePriceValue(v.price) > 0);
+            const seriesUnitPrice = seriesPriced.length > 0
+                ? (seriesPriced.reduce((s, v) => s + parsePriceValue(v.price), 0) / seriesPriced.length)
+                : avgPrice;
+
+            const estCost = missing * seriesUnitPrice;
+            if (estCost > 0) {
+                totalToBuySum += estCost;
+                totalToBuyMissing += missing;
+                toBuyBreakdown.push({
+                    seriesId: series.id,
+                    title: series.title,
+                    missing,
+                    estCost,
+                    unitPrice: seriesUnitPrice,
+                    fromSeries: seriesPriced.length > 0
+                });
+            }
+        });
+
+        toBuyBreakdown.sort((a, b) => b.estCost - a.estCost);
+
+        const monthNamesShort = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+        const curMonthLabel = monthNamesShort[curMonth] || 'Місяць';
+
+        const mainNumFormatted = Math.round(totalValue).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+        let html = `
+            <div class="budget-hero-box">
+                <span class="budget-hero-label">Загальна вартість колекції</span>
+                <div class="budget-hero-value">${mainNumFormatted} <span>грн</span></div>
+                <span class="budget-hero-sub">Пораховано за ${pricedOwned.length} з ${ownedPaper.length} паперових творів</span>
+            </div>
+
+            <div class="budget-stats-grid">
+                <div class="budget-mini-card">
+                    <span class="budget-mini-label">${curMonthLabel}</span>
+                    <span class="budget-mini-val accent">${formatUAH(monthSpent)}</span>
+                </div>
+                <div class="budget-mini-card">
+                    <span class="budget-mini-label">За ${curYear} рік</span>
+                    <span class="budget-mini-val">${formatUAH(yearSpent)}</span>
+                </div>
+                <div class="budget-mini-card">
+                    <span class="budget-mini-label">Середня ціна</span>
+                    <span class="budget-mini-val">${avgPrice > 0 ? formatUAH(avgPrice) : '—'}</span>
+                </div>
+            </div>
+        `;
+
+        if (toBuyBreakdown.length > 0) {
+            const breakdownRows = toBuyBreakdown.map(row => `
+                <div class="budget-breakdown-row" onclick="openSeriesFromProfile('${row.seriesId}')">
+                    <span class="budget-breakdown-name">${budgetEscapeHtml(row.title)}</span>
+                    <span class="budget-breakdown-right">
+                        <span>ще ${row.missing} т.</span>≈ ${formatUAH(row.estCost)}
+                    </span>
+                </div>
+            `).join('');
+
+            html += `
+                <div class="budget-tobuy-box">
+                    <div class="budget-tobuy-top">
+                        <div class="budget-tobuy-left">
+                            <span class="budget-tobuy-title"><i class="ph-fill ph-shopping-cart"></i> Щоб закрити серії</span>
+                            <span class="budget-tobuy-sub">${toBuyBreakdown.length} серій • ще ${totalToBuyMissing} томів (орієнтовно)</span>
+                        </div>
+                        <span class="budget-tobuy-sum">≈ ${formatUAH(totalToBuySum)}</span>
+                    </div>
+                    <button type="button" class="budget-breakdown-toggle" id="budgetBreakdownBtn" onclick="toggleBudgetBreakdown()">
+                        <i class="ph ${budgetBreakdownOpen ? 'ph-caret-up' : 'ph-caret-down'}"></i>
+                        ${budgetBreakdownOpen ? 'Сховати розбивку' : 'Розбивка по серіях'}
+                    </button>
+                    <div class="budget-breakdown-list ${budgetBreakdownOpen ? 'open' : ''}" id="budgetBreakdownList">
+                        ${breakdownRows}
+                    </div>
+                </div>
+            `;
+        }
+
+        if (plannedPriced.length > 0) {
+            const plannedSum = plannedPriced.reduce((s, i) => s + parsePriceValue(i.price), 0);
+            html += `
+                <div class="budget-planned-note">
+                    <span>У «В планах» (${plannedPriced.length} з ціною)</span>
+                    <strong>${formatUAH(plannedSum)}</strong>
+                </div>
+            `;
+        }
+
+        wrap.innerHTML = html;
+    }
 </script>
 </body>
 </html>
