@@ -3794,6 +3794,348 @@
         .shelf-picker-selected-count strong {
             color: var(--accent-green);
         }
+
+        /* Режим масового вибору (Мультивибір) */
+        .series-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        
+        .series-select-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #303030;
+            background: #1f1f1f;
+            color: var(--text-white);
+            font-size: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .series-select-btn:hover,
+        .series-select-btn.active {
+            background: rgba(107, 208, 38, 0.16);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+        
+        .bulk-checkbox {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(14, 14, 14, 0.78);
+            border: 2px solid rgba(255, 255, 255, 0.72);
+            color: transparent;
+            font-size: 14px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            z-index: 6;
+            pointer-events: none;
+            transition: all 0.15s ease;
+        }
+        
+        body.bulk-select-active .bulk-checkbox {
+            display: flex;
+        }
+        
+        body.bulk-select-active .card .options-btn,
+        body.bulk-select-active .card .options-menu,
+        body.bulk-select-active .quick-add-card {
+            display: none !important;
+        }
+        
+        body.bulk-select-active .card .card-image-wrapper {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        
+        body.bulk-select-active .card.bulk-selected .card-image-wrapper {
+            box-shadow: 0 0 0 2.5px var(--accent-green);
+            transform: scale(0.97);
+        }
+        
+        body.bulk-select-active .card.bulk-selected .bulk-checkbox {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #0e0e0e;
+        }
+        
+        body.bulk-select-active .card.bulk-partial .card-image-wrapper {
+            box-shadow: 0 0 0 2px rgba(107, 208, 38, 0.55);
+        }
+        
+        body.bulk-select-active .card.bulk-partial .bulk-checkbox {
+            background: rgba(107, 208, 38, 0.35);
+            border-color: var(--accent-green);
+            color: #fff;
+        }
+        
+        body.bulk-select-active #trackerScreen,
+        body.bulk-select-active #seriesDetailScreen {
+            padding-bottom: 155px;
+        }
+        
+        /* Нижня плаваюча панель дій */
+        .bulk-action-bar {
+            position: fixed;
+            left: 50%;
+            bottom: 14px;
+            transform: translate(-50%, 140%);
+            width: calc(100% - 24px);
+            max-width: 480px;
+            background: rgba(24, 24, 24, 0.96);
+            border: 1px solid rgba(107, 208, 38, 0.35);
+            border-radius: 20px;
+            padding: 12px 14px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1950;
+            box-sizing: border-box;
+            pointer-events: none;
+            opacity: 0;
+            transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+        }
+        
+        .bulk-action-bar.visible {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .bulk-bar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        
+        .bulk-count-pill {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+        
+        .bulk-count-pill strong {
+            color: var(--accent-green);
+        }
+        
+        .bulk-bar-top-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .bulk-select-all-btn {
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid #343434;
+            background: #232323;
+            color: var(--text-white);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.18s, color 0.18s;
+        }
+        
+        .bulk-select-all-btn:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+        
+        .bulk-close-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;            
+            border: none;
+            background: #262626;
+            color: var(--text-gray);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .bulk-close-btn:hover {
+            color: var(--text-white);
+            background: #333;
+        }
+        
+        .bulk-bar-actions {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 7px;
+        }
+        
+        .bulk-act-btn {
+            padding: 9px 4px;
+            border-radius: 12px;
+            border: 1px solid #303030;
+            background: #202020;
+            color: var(--text-white);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.18s ease;
+        }
+        
+        .bulk-act-btn i {
+            font-size: 18px;
+            color: var(--accent-green);
+        }
+        
+        .bulk-act-btn:hover:not(:disabled) {
+            background: rgba(107, 208, 38, 0.14);
+            border-color: var(--accent-green);
+        }
+        
+        .bulk-act-btn:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+        
+        /* Модалка вибору масової дії */
+        .bulk-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 2220;
+            box-sizing: border-box;
+        }
+        
+        .bulk-modal-card {
+            width: 100%;
+            max-width: 390px;
+            background: #181818;
+            border: 1px solid #2d2d2d;
+            border-radius: 22px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+            box-sizing: border-box;
+        }
+        
+        .bulk-modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .bulk-choice-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+        
+        .bulk-choice-btn {
+            padding: 14px 12px;
+            border-radius: 13px;
+            border: 1px solid #303030;
+            background: #212121;
+            color: var(--text-white);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.18s ease;
+        }
+        
+        .bulk-choice-btn i {
+            font-size: 18px;
+            color: var(--accent-green);
+        }
+        
+        .bulk-choice-btn:hover {
+            background: rgba(107, 208, 38, 0.14);
+            border-color: var(--accent-green);
+        }
+        
+        .bulk-shelf-mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #121212;
+            padding: 4px;
+            border-radius: 11px;
+            border: 1px solid #282828;
+        }
+        
+        .bulk-shelf-mode-btn {
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-gray);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        
+        .bulk-shelf-mode-btn.active {
+            background: rgba(107, 208, 38, 0.18);
+            color: var(--accent-green);
+        }
+        
+        .bulk-shelf-mode-btn.remove-mode.active {
+            background: rgba(229, 72, 77, 0.18);
+            color: #ff7b7b;
+        }
+        
+        .bulk-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 92px;
+            transform: translate(-50%, 16px);
+            background: #1e2a18;
+            border: 1px solid rgba(107, 208, 38, 0.55);
+            color: #dff8cd;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 999px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2400;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .bulk-toast.visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
@@ -3853,6 +4195,7 @@
                             <button type="button" class="filter-btn" onclick="setTypeFilter('МАНҐА', this)">Манґа</button>
                             <button type="button" class="filter-btn" onclick="setTypeFilter('КОМІКС', this)">Комікси</button>
                             <button type="button" class="format-filter-btn" id="formatFilterBtn" onclick="cycleFormatFilter()"><i class="ph ph-globe"></i> Формат</button>
+                            <button type="button" class="format-filter-btn" id="bulkToggleMainBtn" onclick="toggleBulkSelectMode('main')"><i class="ph ph-check-square-offset"></i> Обрати</button>
                         </div>
                         
                         <div class="sort-wrapper" onclick="event.stopPropagation()">
@@ -4102,7 +4445,10 @@
                     <div class="series-header-top">
                         <button type="button" class="series-back-btn" onclick="closeSeriesDetail()"><i class="ph ph-caret-left"></i></button>
                         <h2 class="series-title-text" id="seriesDetailTitle">Назва серії</h2>
-                        <button type="button" class="add-btn" onclick="openAddVolumeToSeries()" title="Додати том"><i class="ph ph-plus"></i></button>
+                        <div class="series-header-actions">
+                            <button type="button" class="series-select-btn" id="bulkToggleSeriesBtn" onclick="toggleBulkSelectMode('series')" title="Масовий вибір"><i class="ph ph-check-square-offset"></i></button>
+                            <button type="button" class="add-btn" onclick="openAddVolumeToSeries()" title="Додати том"><i class="ph ph-plus"></i></button>
+                        </div>
                     </div>
                 </div>
                 
@@ -4652,6 +4998,52 @@
                 </div>
             </div>
         </div>
+
+    <!-- Плаваюча панель масового редагування -->
+        <div id="bulkActionBar" class="bulk-action-bar">
+            <div class="bulk-bar-top">
+                <span class="bulk-count-pill">Обрано: <strong id="bulkSelectedCountText">0</strong></span>
+                <div class="bulk-bar-top-right">
+                    <button type="button" class="bulk-select-all-btn" id="bulkSelectAllBtn" onclick="toggleBulkSelectAll()">Обрати всі</button>
+                    <button type="button" class="bulk-close-btn" onclick="exitBulkSelectMode()" title="Вийти з вибору"><i class="ph ph-x"></i></button>
+                </div>
+            </div>
+            <div class="bulk-bar-actions">
+                <button type="button" class="bulk-act-btn" id="bulkActStatus" onclick="openBulkAction('status')" disabled>
+                    <i class="ph ph-list-checks"></i>
+                    <span>Статус</span>
+                </button>
+                <button type="button" class="bulk-act-btn" id="bulkActShelf" onclick="openBulkAction('shelf')" disabled>
+                    <i class="ph ph-bookshelf"></i>
+                    <span>Полиця</span>
+                </button>
+                <button type="button" class="bulk-act-btn" id="bulkActFormat" onclick="openBulkAction('format')" disabled>
+                    <i class="ph ph-globe"></i>
+                    <span>Формат</span>
+                </button>
+                <button type="button" class="bulk-act-btn" id="bulkActAuthor" onclick="openBulkAction('author')" disabled>
+                    <i class="ph ph-pen-nib"></i>
+                    <span>Автор</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Модалка масової дії -->
+        <div id="bulkActionOverlay" class="bulk-modal-overlay" onclick="closeBulkActionModal()">
+            <div class="bulk-modal-card" onclick="event.stopPropagation()">
+                <div class="poster-modal-header">
+                    <div class="poster-modal-title">
+                        <i class="ph-fill ph-check-square-offset"></i>
+                        <span id="bulkActionTitle">Масова дія</span>
+                    </div>
+                    <button type="button" class="modal-close" onclick="closeBulkActionModal()"><i class="ph ph-x"></i></button>
+                </div>
+                <div id="bulkActionBody" class="bulk-modal-body"></div>
+            </div>
+        </div>
+
+        <!-- Коротке сповіщення про збереження -->
+        <div id="bulkToast" class="bulk-toast"></div>
     
 <script>
     // ВСТАВ СВОЇ ДАНІ ТУТ:
@@ -4690,6 +5082,10 @@
     
     // Реакція на системну кнопку «Назад» на телефоні
     window.addEventListener('popstate', () => {
+        if (isScreenOpen('bulkActionOverlay')) {
+            closeBulkActionModal(true);
+            return;
+        }
         if (isScreenOpen('shelfPickerOverlay')) {
             closeShelfPicker(true);
             return;
@@ -4785,18 +5181,21 @@
 
     // --- Трекер ---
    function renderCard(item) {
-       let progressHtml = '';
-       if (item.status === 'reading' && item.total_pages > 0) {
-           const pct = Math.min(100, Math.round(((item.current_page || 0) / item.total_pages) * 100));
-           progressHtml = `
-           <span class="card-progress-badge">${item.current_page || 0}/${item.total_pages}</span>
-           <div class="card-progress-wrap"><div class="card-progress-fill" style="width: ${pct}%"></div></div>
-           `;
-       }
-       return `
-        <div class="card" onclick="openBookDetail('${item.id}')">
+        let progressHtml = '';
+        if (item.status === 'reading' && item.total_pages > 0) {
+            const pct = Math.min(100, Math.round(((item.current_page || 0) / item.total_pages) * 100));
+            progressHtml = `
+            <span class="card-progress-badge">${item.current_page || 0}/${item.total_pages}</span>
+            <div class="card-progress-wrap"><div class="card-progress-fill" style="width: ${pct}%"></div></div>
+            `;
+        }
+        const selectedClass = isBulkItemSelected(item.id) ? 'bulk-selected' : '';
+        return `
+        <div class="card ${selectedClass}" data-item-id="${item.id}" onclick="handleCardClick('${item.id}')">
             <div class="card-image-wrapper">
-                <img ${progressHtml} src="${item.cover_url || 'https://via.placeholder.com/150'}" alt="Обкладинка">
+                <div class="bulk-checkbox"><i class="ph-bold ph-check"></i></div>
+                <img src="${item.cover_url || 'https://via.placeholder.com/150'}" alt="Обкладинка">
+                ${progressHtml}
                 ${item.format === 'web' ? '<span class="web-format-badge"><i class="ph ph-globe"></i> Веб</span>' : ''}
                 <button type="button" class="options-btn" onclick="toggleMenu(event, 'menu-${item.id}')"><i class="ph ph-dots-three"></i></button>
                 
@@ -4810,7 +5209,7 @@
             <div class="card-title">${item.title}</div>
         </div>
         `;
-   }
+    }
 
     function toggleMenu(event, menuId) {
         event.stopPropagation(); 
@@ -4865,9 +5264,15 @@
     function renderSeriesCard(series, items) {
         const firstItem = items[0];
         const totalText = series.total_volumes > 0 ? `${items.length} / ${series.total_volumes}` : `${items.length} т.`;
+        const itemIds = items.map(i => String(i.id));
+        if (typeof bulkVisibleSeriesMap !== 'undefined') {
+            bulkVisibleSeriesMap.set(String(series.id), itemIds);
+        }
+        const selStateClass = getBulkSeriesStateClass(itemIds);
         return `
-        <div class="card is-series" onclick="openSeriesDetail('${series.id}')">
+        <div class="card is-series ${selStateClass}" data-series-id="${series.id}" onclick="handleSeriesCardClick('${series.id}')">
             <div class="card-image-wrapper">
+                <div class="bulk-checkbox"><i class="ph-bold ph-check"></i></div>
                 <span class="series-badge"><i class="ph-fill ph-books"></i> ${totalText}</span>
                 <img src="${firstItem.cover_url || 'https://via.placeholder.com/150'}" alt="Обкладинка">
                 ${items.length > 0 && items.every(v => v.format === 'web') ? '<span class="web-format-badge"><i class="ph ph-globe"></i> Веб</span>' : ''}
@@ -5103,8 +5508,9 @@
         const grid = document.getElementById('seriesVolumesGrid');
 
         const volumesHtml = volumes.map(item => `
-        <div class="card" onclick="openBookDetail('${item.id}')">
+        <div class="card ${isBulkItemSelected(item.id) ? 'bulk-selected' : ''}" data-item-id="${item.id}" onclick="handleCardClick('${item.id}')">
             <div class="card-image-wrapper">
+                <div class="bulk-checkbox"><i class="ph-bold ph-check"></i></div>
                 <img src="${item.cover_url || 'https://via.placeholder.com/150'}" alt="Обкладинка">
                 <span class="vol-status-badge">${statusLabels[item.status] || ''}</span>
                 ${item.format === 'web' ? '<span class="web-format-badge"><i class="ph ph-globe"></i> Веб</span>' : ''}
@@ -5150,6 +5556,7 @@
     function closeSeriesDetail(fromPopState = false) {
         if (!fromPopState && history.state?.appLayer === 'series') {
             history.back();
+            if (typeof bulkSelectActive !== 'undefined' && bulkSelectActive) exitBulkSelectMode();
             return;
         }
         
@@ -5214,6 +5621,7 @@
 
     
     function switchTab(tabName) {
+        if (typeof bulkSelectActive !== 'undefined' && bulkSelectActive) exitBulkSelectMode();
         currentActiveTab = tabName;
         // Якщо є незбережений відгук — зберігаємо перед виходом
         if (typeof reviewSaveTimer !== 'undefined' && reviewSaveTimer) {
@@ -10455,6 +10863,508 @@
             }
         }
     }
+
+    // --- Масове редагування (Мультивибір) ---
+    let bulkSelectActive = false;
+    let bulkSelectScope = 'main'; // 'main' | 'series'
+    let bulkSelectedIds = new Set();
+    let bulkVisibleSeriesMap = new Map();
+    let bulkShelfActionMode = 'add'; // 'add' | 'remove'
+    let bulkShelfPickedNames = new Set();
+    let bulkToastTimer = null;
+
+    function isBulkItemSelected(id) {
+        return bulkSelectActive && bulkSelectedIds.has(String(id));
+    }
+
+    function getBulkSeriesStateClass(itemIds) {
+        if (!bulkSelectActive || !itemIds || itemIds.length === 0) return '';
+        let count = 0;
+        itemIds.forEach(id => { if (bulkSelectedIds.has(String(id))) count++; });
+        if (count === itemIds.length) return 'bulk-selected';
+        if (count > 0) return 'bulk-partial';
+        return '';
+    }
+
+    function showBulkToast(message) {
+        const toast = document.getElementById('bulkToast');
+        if (!toast) return;
+        toast.innerText = message;
+        toast.classList.add('visible');
+        if (bulkToastTimer) clearTimeout(bulkToastTimer);
+        bulkToastTimer = setTimeout(() => {
+            toast.classList.remove('visible');
+        }, 2300);
+    }
+
+    function getBulkScopeVisibleIds() {
+        const containerId = bulkSelectScope === 'series' ? 'seriesVolumesGrid' : 'itemsGrid';
+        const container = document.getElementById(containerId);
+        if (!container) return [];
+
+        const ids = new Set();
+        container.querySelectorAll('.card[data-item-id]').forEach(el => {
+            if (el.dataset.itemId) ids.add(String(el.dataset.itemId));
+        });
+        container.querySelectorAll('.card[data-series-id]').forEach(el => {
+            const sIds = bulkVisibleSeriesMap.get(String(el.dataset.seriesId)) || [];
+            sIds.forEach(id => ids.add(String(id)));
+        });
+        return Array.from(ids);
+    }
+
+    function updateBulkUI() {
+        const bar = document.getElementById('bulkActionBar');
+        const countEl = document.getElementById('bulkSelectedCountText');
+        const selAllBtn = document.getElementById('bulkSelectAllBtn');
+        const mainBtn = document.getElementById('bulkToggleMainBtn');
+        const seriesBtn = document.getElementById('bulkToggleSeriesBtn');
+
+        document.body.classList.toggle('bulk-select-active', bulkSelectActive);
+        if (bar) bar.classList.toggle('visible', bulkSelectActive);
+
+        if (mainBtn) {
+            mainBtn.classList.toggle('active', bulkSelectActive && bulkSelectScope === 'main');
+            mainBtn.innerHTML = (bulkSelectActive && bulkSelectScope === 'main')
+                ? '<i class="ph ph-x"></i> Готово'
+                : '<i class="ph ph-check-square-offset"></i> Обрати';
+        }
+        if (seriesBtn) {
+            seriesBtn.classList.toggle('active', bulkSelectActive && bulkSelectScope === 'series');
+        }
+
+        const count = bulkSelectedIds.size;
+        if (countEl) countEl.innerText = String(count);
+
+        ['bulkActStatus', 'bulkActShelf', 'bulkActFormat', 'bulkActAuthor'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) btn.disabled = count === 0;
+        });
+
+        const visibleIds = getBulkScopeVisibleIds();
+        const allSelected = visibleIds.length > 0 && visibleIds.every(id => bulkSelectedIds.has(id));
+        if (selAllBtn) {
+            selAllBtn.innerText = allSelected ? 'Зняти всі' : 'Обрати всі';
+        }
+
+        // Оновлюємо підсвітку карток на поточному екрані без перемальовки
+        const containerId = bulkSelectScope === 'series' ? 'seriesVolumesGrid' : 'itemsGrid';
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        container.querySelectorAll('.card[data-item-id]').forEach(el => {
+            el.classList.toggle('bulk-selected', isBulkItemSelected(el.dataset.itemId));
+        });
+        container.querySelectorAll('.card[data-series-id]').forEach(el => {
+            const sIds = bulkVisibleSeriesMap.get(String(el.dataset.seriesId)) || [];
+            const stateClass = getBulkSeriesStateClass(sIds);
+            el.classList.toggle('bulk-selected', stateClass === 'bulk-selected');
+            el.classList.toggle('bulk-partial', stateClass === 'bulk-partial');
+        });
+    }
+
+    function toggleBulkSelectMode(scope) {
+        if (bulkSelectActive && bulkSelectScope === scope) {
+            exitBulkSelectMode();
+            return;
+        }
+        closeAllMenus();
+        bulkSelectActive = true;
+        bulkSelectScope = scope;
+        bulkSelectedIds.clear();
+        updateBulkUI();
+    }
+
+    function exitBulkSelectMode() {
+        bulkSelectActive = false;
+        bulkSelectedIds.clear();
+        updateBulkUI();
+    }
+
+    function handleCardClick(itemId) {
+        if (!bulkSelectActive) {
+            openBookDetail(itemId);
+            return;
+        }
+        const key = String(itemId);
+        if (bulkSelectedIds.has(key)) bulkSelectedIds.delete(key);
+        else bulkSelectedIds.add(key);
+        updateBulkUI();
+    }
+
+    function handleSeriesCardClick(seriesId) {
+        if (!bulkSelectActive) {
+            openSeriesDetail(seriesId);
+            return;
+        }
+        const sIds = bulkVisibleSeriesMap.get(String(seriesId)) || [];
+        if (sIds.length === 0) return;
+
+        const allIn = sIds.every(id => bulkSelectedIds.has(id));
+        if (allIn) {
+            sIds.forEach(id => bulkSelectedIds.delete(id));
+        } else {
+            sIds.forEach(id => bulkSelectedIds.add(id));
+        }
+        updateBulkUI();
+    }
+
+    function toggleBulkSelectAll() {
+        const visibleIds = getBulkScopeVisibleIds();
+        if (visibleIds.length === 0) return;
+
+        const allSelected = visibleIds.every(id => bulkSelectedIds.has(id));
+        if (allSelected) {
+            visibleIds.forEach(id => bulkSelectedIds.delete(id));
+        } else {
+            visibleIds.forEach(id => bulkSelectedIds.add(id));
+        }
+        updateBulkUI();
+    }
+
+    function findBulkItemObject(id) {
+        const key = String(id);
+        return loadedItems.find(b => String(b.id) === key)
+            || (typeof currentSeriesVolumes !== 'undefined' && currentSeriesVolumes.find(b => String(b.id) === key))
+            || (typeof diaryAllItems !== 'undefined' && diaryAllItems.find(b => String(b.id) === key))
+            || null;
+    }
+
+    function syncLocalItemFields(ids, patchFn) {
+        const idSet = new Set(ids.map(String));
+        const pools = [loadedItems];
+        if (typeof currentSeriesVolumes !== 'undefined' && Array.isArray(currentSeriesVolumes)) pools.push(currentSeriesVolumes);
+        if (typeof diaryAllItems !== 'undefined' && Array.isArray(diaryAllItems)) pools.push(diaryAllItems);
+        if (typeof shelvesItemsCache !== 'undefined' && Array.isArray(shelvesItemsCache)) pools.push(shelvesItemsCache);
+
+        pools.forEach(arr => {
+            arr.forEach(item => {
+                if (idSet.has(String(item.id))) patchFn(item);
+            });
+        });
+    }
+
+    function finishBulkUpdate(count, message, statusChanged = false) {
+        closeBulkActionModal();
+        const prevScope = bulkSelectScope;
+        exitBulkSelectMode();
+
+        if (prevScope === 'series' && currentSeriesId) {
+            openSeriesDetail(currentSeriesId, true);
+        } else {
+            if (statusChanged) {
+                loadedItems = loadedItems.filter(item => item.status === currentActiveTab);
+            }
+            searchItems();
+        }
+
+        showBulkToast(message || `Оновлено: ${count} ✓`);
+    }
+
+    async function openBulkAction(type) {
+        if (bulkSelectedIds.size === 0) return;
+
+        const titleEl = document.getElementById('bulkActionTitle');
+        const bodyEl = document.getElementById('bulkActionBody');
+        const count = bulkSelectedIds.size;
+
+        if (type === 'status') {
+            titleEl.innerText = `Статус (${count})`;
+            bodyEl.innerHTML = `
+                <div class="bulk-choice-grid">
+                    <button type="button" class="bulk-choice-btn" onclick="applyBulkStatus('reading')">
+                        <i class="ph ph-book-open-text"></i> Читаю
+                    </button>
+                    <button type="button" class="bulk-choice-btn" onclick="applyBulkStatus('read')">
+                        <i class="ph ph-check-circle"></i> Прочитано
+                    </button>
+                    <button type="button" class="bulk-choice-btn" onclick="applyBulkStatus('unread')">
+                        <i class="ph ph-bookmark-simple"></i> Не прочитано
+                    </button>
+                    <button type="button" class="bulk-choice-btn" onclick="applyBulkStatus('planned')">
+                        <i class="ph ph-clock"></i> В планах
+                    </button>
+                </div>
+                <p style="margin: 0; font-size: 12px; color: var(--text-gray);">Для «Прочитано» автоматично проставиться сьогоднішня дата тим творам, де вона ще не вказана.</p>
+            `;
+        } else if (type === 'format') {
+            titleEl.innerText = `Формат (${count})`;
+            bodyEl.innerHTML = `
+                <div class="bulk-choice-grid">
+                    <button type="button" class="bulk-choice-btn" onclick="applyBulkFormat('paper')">
+                        <i class="ph ph-book-open"></i> Папір
+                    </button>
+                    <button type="button" class="bulk-choice-btn" onclick="applyBulkFormat('web')">
+                        <i class="ph ph-globe"></i> Веб
+                    </button>
+                </div>
+            `;
+        } else if (type === 'author') {
+            titleEl.innerText = `Автор (${count})`;
+            bodyEl.innerHTML = `
+                <div class="series-autocomplete" onclick="event.stopPropagation()">
+                    <input type="text" id="bulkAuthorInput" class="modal-input" autocomplete="off" placeholder="Введи імʼя автора / манґаки..." onfocus="showAuthorDropdown('bulkAuthorInput', 'bulkAuthorDropdown')" oninput="showAuthorDropdown('bulkAuthorInput', 'bulkAuthorDropdown')" onkeydown="if (event.key === 'Enter') { event.preventDefault(); applyBulkAuthor(false); }">
+                    <div id="bulkAuthorDropdown" class="series-dropdown"></div>
+                </div>
+                <div class="poster-actions">
+                    <button type="button" class="poster-btn poster-btn-secondary" onclick="applyBulkAuthor(true)">
+                        Очистити
+                    </button>
+                    <button type="button" class="poster-btn poster-btn-primary" id="bulkAuthorSaveBtn" onclick="applyBulkAuthor(false)">
+                        Застосувати
+                    </button>
+                </div>
+            `;
+        } else if (type === 'shelf') {
+            titleEl.innerText = `Полиці (${count})`;
+            bulkShelfActionMode = 'add';
+            bulkShelfPickedNames = new Set();
+
+            bodyEl.innerHTML = `
+                <div class="bulk-shelf-mode-switch">
+                    <button type="button" class="bulk-shelf-mode-btn active" id="bulkShelfModeAdd" onclick="setBulkShelfMode('add')">Додати на полицю</button>
+                    <button type="button" class="bulk-shelf-mode-btn remove-mode" id="bulkShelfModeRemove" onclick="setBulkShelfMode('remove')">Прибрати з полиці</button>
+                </div>
+                <div class="shelf-suggestions-wrap" id="bulkShelfChipsWrap">
+                    <span style="font-size: 12px; color: var(--text-gray);">Завантаження полиць...</span>
+                </div>
+                <div class="shelf-new-row" id="bulkNewShelfRow">
+                    <input type="text" id="bulkNewShelfInput" class="modal-input" placeholder="Або впиши нову полицю..." onkeydown="if (event.key === 'Enter') { event.preventDefault(); applyBulkShelves(); }">
+                </div>
+                <button type="button" class="poster-btn poster-btn-primary" id="bulkShelvesSaveBtn" onclick="applyBulkShelves()" style="width: 100%;">
+                    Застосувати
+                </button>
+            `;
+        }
+
+        const overlay = document.getElementById('bulkActionOverlay');
+        if (!isScreenOpen('bulkActionOverlay')) {
+            history.pushState({ appLayer: 'bulkAction' }, '');
+        }
+        overlay.style.display = 'flex';
+
+        if (type === 'author') {
+            setTimeout(() => document.getElementById('bulkAuthorInput')?.focus(), 50);
+        } else if (type === 'shelf') {
+            if (typeof ensureKnownShelvesLoaded === 'function') {
+                await ensureKnownShelvesLoaded();
+            }
+            renderBulkShelfChips();
+        }
+    }
+
+    function closeBulkActionModal(fromPopState = false) {
+        if (!fromPopState && history.state?.appLayer === 'bulkAction') {
+            history.back();
+            return;
+        }
+        const d = document.getElementById('bulkAuthorDropdown');
+        if (d) d.style.display = 'none';
+        document.getElementById('bulkActionOverlay').style.display = 'none';
+    }
+
+    function setBulkShelfMode(mode) {
+        bulkShelfActionMode = mode === 'remove' ? 'remove' : 'add';
+        document.getElementById('bulkShelfModeAdd')?.classList.toggle('active', bulkShelfActionMode === 'add');
+        document.getElementById('bulkShelfModeRemove')?.classList.toggle('active', bulkShelfActionMode === 'remove');
+        const newRow = document.getElementById('bulkNewShelfRow');
+        if (newRow) newRow.style.display = bulkShelfActionMode === 'add' ? 'flex' : 'none';
+        renderBulkShelfChips();
+    }
+
+    function toggleBulkShelfChip(shelfName) {
+        if (bulkShelfPickedNames.has(shelfName)) bulkShelfPickedNames.delete(shelfName);
+        else bulkShelfPickedNames.add(shelfName);
+        renderBulkShelfChips();
+    }
+
+    function renderBulkShelfChips() {
+        const wrap = document.getElementById('bulkShelfChipsWrap');
+        if (!wrap) return;
+
+        let shelfNames = [];
+        if (bulkShelfActionMode === 'remove') {
+            const present = new Map();
+            bulkSelectedIds.forEach(id => {
+                const book = findBulkItemObject(id);
+                if (book && typeof getBookShelves === 'function') {
+                    getBookShelves(book).forEach(s => {
+                        if (!present.has(s.toLowerCase())) present.set(s.toLowerCase(), s);
+                    });
+                }
+            });
+            shelfNames = Array.from(present.values());
+        } else if (typeof knownShelvesSet !== 'undefined') {
+            shelfNames = Array.from(knownShelvesSet);
+        }
+
+        shelfNames.sort((a, b) => a.localeCompare(b, 'uk', { sensitivity: 'base' }));
+
+        if (shelfNames.length === 0) {
+            wrap.innerHTML = bulkShelfActionMode === 'remove'
+                ? '<span style="font-size: 12px; color: var(--text-gray);">Обрані твори ще не додані на жодну полицю.</span>'
+                : '<span style="font-size: 12px; color: var(--text-gray);">Створи першу полицю в полі нижче 👇</span>';
+            return;
+        }
+
+        wrap.innerHTML = shelfNames.map(name => {
+            const isSel = bulkShelfPickedNames.has(name);
+            const safe = name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const enc = encodeURIComponent(name);
+            return `
+                <button type="button" class="shelf-suggest-pill ${isSel ? 'selected' : ''}" onclick="toggleBulkShelfChip(decodeURIComponent('${enc}'))">
+                    <i class="ph ${isSel ? 'ph-check' : 'ph-plus'}"></i>
+                    <span>${safe}</span>
+                </button>
+            `;
+        }).join('');
+    }
+
+    async function applyBulkStatus(newStatus) {
+        const ids = Array.from(bulkSelectedIds);
+        if (ids.length === 0) return;
+
+        const today = typeof getLocalDateString === 'function' ? getLocalDateString() : new Date().toISOString().slice(0, 10);
+
+        if (newStatus === 'read') {
+            const withDate = [];
+            const withoutDate = [];
+            ids.forEach(id => {
+                const book = findBulkItemObject(id);
+                if (book && book.finished_at) withDate.push(id);
+                else withoutDate.push(id);
+            });
+
+            const tasks = [];
+            if (withDate.length > 0) {
+                tasks.push(supaClient.from('reading_items').update({ status: 'read' }).in('id', withDate));
+            }
+            if (withoutDate.length > 0) {
+                tasks.push(supaClient.from('reading_items').update({ status: 'read', finished_at: today }).in('id', withoutDate));
+            }
+            const results = await Promise.all(tasks);
+            const err = results.find(r => r.error)?.error;
+            if (err) return alert('Помилка оновлення статусу: ' + err.message);
+
+            syncLocalItemFields(ids, item => {
+                item.status = 'read';
+                if (!item.finished_at) item.finished_at = today;
+            });
+        } else {
+            const { error } = await supaClient
+                .from('reading_items')
+                .update({ status: newStatus })
+                .in('id', ids);
+            if (error) return alert('Помилка оновлення статусу: ' + error.message);
+
+            syncLocalItemFields(ids, item => { item.status = newStatus; });
+        }
+
+        const labels = { reading: 'Читаю', read: 'Прочитано', unread: 'Не прочитано', planned: 'В планах' };
+        finishBulkUpdate(ids.length, `Статус «${labels[newStatus]}» для ${ids.length} ✓`, true);
+    }
+
+    async function applyBulkFormat(newFormat) {
+        const ids = Array.from(bulkSelectedIds);
+        if (ids.length === 0) return;
+
+        const { error } = await supaClient
+            .from('reading_items')
+            .update({ format: newFormat })
+            .in('id', ids);
+        if (error) return alert('Помилка оновлення формату: ' + error.message);
+
+        syncLocalItemFields(ids, item => { item.format = newFormat; });
+        finishBulkUpdate(ids.length, `Формат «${newFormat === 'web' ? 'Веб' : 'Папір'}» для ${ids.length} ✓`);
+    }
+
+    async function applyBulkAuthor(clearAuthor = false) {
+        const ids = Array.from(bulkSelectedIds);
+        if (ids.length === 0) return;
+
+        const input = document.getElementById('bulkAuthorInput');
+        const btn = document.getElementById('bulkAuthorSaveBtn');
+        const authorVal = clearAuthor ? null : ((input?.value || '').trim() || null);
+
+        if (!clearAuthor && !authorVal) {
+            input?.focus();
+            return;
+        }
+
+        if (btn) btn.disabled = true;
+
+        const { error } = await supaClient
+            .from('reading_items')
+            .update({ author: authorVal })
+            .in('id', ids);
+
+        if (btn) btn.disabled = false;
+        if (error) return alert('Помилка збереження автора: ' + error.message);
+
+        if (authorVal && typeof registerKnownAuthor === 'function') {
+            registerKnownAuthor(authorVal);
+        }
+        syncLocalItemFields(ids, item => { item.author = authorVal; });
+
+        finishBulkUpdate(
+            ids.length,
+            clearAuthor ? `Автора очищено у ${ids.length} ✓` : `Автор «${authorVal}» для ${ids.length} ✓`
+        );
+    }
+
+    async function applyBulkShelves() {
+        const ids = Array.from(bulkSelectedIds);
+        if (ids.length === 0) return;
+
+        const newInputVal = (document.getElementById('bulkNewShelfInput')?.value || '').trim();
+        const targetShelves = Array.from(bulkShelfPickedNames);
+        if (bulkShelfActionMode === 'add' && newInputVal) {
+            targetShelves.push(newInputVal);
+        }
+
+        if (targetShelves.length === 0) {
+            alert('Обери хоча б одну полицю або впиши назву нової');
+            return;
+        }
+
+        const btn = document.getElementById('bulkShelvesSaveBtn');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = 'Збереження...';
+        }
+
+        try {
+            const targetLower = new Set(targetShelves.map(s => s.toLowerCase()));
+            const tasks = ids.map(id => {
+                const book = findBulkItemObject(id);
+                if (!book) return Promise.resolve(true);
+                const cur = typeof getBookShelves === 'function' ? getBookShelves(book) : [];
+                const next = bulkShelfActionMode === 'add'
+                    ? [...cur, ...targetShelves]
+                    : cur.filter(s => !targetLower.has(s.toLowerCase()));
+                return persistBookShelves(book.id, next);
+            });
+
+            await Promise.all(tasks);
+
+            finishBulkUpdate(
+                ids.length,
+                bulkShelfActionMode === 'add'
+                    ? `Додано на полицю: ${ids.length} ✓`
+                    : `Прибрано з полиці: ${ids.length} ✓`
+            );
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = 'Застосувати';
+            }
+        }
+    }
+
+    document.addEventListener('click', () => {
+        const bd = document.getElementById('bulkAuthorDropdown');
+        if (bd) bd.style.display = 'none';
+    });
 </script>
 </body>
 </html>
