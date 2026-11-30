@@ -1140,7 +1140,7 @@
             }
         }
         
-        /* Графік розподілу оцінок у Кабінеті */
+/* Графік розподілу оцінок у Кабінеті */
         .rating-peak-badge {
             font-size: 12px;
             font-weight: 600;
@@ -1168,6 +1168,21 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            border-radius: 10px;
+            padding: 4px 2px 6px;
+            transition: background-color 0.18s ease;
+        }
+
+        .rating-col.clickable {
+            cursor: pointer;
+        }
+
+        .rating-col.clickable:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .rating-col.clickable:active {
+            transform: scale(0.97);
         }
         
         .rating-bar-stage {
@@ -1182,16 +1197,21 @@
         
         .rating-bar {
             width: 100%;
-            max-width: 52px;
+            max-width: 56px;
             position: relative;
             border-radius: 6px 6px 2px 2px;
             background: linear-gradient(180deg, #6bd026 0%, var(--accent-green) 100%);
-            transition: height 0.4s ease, filter 0.2s ease;
+            transition: height 0.4s ease, filter 0.2s ease, transform 0.18s ease;
             min-height: 8px;
         }
         
-        .rating-col:hover .rating-bar:not(.empty) {
-            filter: brightness(1.2);
+        .rating-col.clickable:hover .rating-bar:not(.empty) {
+            filter: brightness(1.22);
+            transform: translateY(-2px);
+        }
+
+        .rating-col.clickable:hover .rating-label {
+            color: var(--text-white);
         }
         
         .rating-bar.peak {
@@ -1218,7 +1238,8 @@
             white-space: nowrap;
         }
         
-        .rating-bar.peak .rating-count {
+        .rating-bar.peak .rating-count,
+        .rating-col.clickable:hover .rating-count {
             color: #fff;
         }
         
@@ -1228,10 +1249,182 @@
             font-weight: 600;
             color: var(--text-gray);
             line-height: 1;
+            transition: color 0.18s ease;
         }
 
         .rating-col.is-peak .rating-label {
             color: var(--accent-green);
+        }
+
+        @media (min-width: 768px) {
+            .rating-chart-wrap {
+                max-width: 700px;
+                margin: 0 auto;
+                gap: 8px;
+                padding-top: 26px;
+            }
+            .rating-bar-stage {
+                height: 145px;
+            }
+            .rating-bar {
+                max-width: 60px;
+            }
+            .rating-count {
+                font-size: 12px;
+            }
+            .rating-label {
+                font-size: 12px;
+                margin-top: 10px;
+            }
+        }
+
+        /* Вітрина тайтлів за конкретною оцінкою */
+        .rating-showcase-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            z-index: 2195;
+            box-sizing: border-box;
+        }
+
+        .rating-showcase-modal {
+            width: 100%;
+            max-width: 520px;
+            max-height: 86dvh;
+            background: #181818;
+            border: 1px solid #2d2d2d;
+            border-radius: 22px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+            box-sizing: border-box;
+        }
+
+        .rating-showcase-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+            flex-shrink: 0;
+        }
+
+        .rating-showcase-pills::-webkit-scrollbar {
+            display: none;
+        }
+
+        .rating-step-pill {
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid #2f2f2f;
+            background: #212121;
+            color: var(--text-gray);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.16s ease;
+        }
+
+        .rating-step-pill span {
+            font-weight: 600;
+            opacity: 0.75;
+        }
+
+        .rating-step-pill:hover {
+            border-color: #4a4a4a;
+            color: var(--text-white);
+        }
+
+        .rating-step-pill.active {
+            background: rgba(107, 208, 38, 0.16);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .rating-showcase-meta {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin: -4px 0 0;
+            flex-shrink: 0;
+        }
+
+        .rating-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            overflow-y: auto;
+            padding-right: 2px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        @media (min-width: 560px) {
+            .rating-showcase-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .rating-work-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            min-width: 0;
+        }
+
+        .rating-work-cover-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #242424;
+            border: 1px solid #2b2b2b;
+            transition: border-color 0.18s, transform 0.15s;
+        }
+
+        .rating-work-card:hover .rating-work-cover-wrap {
+            border-color: var(--accent-green);
+            transform: translateY(-2px);
+        }
+
+        .rating-work-cover-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .rating-work-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-white);
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .rating-work-sub {
+            font-size: 10px;
+            color: var(--text-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         @media (min-width: 768px) {
@@ -5347,6 +5540,22 @@
         <!-- Коротке сповіщення про збереження -->
         <div id="bulkToast" class="bulk-toast"></div>
     
+    <!-- Вітрина тайтлів за оцінкою -->
+    <div id="ratingShowcaseOverlay" class="rating-showcase-overlay" onclick="closeRatingShowcase()">
+        <div class="rating-showcase-modal" onclick="event.stopPropagation()">
+            <div class="poster-modal-header">
+                <div class="poster-modal-title">
+                    <i class="ph-fill ph-star" style="color: #f5b942;"></i>
+                    <span id="ratingShowcaseTitle">Оцінка</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closeRatingShowcase()"><i class="ph ph-x"></i></button>
+            </div>
+            <div id="ratingShowcasePills" class="rating-showcase-pills"></div>
+            <div id="ratingShowcaseMeta" class="rating-showcase-meta"></div>
+            <div id="ratingShowcaseGrid" class="rating-showcase-grid"></div>
+        </div>
+    </div>
+    
 <script>
     // ВСТАВ СВОЇ ДАНІ ТУТ:
     const SUPABASE_URL = 'https://eebgugxrflawjfnsrgal.supabase.co';
@@ -5384,6 +5593,10 @@
     
     // Реакція на системну кнопку «Назад» на телефоні
     window.addEventListener('popstate', () => {
+        if (isScreenOpen('ratingShowcaseOverlay')) {
+            closeRatingShowcase(true);
+            return;
+        }
         if (isScreenOpen('bulkActionOverlay')) {
             closeBulkActionModal(true);
             return;
@@ -6685,19 +6898,22 @@
                 }).join('');
             }
         }
-
+        
         // Графік розподілу оцінок (0.5 – 5.0)
         const chartWrap = document.getElementById('ratingChartWrap');
         const peakBadge = document.getElementById('ratingPeakBadge');
         if (chartWrap) {
             const steps = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
             const counts = Object.fromEntries(steps.map(s => [s, 0]));
+            ratingBucketsCache = Object.fromEntries(steps.map(s => [String(s), []]));
             const ratedItems = data.filter(i => parseFloat(i.rating) > 0);
+            ratingRatedTotal = ratedItems.length;
             
             ratedItems.forEach(item => {
                 const val = parseFloat(item.rating);
                 const bucket = Math.min(5, Math.max(0.5, Math.round(val * 2) / 2));
                 counts[bucket] = (counts[bucket] || 0) + 1;
+                ratingBucketsCache[String(bucket)].push(item);
             });
             
             const maxCount = Math.max(...Object.values(counts));
@@ -6722,10 +6938,13 @@
                     const isPeak = cnt === maxCount;
                     const heightPct = cnt > 0 ? Math.max(10, Math.round((cnt / maxCount) * 100)) : 0;
                     const sharePct = Math.round((cnt / ratedItems.length) * 100);
-                    const tooltip = `Оцінка ${step}★: ${cnt} (${sharePct}%)`;
+                    const tooltip = cnt > 0
+                        ? `Оцінка ${step}★: ${cnt} (${sharePct}%) — натисни, щоб переглянути`
+                        : `Оцінка ${step}★: 0`;
+                    const clickAttr = cnt > 0 ? `onclick="openRatingShowcase(${step})"` : '';
                     
                     return `
-                    <div class="rating-col ${isPeak ? 'is-peak' : ''}" title="${tooltip}">
+                    <div class="rating-col ${isPeak ? 'is-peak' : ''} ${cnt > 0 ? 'clickable' : ''}" title="${tooltip}" ${clickAttr}>
                         <div class="rating-bar-stage">
                             <div class="rating-bar ${cnt === 0 ? 'empty' : ''} ${isPeak ? 'peak' : ''}" style="height: ${heightPct}%;">
                                 ${cnt > 0 ? `<span class="rating-count">${cnt}</span>` : ''}
@@ -12092,6 +12311,111 @@
         }
 
         return data.secure_url;
+    }
+
+    // --- Вітрина тайтлів за оцінкою ---
+    let ratingBucketsCache = {};
+    let ratingRatedTotal = 0;
+
+    function ratingEscapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function ratingPlural(n) {
+        const abs = Math.abs(n) % 100;
+        const last = abs % 10;
+        if (abs > 10 && abs < 20) return 'творів';
+        if (last > 1 && last < 5) return 'твори';
+        if (last === 1) return 'твір';
+        return 'творів';
+    }
+
+    function openRatingShowcase(step) {
+        const key = String(step);
+        const items = (ratingBucketsCache[key] || []).slice();
+        if (items.length === 0) return;
+
+        // Сортуємо: спочатку свіжіші за датою прочитання, далі за назвою
+        items.sort((a, b) => {
+            const da = a.finished_at || '';
+            const db = b.finished_at || '';
+            if (da !== db) return db.localeCompare(da);
+            return (a.title || '').localeCompare(b.title || '', 'uk', { numeric: true, sensitivity: 'base' });
+        });
+
+        const titleEl = document.getElementById('ratingShowcaseTitle');
+        const pillsEl = document.getElementById('ratingShowcasePills');
+        const metaEl = document.getElementById('ratingShowcaseMeta');
+        const gridEl = document.getElementById('ratingShowcaseGrid');
+
+        const sharePct = ratingRatedTotal > 0 ? Math.round((items.length / ratingRatedTotal) * 100) : 0;
+
+        if (titleEl) titleEl.innerText = `Оцінка ${step}`;
+        if (metaEl) metaEl.innerText = `${items.length} ${ratingPlural(items.length)} • ${sharePct}% усіх оцінених`;
+
+        // Перемикач між усіма ненульовими оцінками (від 5 до 0.5)
+        if (pillsEl) {
+            const stepsDesc = [5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, 0.5];
+            pillsEl.innerHTML = stepsDesc
+                .filter(s => (ratingBucketsCache[String(s)] || []).length > 0)
+                .map(s => {
+                    const cnt = ratingBucketsCache[String(s)].length;
+                    const active = String(s) === key ? 'active' : '';
+                    return `
+                        <button type="button" class="rating-step-pill ${active}" onclick="openRatingShowcase(${s})">
+                            ★ ${s} <span>(${cnt})</span>
+                        </button>
+                    `;
+                }).join('');
+        }
+
+        if (gridEl) {
+            gridEl.innerHTML = items.map(item => {
+                const cover = item.cover_url || item.image_url || 'https://via.placeholder.com/150';
+                const safeTitle = ratingEscapeHtml(item.title);
+                const subText = item.author ? ratingEscapeHtml(item.author) : ratingEscapeHtml(item.item_type || '');
+                return `
+                    <div class="rating-work-card" onclick="openBookFromRatingShowcase('${item.id}')">
+                        <div class="rating-work-cover-wrap">
+                            <img src="${cover}" alt="" loading="lazy">
+                        </div>
+                        <div class="rating-work-title">${safeTitle}</div>
+                        ${subText ? `<div class="rating-work-sub">${subText}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+            gridEl.scrollTop = 0;
+        }
+
+        const overlay = document.getElementById('ratingShowcaseOverlay');
+        if (overlay && !isScreenOpen('ratingShowcaseOverlay')) {
+            history.pushState({ appLayer: 'ratingShowcase' }, '');
+            overlay.style.display = 'flex';
+        }
+    }
+
+    function closeRatingShowcase(fromPopState = false) {
+        if (!fromPopState && history.state?.appLayer === 'ratingShowcase') {
+            history.back();
+            return;
+        }
+        const overlay = document.getElementById('ratingShowcaseOverlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+
+    function openBookFromRatingShowcase(itemId) {
+        const allBucketItems = Object.values(ratingBucketsCache).flat();
+        const found = allBucketItems.find(b => String(b.id) === String(itemId));
+        if (found && !loadedItems.find(b => String(b.id) === String(found.id))) {
+            loadedItems.push(found);
+        }
+        const overlay = document.getElementById('ratingShowcaseOverlay');
+        if (overlay) overlay.style.display = 'none';
+        openBookDetail(itemId);
     }
 </script>
 </body>
