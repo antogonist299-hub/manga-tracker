@@ -5513,6 +5513,397 @@
         .tl-dialog-btn.confirm-danger:hover {
             filter: brightness(1.1);
         }
+
+        /* Теплова карта читання (GitHub-style) */
+        .heatmap-card {
+            background: #1a1a1a;
+            border: 1px solid #282828;
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .heatmap-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .heatmap-title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .heatmap-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin: 0;
+        }
+
+        .heatmap-year-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .heatmap-year-pill {
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid #2f2f2f;
+            background: #212121;
+            color: var(--text-gray);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .heatmap-year-pill:hover {
+            border-color: #4a4a4a;
+            color: var(--text-white);
+        }
+
+        .heatmap-year-pill.active {
+            background: rgba(107, 208, 38, 0.16);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .heatmap-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .heatmap-stat-box {
+            background: #141414;
+            border: 1px solid #252525;
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .heatmap-stat-label {
+            font-size: 11px;
+            color: var(--text-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .heatmap-stat-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .heatmap-stat-val.accent {
+            color: var(--accent-green);
+        }
+
+        .heatmap-stat-sub {
+            font-size: 11px;
+            color: var(--text-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .heatmap-scroll-wrap {
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: #333 transparent;
+        }
+
+        .heatmap-grid-shell {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            min-width: 660px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .heatmap-weekdays {
+            display: grid;
+            grid-template-rows: repeat(7, 1fr);
+            gap: 3px;
+            padding-top: 20px;
+            flex-shrink: 0;
+            align-self: stretch;
+        }
+
+        .heatmap-weekday {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-gray);
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .heatmap-calendar-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .heatmap-months {
+            display: grid;
+            gap: 3px;
+            height: 15px;
+            align-items: end;
+        }
+
+        .heatmap-month-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-gray);
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .heatmap-weeks-grid {
+            display: grid;
+            gap: 3px;
+            width: 100%;
+        }
+
+        .heatmap-week-col {
+            display: grid;
+            grid-template-rows: repeat(7, 1fr);
+            gap: 3px;
+        }
+
+        .heatmap-cell {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 3px;
+            background: #222222;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-sizing: border-box;
+            transition: transform 0.12s ease, border-color 0.12s ease, filter 0.12s ease;
+        }
+
+        .heatmap-cell.out-of-year {
+            background: transparent;
+            border-color: transparent;
+            pointer-events: none;
+        }
+
+        .heatmap-cell.lv-1 {
+            background: #234d14;
+            border-color: rgba(107, 208, 38, 0.2);
+        }
+
+        .heatmap-cell.lv-2 {
+            background: #3a8019;
+            border-color: rgba(107, 208, 38, 0.35);
+        }
+
+        .heatmap-cell.lv-3 {
+            background: #58b822;
+            border-color: rgba(134, 239, 60, 0.45);
+        }
+
+        .heatmap-cell.lv-4 {
+            background: #86ef3c;
+            border-color: rgba(190, 255, 130, 0.7);
+            box-shadow: 0 0 8px rgba(134, 239, 60, 0.35);
+        }
+
+        .heatmap-cell.has-activity {
+            cursor: pointer;
+        }
+
+        .heatmap-cell.has-activity:hover {
+            transform: scale(1.22);
+            filter: brightness(1.18);
+            z-index: 2;
+            position: relative;
+        }
+
+        .heatmap-cell.is-today {
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+
+        .heatmap-cell.selected {
+            outline: 2px solid #ffffff;
+            outline-offset: 1px;
+            z-index: 3;
+            position: relative;
+        }
+
+        .heatmap-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+
+        .heatmap-legend {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: auto;
+        }
+
+        .heatmap-legend-swatch {
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .heatmap-day-panel {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 14px;
+            background: #141414;
+            border: 1px solid #2b2b2b;
+        }
+
+        .heatmap-day-panel.open {
+            display: flex;
+        }
+
+        .heatmap-day-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .heatmap-day-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .heatmap-day-title span {
+            color: var(--accent-green);
+            margin-left: 6px;
+            font-weight: 600;
+        }
+
+        .heatmap-day-close {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: 1px solid #2e2e2e;
+            background: #202020;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .heatmap-day-close:hover {
+            color: var(--text-white);
+            border-color: #4a4a4a;
+        }
+
+        .heatmap-day-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .heatmap-day-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px 6px 6px;
+            border-radius: 10px;
+            background: #1c1c1c;
+            border: 1px solid #2a2a2a;
+            cursor: pointer;
+            max-width: 260px;
+            transition: border-color 0.16s, background-color 0.16s;
+        }
+
+        .heatmap-day-chip:hover {
+            border-color: var(--accent-green);
+            background: #212121;
+        }
+
+        .heatmap-day-chip img {
+            width: 30px;
+            height: 44px;
+            border-radius: 5px;
+            object-fit: cover;
+            background: #252525;
+            flex-shrink: 0;
+        }
+
+        .heatmap-day-chip-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .heatmap-day-chip-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .heatmap-day-chip-meta {
+            font-size: 11px;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .heatmap-day-chip-rating {
+            color: #f5b942;
+            font-weight: 700;
+        }
+
+        @media (min-width: 768px) {
+            .heatmap-stats-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .heatmap-grid-shell {
+                min-width: 0;
+            }
+            .heatmap-cell {
+                border-radius: 4px;
+            }
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
@@ -5712,6 +6103,38 @@
                    </div>
                    <div class="rating-chart-wrap" id="ratingChartWrap"></div>
                </div>
+
+               <!-- Теплова карта читання -->
+            <div class="heatmap-card" id="readingHeatmapCard">
+                <div class="heatmap-header">
+                    <div class="heatmap-title-group">
+                        <i class="ph-fill ph-fire" style="color: var(--accent-green); font-size: 18px;"></i>
+                        <h3 class="heatmap-title">Теплова карта читання</h3>
+                    </div>
+                    <div id="heatmapYearPills" class="heatmap-year-pills"></div>
+                </div>
+
+                <div id="heatmapStatsGrid" class="heatmap-stats-grid"></div>
+
+                <div id="heatmapScrollWrap" class="heatmap-scroll-wrap">
+                    <div id="heatmapGridShell" class="heatmap-grid-shell"></div>
+                </div>
+
+                <div class="heatmap-footer">
+                    <span id="heatmapFooterHint">Натисни на зелений квадратик, щоб побачити прочитане в цей день</span>
+                    <div class="heatmap-legend">
+                        <span>Менше</span>
+                        <span class="heatmap-legend-swatch" style="background: #222222;"></span>
+                        <span class="heatmap-legend-swatch" style="background: #234d14;"></span>
+                        <span class="heatmap-legend-swatch" style="background: #3a8019;"></span>
+                        <span class="heatmap-legend-swatch" style="background: #58b822;"></span>
+                        <span class="heatmap-legend-swatch" style="background: #86ef3c;"></span>
+                        <span>Більше</span>
+                    </div>
+                </div>
+
+                <div id="heatmapDayPanel" class="heatmap-day-panel"></div>
+            </div>
 
                <!-- Міні-блок «Зараз читаю» -->
                <div class="analytics-card" id="profileReadingSection">
@@ -8044,6 +8467,7 @@
             }
         }
         renderProfileGoalAndDiary(data);
+        renderReadingHeatmap(data);
     }
 
     let profileTopItems = [];
@@ -14517,6 +14941,415 @@
                 btn.innerHTML = prevBtnHtml;
             }
         }
+    }
+
+    // --- Теплова карта читання (GitHub-style) ---
+    let heatmapItemsCache = [];
+    let heatmapSelectedYear = new Date().getFullYear();
+    let heatmapSelectedDateKey = null;
+
+    const HEATMAP_MONTHS_SHORT = ['Січ', 'Лют', 'Бер', 'Кві', 'Тра', 'Чер', 'Лип', 'Сер', 'Вер', 'Жов', 'Лис', 'Гру'];
+    const HEATMAP_MONTHS_NOM = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+    const HEATMAP_MONTHS_GEN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+
+    function hmEscapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function hmPlural(n, one, few, many) {
+        const abs = Math.abs(n) % 100;
+        const last = abs % 10;
+        if (abs > 10 && abs < 20) return many;
+        if (last > 1 && last < 5) return few;
+        if (last === 1) return one;
+        return many;
+    }
+
+    function hmParseDateKey(raw) {
+        if (!raw) return null;
+        const str = String(raw).trim();
+        const m = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+        const d = new Date(str);
+        if (isNaN(d.getTime())) return null;
+        const y = d.getFullYear();
+        const mo = String(d.getMonth() + 1).padStart(2, '0');
+        const da = String(d.getDate()).padStart(2, '0');
+        return `${y}-${mo}-${da}`;
+    }
+
+    function hmDateKeyToDayNum(key) {
+        const [y, m, d] = key.split('-').map(Number);
+        return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+    }
+
+    function hmFormatHumanDate(key, includeYear = true) {
+        const [y, m, d] = key.split('-').map(Number);
+        const base = `${d} ${HEATMAP_MONTHS_GEN[m - 1] || ''}`;
+        return includeYear ? `${base} ${y}` : base;
+    }
+
+    function hmGetTodayKey() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function hmGetLevel(count) {
+        if (count <= 0) return 0;
+        if (count === 1) return 1;
+        if (count === 2) return 2;
+        if (count === 3) return 3;
+        return 4;
+    }
+
+    function renderReadingHeatmap(items) {
+        heatmapItemsCache = Array.isArray(items) ? items : [];
+        const yearsSet = new Set([new Date().getFullYear()]);
+
+        heatmapItemsCache.forEach(item => {
+            const key = hmParseDateKey(item.finished_at);
+            if (key) yearsSet.add(Number(key.slice(0, 4)));
+        });
+
+        const years = Array.from(yearsSet).sort((a, b) => b - a);
+        if (!years.includes(heatmapSelectedYear)) {
+            heatmapSelectedYear = years[0];
+        }
+
+        const pillsEl = document.getElementById('heatmapYearPills');
+        if (pillsEl) {
+            pillsEl.innerHTML = years.map(y => `
+                <button type="button"
+                        class="heatmap-year-pill ${y === heatmapSelectedYear ? 'active' : ''}"
+                        onclick="selectHeatmapYear(${y})">
+                    ${y}
+                </button>
+            `).join('');
+        }
+
+        renderHeatmapForYear(heatmapSelectedYear);
+    }
+
+    function selectHeatmapYear(year) {
+        heatmapSelectedYear = year;
+        heatmapSelectedDateKey = null;
+        renderReadingHeatmap(heatmapItemsCache);
+    }
+
+    function renderHeatmapForYear(year) {
+        const statsEl = document.getElementById('heatmapStatsGrid');
+        const shellEl = document.getElementById('heatmapGridShell');
+        const panelEl = document.getElementById('heatmapDayPanel');
+        const hintEl = document.getElementById('heatmapFooterHint');
+        if (!shellEl) return;
+
+        // Групуємо прочитані твори за датою в обраному році
+        const byDate = new Map();
+        const byMonth = Array(12).fill(0);
+        let yearTotal = 0;
+
+        heatmapItemsCache.forEach(item => {
+            const key = hmParseDateKey(item.finished_at);
+            if (!key || Number(key.slice(0, 4)) !== year) return;
+            if (!byDate.has(key)) byDate.set(key, []);
+            byDate.get(key).push(item);
+            byMonth[Number(key.slice(5, 7)) - 1] += 1;
+            yearTotal += 1;
+        });
+
+        const activeDateKeys = Array.from(byDate.keys()).sort();
+        const activeDaysCount = activeDateKeys.length;
+
+        // Найдовша серія активних днів (streak)
+        let bestStreak = 0;
+        let bestStart = null;
+        let bestEnd = null;
+        let curStreak = 0;
+        let curStart = null;
+        let prevDayNum = null;
+
+        activeDateKeys.forEach(key => {
+            const dayNum = hmDateKeyToDayNum(key);
+            if (prevDayNum !== null && dayNum === prevDayNum + 1) {
+                curStreak += 1;
+            } else {
+                curStreak = 1;
+                curStart = key;
+            }
+            if (curStreak >= bestStreak) {
+                bestStreak = curStreak;
+                bestStart = curStart;
+                bestEnd = key;
+            }
+            prevDayNum = dayNum;
+        });
+
+        // Поточна активна серія (якщо є читання сьогодні або вчора)
+        const todayKey = hmGetTodayKey();
+        const todayNum = hmDateKeyToDayNum(todayKey);
+        let liveStreak = 0;
+        if (year === new Date().getFullYear() && activeDateKeys.length > 0) {
+            const lastKey = activeDateKeys[activeDateKeys.length - 1];
+            const lastNum = hmDateKeyToDayNum(lastKey);
+            if (todayNum - lastNum <= 1) {
+                liveStreak = 1;
+                for (let i = activeDateKeys.length - 2; i >= 0; i--) {
+                    if (hmDateKeyToDayNum(activeDateKeys[i + 1]) - hmDateKeyToDayNum(activeDateKeys[i]) === 1) {
+                        liveStreak += 1;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Піковий день та піковий місяць
+        let peakDayKey = null;
+        let peakDayCount = 0;
+        byDate.forEach((arr, key) => {
+            if (arr.length > peakDayCount || (arr.length === peakDayCount && key > (peakDayKey || ''))) {
+                peakDayCount = arr.length;
+                peakDayKey = key;
+            }
+        });
+
+        let peakMonthIdx = -1;
+        let peakMonthCount = 0;
+        byMonth.forEach((cnt, idx) => {
+            if (cnt > peakMonthCount) {
+                peakMonthCount = cnt;
+                peakMonthIdx = idx;
+            }
+        });
+
+        // Рендеримо 4 метрики
+        if (statsEl) {
+            const streakRange = bestStreak > 1
+                ? `${hmFormatHumanDate(bestStart, false)} – ${hmFormatHumanDate(bestEnd, false)}`
+                : (bestStreak === 1 ? hmFormatHumanDate(bestStart, false) : 'Поки без серій');
+            const liveSuffix = liveStreak > 0 ? ` • зараз ${liveStreak}` : '';
+
+            statsEl.innerHTML = `
+                <div class="heatmap-stat-box">
+                    <span class="heatmap-stat-label">За ${year} рік</span>
+                    <span class="heatmap-stat-val accent">${yearTotal} ${hmPlural(yearTotal, 'твір', 'твори', 'творів')}</span>
+                    <span class="heatmap-stat-sub">${activeDaysCount} ${hmPlural(activeDaysCount, 'активний день', 'активні дні', 'активних днів')}</span>
+                </div>
+                <div class="heatmap-stat-box">
+                    <span class="heatmap-stat-label">Найдовша серія</span>
+                    <span class="heatmap-stat-val">${bestStreak > 0 ? `${bestStreak} ${hmPlural(bestStreak, 'день', 'дні', 'днів')}` : '—'}</span>
+                    <span class="heatmap-stat-sub">${streakRange}${liveSuffix}</span>
+                </div>
+                <div class="heatmap-stat-box">
+                    <span class="heatmap-stat-label">Піковий місяць</span>
+                    <span class="heatmap-stat-val">${peakMonthIdx >= 0 ? HEATMAP_MONTHS_NOM[peakMonthIdx] : '—'}</span>
+                    <span class="heatmap-stat-sub">${peakMonthCount > 0 ? `${peakMonthCount} ${hmPlural(peakMonthCount, 'твір', 'твори', 'творів')}` : 'Немає записів'}</span>
+                </div>
+                <div class="heatmap-stat-box">
+                    <span class="heatmap-stat-label">Рекорд за день</span>
+                    <span class="heatmap-stat-val">${peakDayCount > 0 ? `${peakDayCount} ${hmPlural(peakDayCount, 'твір', 'твори', 'творів')}` : '—'}</span>
+                    <span class="heatmap-stat-sub">${peakDayKey ? hmFormatHumanDate(peakDayKey, false) : 'Немає записів'}</span>
+                </div>
+            `;
+        }
+
+        // Будуємо сітку тижнів (понеділок = 0 ... неділя = 6)
+        const jan1 = new Date(year, 0, 1);
+        const dec31 = new Date(year, 11, 31);
+        const startOffset = (jan1.getDay() + 6) % 7;
+        const gridStart = new Date(year, 0, 1 - startOffset);
+        const endOffset = 6 - ((dec31.getDay() + 6) % 7);
+        const gridEnd = new Date(year, 11, 31 + endOffset);
+
+        const weeks = [];
+        const monthCols = new Map();
+        const cursor = new Date(gridStart);
+
+        while (cursor <= gridEnd) {
+            const weekIdx = weeks.length;
+            const days = [];
+            for (let dow = 0; dow < 7; dow++) {
+                const d = new Date(cursor);
+                const inYear = d.getFullYear() === year;
+                const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                if (inYear && !monthCols.has(d.getMonth())) {
+                    monthCols.set(d.getMonth(), weekIdx);
+                }
+                days.push({ key, inYear });
+                cursor.setDate(cursor.getDate() + 1);
+            }
+            weeks.push(days);
+        }
+
+        const totalWeeks = weeks.length;
+
+        // Мітки місяців точно над відповідними колонками тижнів
+        let lastLabelCol = -3;
+        const monthLabelsHtml = Array.from(monthCols.entries()).map(([mIdx, colIdx]) => {
+            if (colIdx - lastLabelCol < 2) return '';
+            lastLabelCol = colIdx;
+            return `<span class="heatmap-month-label" style="grid-column: ${colIdx + 1};">${HEATMAP_MONTHS_SHORT[mIdx]}</span>`;
+        }).join('');
+
+        // Сітка клітинок
+        const weeksHtml = weeks.map(days => {
+            const cells = days.map(({ key, inYear }) => {
+                if (!inYear) return '<div class="heatmap-cell out-of-year"></div>';
+                const list = byDate.get(key) || [];
+                const cnt = list.length;
+                const lv = hmGetLevel(cnt);
+                const isToday = key === todayKey ? 'is-today' : '';
+                const isSel = key === heatmapSelectedDateKey ? 'selected' : '';
+                const activeCls = cnt > 0 ? 'has-activity' : '';
+
+                let tooltip = `${hmFormatHumanDate(key)} — без завершених творів`;
+                if (cnt > 0) {
+                    const previewTitles = list.slice(0, 2).map(i => i.title).join(', ');
+                    const more = cnt > 2 ? ` +${cnt - 2}` : '';
+                    tooltip = `${hmFormatHumanDate(key)} • ${cnt} ${hmPlural(cnt, 'твір', 'твори', 'творів')}: ${previewTitles}${more}`;
+                }
+
+                const clickAttr = cnt > 0 ? `onclick="selectHeatmapDay('${key}')"` : '';
+                return `<div class="heatmap-cell lv-${lv} ${activeCls} ${isToday} ${isSel}" data-date="${key}" title="${hmEscapeHtml(tooltip)}" ${clickAttr}></div>`;
+            }).join('');
+            return `<div class="heatmap-week-col">${cells}</div>`;
+        }).join('');
+
+        shellEl.innerHTML = `
+            <div class="heatmap-weekdays">
+                <span class="heatmap-weekday">Пн</span>
+                <span class="heatmap-weekday"></span>
+                <span class="heatmap-weekday">Ср</span>
+                <span class="heatmap-weekday"></span>
+                <span class="heatmap-weekday">Пт</span>
+                <span class="heatmap-weekday"></span>
+                <span class="heatmap-weekday">Нд</span>
+            </div>
+            <div class="heatmap-calendar-col">
+                <div class="heatmap-months" style="grid-template-columns: repeat(${totalWeeks}, minmax(0, 1fr));">
+                    ${monthLabelsHtml}
+                </div>
+                <div class="heatmap-weeks-grid" style="grid-template-columns: repeat(${totalWeeks}, minmax(0, 1fr));">
+                    ${weeksHtml}
+                </div>
+            </div>
+        `;
+
+        if (hintEl) {
+            hintEl.innerText = yearTotal > 0
+                ? 'Натисни на зелений квадратик, щоб побачити прочитане в цей день'
+                : 'За цей рік ще немає завершених творів із датою прочитання';
+        }
+
+        // На мобільному прокручуємо до поточного тижня (для поточного року)
+        const scrollWrap = document.getElementById('heatmapScrollWrap');
+        if (scrollWrap && year === new Date().getFullYear()) {
+            requestAnimationFrame(() => {
+                const todayCell = scrollWrap.querySelector('.heatmap-cell.is-today');
+                if (todayCell) {
+                    const targetLeft = Math.max(0, todayCell.offsetLeft - scrollWrap.clientWidth + 90);
+                    scrollWrap.scrollLeft = targetLeft;
+                }
+            });
+        }
+
+        // Оновлюємо або ховаємо панель обраного дня
+        if (heatmapSelectedDateKey && byDate.has(heatmapSelectedDateKey)) {
+            renderHeatmapDayPanel(heatmapSelectedDateKey, byDate.get(heatmapSelectedDateKey));
+        } else if (panelEl) {
+            panelEl.classList.remove('open');
+            panelEl.innerHTML = '';
+        }
+    }
+
+    function selectHeatmapDay(dateKey) {
+        const panelEl = document.getElementById('heatmapDayPanel');
+        const shellEl = document.getElementById('heatmapGridShell');
+
+        if (heatmapSelectedDateKey === dateKey) {
+            heatmapSelectedDateKey = null;
+            if (panelEl) {
+                panelEl.classList.remove('open');
+                panelEl.innerHTML = '';
+            }
+            if (shellEl) {
+                shellEl.querySelectorAll('.heatmap-cell.selected').forEach(el => el.classList.remove('selected'));
+            }
+            return;
+        }
+
+        heatmapSelectedDateKey = dateKey;
+        if (shellEl) {
+            shellEl.querySelectorAll('.heatmap-cell.selected').forEach(el => el.classList.remove('selected'));
+            const activeCell = shellEl.querySelector(`.heatmap-cell[data-date="${dateKey}"]`);
+            if (activeCell) activeCell.classList.add('selected');
+        }
+
+        const dayItems = heatmapItemsCache.filter(i => hmParseDateKey(i.finished_at) === dateKey);
+        renderHeatmapDayPanel(dateKey, dayItems);
+    }
+
+    function closeHeatmapDayPanel() {
+        heatmapSelectedDateKey = null;
+        const panelEl = document.getElementById('heatmapDayPanel');
+        const shellEl = document.getElementById('heatmapGridShell');
+        if (panelEl) {
+            panelEl.classList.remove('open');
+            panelEl.innerHTML = '';
+        }
+        if (shellEl) {
+            shellEl.querySelectorAll('.heatmap-cell.selected').forEach(el => el.classList.remove('selected'));
+        }
+    }
+
+    function renderHeatmapDayPanel(dateKey, items) {
+        const panelEl = document.getElementById('heatmapDayPanel');
+        if (!panelEl || !items || items.length === 0) return;
+
+        const chipsHtml = items.map(item => {
+            const cover = item.cover_url || item.image_url || 'https://via.placeholder.com/60x90';
+            const safeTitle = hmEscapeHtml(item.title);
+            const ratingVal = parseFloat(item.rating);
+            const typeText = item.item_type ? hmEscapeHtml(item.item_type) : '';
+            return `
+                <div class="heatmap-day-chip" onclick="openBookFromHeatmap('${item.id}')">
+                    <img src="${cover}" alt="" loading="lazy">
+                    <div class="heatmap-day-chip-info">
+                        <span class="heatmap-day-chip-title">${safeTitle}</span>
+                        <span class="heatmap-day-chip-meta">
+                            ${ratingVal > 0 ? `<span class="heatmap-day-chip-rating">★ ${ratingVal}</span>` : ''}
+                            ${typeText ? `<span>${typeText}</span>` : ''}
+                        </span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        panelEl.innerHTML = `
+            <div class="heatmap-day-head">
+                <div class="heatmap-day-title">
+                    ${hmFormatHumanDate(dateKey)}
+                    <span>• ${items.length} ${hmPlural(items.length, 'твір', 'твори', 'творів')}</span>
+                </div>
+                <button type="button" class="heatmap-day-close" onclick="closeHeatmapDayPanel()" title="Закрити">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div class="heatmap-day-items">${chipsHtml}</div>
+        `;
+        panelEl.classList.add('open');
+    }
+
+    function openBookFromHeatmap(itemId) {
+        const found = heatmapItemsCache.find(b => String(b.id) === String(itemId));
+        if (found && !loadedItems.find(b => String(b.id) === String(found.id))) {
+            loadedItems.push(found);
+        }
+        openBookDetail(itemId);
     }
 </script>
 </body>
