@@ -3557,10 +3557,10 @@
         }
         
         /* Вітрина полиць у Кабінеті (у стилі Letterboxd) */
-        .shelves-grid {
+.shelves-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+            gap: 12px;
             width: 100%;
         }
         
@@ -3584,30 +3584,69 @@
         }
         
         .shelf-card-collage {
+            position: relative;
             display: flex;
             align-items: center;
-            height: 82px;
-            padding: 4px;
+            height: 98px;
+            padding: 6px;
             border-radius: 10px;
             background: #121212;
             border: 1px solid #242424;
             overflow: hidden;
             box-sizing: border-box;
         }
+
+        .shelf-collage-bg {
+            position: absolute;
+            inset: -12px;
+            width: calc(100% + 24px);
+            height: calc(100% + 24px);
+            object-fit: cover;
+            filter: blur(18px) brightness(0.32) saturate(1.25);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shelf-collage-strip {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+        }
+
+        .shelf-card-collage.has-overflow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 36px;
+            background: linear-gradient(to right, transparent, rgba(18, 18, 18, 0.94));
+            pointer-events: none;
+            z-index: 2;
+        }
         
         .shelf-collage-cover {
-            width: 50px;
-            height: 74px;
+            height: 100%;
+            aspect-ratio: 2 / 3;
+            width: auto;
             border-radius: 6px;
             object-fit: cover;
             background: #242424;
             border: 1.5px solid #121212;
-            box-shadow: -4px 0 10px rgba(0, 0, 0, 0.55);
+            box-shadow: -4px 0 12px rgba(0, 0, 0, 0.65);
             flex-shrink: 0;
+            transition: margin-left 0.22s ease;
         }
         
         .shelf-collage-cover:not(:first-child) {
-            margin-left: -16px;
+            margin-left: -14px;
+        }
+
+        .shelf-card:hover .shelf-collage-cover:not(:first-child) {
+            margin-left: -10px;
         }
         
         .shelf-card-name {
@@ -10713,20 +10752,23 @@
             const encoded = encodeURIComponent(shelf.name);
             const countWord = shelvesPlural(shelf.items.length, 'твір', 'твори', 'творів');
 
-            const covers = shelf.items
+            const sortedUrls = shelf.items
                 .slice()
                 .sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0))
                 .map(i => i.cover_url || i.image_url)
-                .filter(Boolean)
-                .slice(0, 4);
+                .filter(Boolean);
+
+            const covers = Array.from(new Set(sortedUrls)).slice(0, 10);
+            const overflowClass = covers.length >= 7 ? 'has-overflow' : '';
 
             const collageHtml = covers.length > 0
-                ? covers.map(url => `<img class="shelf-collage-cover" src="${url}" alt="" loading="lazy">`).join('')
-                : '<span style="font-size: 12px; color: var(--text-gray); margin: auto;">Без обкладинок</span>';
+                ? `<img class="shelf-collage-bg" src="${covers[0]}" alt="" aria-hidden="true" loading="lazy">
+                   <div class="shelf-collage-strip">${covers.map(url => `<img class="shelf-collage-cover" src="${url}" alt="" loading="lazy">`).join('')}</div>`
+                : '<span style="font-size: 12px; color: var(--text-gray); margin: auto; position: relative; z-index: 1;">Без обкладинок</span>';
 
             return `
                 <div class="shelf-card" onclick="openShelfShowcase(decodeURIComponent('${encoded}'))">
-                    <div class="shelf-card-collage">${collageHtml}</div>
+                    <div class="shelf-card-collage ${overflowClass}">${collageHtml}</div>
                     <div class="shelf-card-name">${safeName}</div>
                     <div class="shelf-card-meta">
                         <span>${shelf.items.length} ${countWord}</span>
