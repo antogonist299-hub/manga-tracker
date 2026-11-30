@@ -5326,25 +5326,6 @@
             }
         }
 
-        /* Відстань між картками Колажу 3×3 та Тір-ліста */
-        .tools-launch-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            width: 100%;
-            margin-bottom: 14px;
-        }
-
-        .tools-launch-grid .collage-launch-card {
-            margin: 0 !important;
-            box-sizing: border-box;
-        }
-
-        /* Страховка, якщо картки лежать без обгортки .tools-launch-grid */
-        :not(.tools-launch-grid) > .collage-launch-card + .collage-launch-card {
-            margin-top: 14px;
-        }
-
         /* Повноекранний режим конструктора тір-ліста на ПК */
         @media (min-width: 768px) {
             .tl-overlay {
@@ -5397,6 +5378,10 @@
             .tl-cover-item {
                 width: 80px;
             }
+        }
+
+        .tools-launch-grid {
+            display: contents;
         }
     </style>
 </head>
