@@ -1178,8 +1178,8 @@
             gap: 12px;
             box-sizing: border-box;
         }
-
-.rating-types-block {
+        
+        .rating-types-block {
             display: flex;
             flex-direction: column;
             gap: 8px;
@@ -3995,7 +3995,7 @@
         }
         
         /* Вітрина полиць у Кабінеті (у стилі Letterboxd) */
-.shelves-grid {
+        .shelves-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
             gap: 12px;
@@ -4674,7 +4674,7 @@
             color: var(--text-gray);
         }
         
-.budget-stats-grid {
+        .budget-stats-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
@@ -4881,6 +4881,449 @@
         
         .budget-planned-note strong {
             color: var(--text-white);
+        }
+
+        /* Конструктор Тір-ліста */
+        .tl-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            z-index: 2210;
+            box-sizing: border-box;
+        }
+
+        .tl-modal {
+            width: 100%;
+            max-width: 1060px;
+            height: 94dvh;
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.82);
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .tl-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .tl-title-input {
+            flex: 1;
+            min-width: 0;
+            background: #1d1d1d !important;
+            border: 1px solid #2f2f2f !important;
+            border-radius: 11px !important;
+            color: var(--text-white) !important;
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            padding: 8px 12px !important;
+            outline: none;
+        }
+
+        .tl-title-input:focus {
+            border-color: var(--accent-green) !important;
+        }
+
+        .tl-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .tl-btn {
+            padding: 7px 11px;
+            border-radius: 9px;
+            border: 1px solid #2f2f2f;
+            background: #1e1e1e;
+            color: var(--text-white);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+
+        .tl-btn:hover {
+            border-color: #4a4a4a;
+            background: #252525;
+        }
+
+        .tl-btn.primary {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #0e140a;
+            font-weight: 700;
+        }
+
+        .tl-btn.primary:hover {
+            filter: brightness(1.08);
+        }
+
+        .tl-btn.active {
+            background: rgba(107, 208, 38, 0.16);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .tl-btn.danger {
+            color: #ff7b7b;
+            border-color: rgba(229, 72, 77, 0.35);
+        }
+
+        .tl-btn.danger:hover {
+            background: rgba(229, 72, 77, 0.14);
+            border-color: #e5484d;
+        }
+
+        .tl-check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-gray);
+            cursor: pointer;
+            margin-left: auto;
+            user-select: none;
+        }
+
+        .tl-check-label input {
+            accent-color: var(--accent-green);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .tl-workspace {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        .tl-board-scroll {
+            flex: 1.15;
+            min-height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-right: 2px;
+        }
+
+        .tl-tier-row {
+            display: flex;
+            align-items: stretch;
+            min-height: 92px;
+            background: #1a1a1a;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.16s, box-shadow 0.16s;
+        }
+
+        .tl-tier-row.drag-over {
+            border-color: var(--accent-green);
+            box-shadow: inset 0 0 0 1px var(--accent-green);
+        }
+
+        .tl-tier-row.pick-target {
+            border-color: rgba(107, 208, 38, 0.45);
+        }
+
+        .tl-tier-badge {
+            width: 78px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 6px 4px;
+            box-sizing: border-box;
+        }
+
+        .tl-tier-label-input {
+            width: 100%;
+            background: transparent !important;
+            border: none !important;
+            text-align: center;
+            font-size: 20px !important;
+            font-weight: 800 !important;
+            line-height: 1.15;
+            padding: 2px !important;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+        }
+
+        .tl-tier-badge-tools {
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            opacity: 0.72;
+            transition: opacity 0.15s;
+        }
+
+        .tl-tier-badge:hover .tl-tier-badge-tools {
+            opacity: 1;
+        }
+
+        .tl-color-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .tl-color-dot input[type="color"] {
+            position: absolute;
+            inset: -4px;
+            opacity: 0;
+            cursor: pointer;
+            width: 28px;
+            height: 28px;
+        }
+
+        .tl-tier-del-btn {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0, 0, 0, 0.32);
+            color: inherit;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .tl-tier-del-btn:hover {
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .tl-tier-items {
+            flex: 1;
+            min-width: 0;
+            padding: 7px;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .tl-tier-empty-hint {
+            margin: auto;
+            font-size: 11px;
+            color: var(--text-gray);
+            opacity: 0.45;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .tl-cover-item {
+            position: relative;
+            width: 54px;
+            aspect-ratio: 2 / 3;
+            border-radius: 7px;
+            overflow: hidden;
+            background: #252525;
+            border: 2px solid transparent;
+            cursor: grab;
+            flex-shrink: 0;
+            transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+            user-select: none;
+        }
+
+        .tl-cover-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .tl-cover-item.selected {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 2px rgba(107, 208, 38, 0.35);
+            transform: scale(1.04);
+        }
+
+        .tl-cover-item.drag-target {
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .tl-cover-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* Панель швидкого переміщення обраної обкладинки */
+        .tl-quickbar {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: #1c2417;
+            border: 1px solid rgba(107, 208, 38, 0.4);
+            flex-shrink: 0;
+        }
+
+        .tl-quickbar.open {
+            display: flex;
+        }
+
+        .tl-quickbar-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-white);
+            max-width: 180px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-right: 4px;
+        }
+
+        .tl-quick-tier-btn {
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.12s;
+        }
+
+        .tl-quick-tier-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* Нижній пул обкладинок */
+        .tl-pool-panel {
+            flex: 0.9;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #181818;
+            border: 1px solid #272727;
+            border-radius: 14px;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .tl-pool-panel.drag-over {
+            border-color: #e5484d;
+        }
+
+        .tl-pool-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .tl-pool-search {
+            flex: 1;
+            min-width: 130px;
+            background: #121212 !important;
+            border: 1px solid #2d2d2d !important;
+            border-radius: 9px !important;
+            color: var(--text-white) !important;
+            font-size: 12px !important;
+            padding: 6px 10px !important;
+            outline: none;
+        }
+
+        .tl-pool-select {
+            background: #121212;
+            border: 1px solid #2d2d2d;
+            border-radius: 9px;
+            color: var(--text-white);
+            font-size: 12px;
+            padding: 6px 8px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .tl-pool-count {
+            font-size: 11px;
+            color: var(--text-gray);
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .tl-pool-grid {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 7px;
+            padding-right: 2px;
+        }
+
+        .tl-pool-grid .tl-cover-item {
+            width: 58px;
+        }
+
+        @media (min-width: 768px) {
+            .tl-modal {
+                padding: 18px;
+            }
+            .tl-tier-badge {
+                width: 102px;
+            }
+            .tl-tier-label-input {
+                font-size: 24px !important;
+            }
+            .tl-cover-item {
+                width: 68px;
+            }
+            .tl-pool-grid .tl-cover-item {
+                width: 66px;
+            }
         }
     </style>
 </head>
@@ -5102,16 +5545,29 @@
                    <div class="top-showcase-grid" id="profileTopGrid"></div>
                </div>
 
-               <!-- Кнопка відкриття конструктора Колажу 3×3 -->
-               <div class="collage-launch-card" onclick="openCollageModal()">
-                   <div class="collage-launch-left">
-                       <div class="collage-launch-icon"><i class="ph-fill ph-squares-four"></i></div>
-                       <div class="collage-launch-text">
-                           <div class="collage-launch-title">Створити колаж 3×3</div>
-                           <div class="collage-launch-sub">Обери 9 уюблених обкладинок і збережи PNG</div>
+               <!-- Інструменти генерації PNG (Колаж 3×3 + Тір-ліст) -->
+               <div class="tools-launch-grid">
+                   <div class="collage-launch-card" onclick="openCollageModal()">
+                       <div class="collage-launch-left">
+                           <div class="collage-launch-icon"><i class="ph-fill ph-squares-four"></i></div>
+                           <div class="collage-launch-text">
+                               <div class="collage-launch-title">Створити колаж 3×3</div>
+                               <div class="collage-launch-sub">Обери 9 улюблених обкладинок і збережи PNG</div>
+                           </div>
                        </div>
+                       <i class="ph ph-caret-right collage-launch-arrow"></i>
                    </div>
-                   <i class="ph ph-caret-right collage-launch-arrow"></i>
+
+                   <div class="collage-launch-card" onclick="openTierListBuilder()">
+                       <div class="collage-launch-left">
+                           <div class="collage-launch-icon"><i class="ph-fill ph-rows"></i></div>
+                           <div class="collage-launch-text">
+                               <div class="collage-launch-title">Конструктор тір-ліста</div>
+                               <div class="collage-launch-sub">Розкидай обкладинки по S–D тирах і збережи PNG</div>
+                           </div>
+                       </div>
+                       <i class="ph ph-caret-right collage-launch-arrow"></i>
+                   </div>
                </div>
 
                <!-- Кнопка запуску «Підсумки року» -->
@@ -5835,6 +6291,64 @@
             <div id="ratingShowcaseGrid" class="rating-showcase-grid"></div>
         </div>
     </div>
+
+    <!-- Конструктор Тір-ліста -->
+        <div id="tierListOverlay" class="tl-overlay" onclick="closeTierListBuilder()">
+            <div class="tl-modal" onclick="event.stopPropagation()">
+                <div class="tl-header">
+                    <i class="ph-fill ph-rows" style="color: var(--accent-green); font-size: 22px; flex-shrink: 0;"></i>
+                    <input type="text" id="tlTitleInput" class="tl-title-input" value="Мій тір-ліст" placeholder="Назва тір-ліста..." oninput="tlUpdateTitle(this.value)">
+                    <button type="button" class="modal-close" onclick="closeTierListBuilder()"><i class="ph ph-x"></i></button>
+                </div>
+
+                <div class="tl-toolbar">
+                    <button type="button" class="tl-btn" onclick="tlAddTier()">
+                        <i class="ph ph-plus"></i> Тир
+                    </button>
+                    <button type="button" class="tl-btn" onclick="tlAutoFillByRatings()" title="Автоматично розкидати оцінені твори (5★ → S, 4.5★ → A, 4★ → B, 3.5★ → C, ≤3★ → D)">
+                        <i class="ph ph-magic-wand"></i> За оцінками
+                    </button>
+                    <button type="button" class="tl-btn danger" onclick="tlClearAllTiers()">
+                        <i class="ph ph-trash"></i> Очистити
+                    </button>
+                    <label class="tl-check-label">
+                        <input type="checkbox" id="tlHideEmptyCheckbox" checked onchange="tlToggleHideEmpty(this.checked)">
+                        Ховати порожні на PNG
+                    </label>
+                    <button type="button" id="tlExportBtn" class="tl-btn primary" onclick="exportTierListPng()">
+                        <i class="ph ph-download-simple"></i> Зберегти PNG
+                    </button>
+                </div>
+
+                <div class="tl-workspace">
+                    <div id="tlBoard" class="tl-board-scroll"></div>
+
+                    <div id="tlQuickBar" class="tl-quickbar"></div>
+
+                    <div id="tlPoolPanel" class="tl-pool-panel"
+                         ondragover="tlOnPoolDragOver(event)"
+                         ondragleave="tlOnPoolDragLeave(event)"
+                         ondrop="tlOnDropOnPool(event)">
+                        <div class="tl-pool-controls">
+                            <input type="text" id="tlPoolSearch" class="tl-pool-search" placeholder="Пошук у бібліотеці..." oninput="tlSetSearch(this.value)">
+                            <select id="tlStatusFilter" class="tl-pool-select" onchange="tlSetStatusFilter(this.value)">
+                                <option value="all">Усі статуси</option>
+                                <option value="read">Прочитані</option>
+                                <option value="rated">Лише з оцінкою</option>
+                            </select>
+                            <select id="tlTypeFilter" class="tl-pool-select" onchange="tlSetTypeFilter(this.value)">
+                                <option value="all">Усі типи</option>
+                            </select>
+                            <button type="button" id="tlOnePerSeriesBtn" class="tl-btn active" onclick="tlToggleOnePerSeries()" title="Показувати одну обкладинку замість усіх томів серії">
+                                <i class="ph ph-stack"></i> 1 том на серію
+                            </button>
+                            <span id="tlPoolCount" class="tl-pool-count"></span>
+                        </div>
+                        <div id="tlPoolGrid" class="tl-pool-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     
 <script>
     // ВСТАВ СВОЇ ДАНІ ТУТ:
@@ -5873,6 +6387,10 @@
     
     // Реакція на системну кнопку «Назад» на телефоні
     window.addEventListener('popstate', () => {
+        if (isScreenOpen('tierListOverlay')) {
+            closeTierListBuilder(true);
+            return;
+        }
         if (isScreenOpen('ratingShowcaseOverlay')) {
             closeRatingShowcase(true);
             return;
@@ -12807,6 +13325,903 @@
         const overlay = document.getElementById('ratingShowcaseOverlay');
         if (overlay) overlay.style.display = 'none';
         openBookDetail(itemId);
+    }
+    // --- Конструктор Тір-ліста з експортом PNG ---
+    const TL_DRAFT_KEY = 'polychka_tierlist_draft_v1';
+    const TL_DEFAULT_COLORS = ['#ff5c5c', '#ff9f43', '#feca57', '#6bd026', '#48dbfb', '#a55eea', '#fd79a8', '#778ca3'];
+
+    let tlState = {
+        title: 'Мій тір-ліст',
+        tiers: [
+            { id: 'tl_s', label: 'S', color: '#ff5c5c', items: [] },
+            { id: 'tl_a', label: 'A', color: '#ff9f43', items: [] },
+            { id: 'tl_b', label: 'B', color: '#feca57', items: [] },
+            { id: 'tl_c', label: 'C', color: '#6bd026', items: [] },
+            { id: 'tl_d', label: 'D', color: '#48dbfb', items: [] }
+        ],
+        library: [],
+        itemMap: new Map(),
+        selectedItemId: null,
+        selectedFromTierId: null,
+        draggedItemId: null,
+        filterSearch: '',
+        filterStatus: 'all',
+        filterType: 'all',
+        onePerSeries: true,
+        hideEmptyOnExport: true
+    };
+
+    function tlEscapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function tlContrastColor(hex) {
+        const clean = String(hex || '#6bd026').replace('#', '');
+        if (clean.length !== 6) return '#111111';
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return lum > 0.56 ? '#111111' : '#ffffff';
+    }
+
+    function tlSaveDraft() {
+        try {
+            const payload = {
+                title: tlState.title,
+                tiers: tlState.tiers,
+                hideEmptyOnExport: tlState.hideEmptyOnExport
+            };
+            localStorage.setItem(TL_DRAFT_KEY, JSON.stringify(payload));
+        } catch (e) {}
+    }
+
+    function tlLoadDraft() {
+        try {
+            const raw = localStorage.getItem(TL_DRAFT_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.tiers) && parsed.tiers.length > 0) {
+                tlState.title = typeof parsed.title === 'string' ? parsed.title : 'Мій тір-ліст';
+                tlState.tiers = parsed.tiers.map((t, idx) => ({
+                    id: t.id || ('tl_' + Date.now() + '_' + idx),
+                    label: String(t.label ?? ''),
+                    color: t.color || TL_DEFAULT_COLORS[idx % TL_DEFAULT_COLORS.length],
+                    items: Array.isArray(t.items) ? t.items.map(String) : []
+                }));
+                if (typeof parsed.hideEmptyOnExport === 'boolean') {
+                    tlState.hideEmptyOnExport = parsed.hideEmptyOnExport;
+                }
+            }
+        } catch (e) {}
+    }
+
+    async function tlEnsureLibraryLoaded() {
+        let source = [];
+        if (typeof diaryAllItems !== 'undefined' && Array.isArray(diaryAllItems) && diaryAllItems.length > 0) {
+            source = diaryAllItems;
+        } else if (typeof budgetItemsCache !== 'undefined' && Array.isArray(budgetItemsCache) && budgetItemsCache.length > 0) {
+            source = budgetItemsCache;
+        } else if (typeof loadedItems !== 'undefined' && Array.isArray(loadedItems) && loadedItems.length > 0) {
+            source = loadedItems;
+        } else {
+            const { data: { session } } = await supaClient.auth.getSession();
+            if (session) {
+                const { data } = await supaClient
+                    .from('reading_items')
+                    .select('*')
+                    .eq('user_id', session.user.id);
+                if (Array.isArray(data)) source = data;
+            }
+        }
+
+        // Беремо твори, які мають обкладинку
+        tlState.library = source.filter(i => i && (i.cover_url || i.image_url));
+        tlState.itemMap = new Map(tlState.library.map(i => [String(i.id), i]));
+
+        // Прибираємо зі збереженої чернетки ID видалених книг
+        tlState.tiers.forEach(tier => {
+            tier.items = tier.items.filter(id => tlState.itemMap.has(String(id)));
+        });
+
+        // Наповнюємо селект типів творів
+        const typeSelect = document.getElementById('tlTypeFilter');
+        if (typeSelect) {
+            const types = Array.from(new Set(
+                tlState.library
+                    .map(i => (i.item_type || '').trim())
+                    .filter(Boolean)
+            )).sort((a, b) => a.localeCompare(b, 'uk'));
+
+            const prev = tlState.filterType;
+            typeSelect.innerHTML = '<option value="all">Усі типи</option>' +
+                types.map(t => `<option value="${tlEscapeHtml(t)}">${tlEscapeHtml(t)}</option>`).join('');
+            typeSelect.value = types.includes(prev) ? prev : 'all';
+            tlState.filterType = typeSelect.value;
+        }
+    }
+
+    async function openTierListBuilder() {
+        tlLoadDraft();
+        await tlEnsureLibraryLoaded();
+
+        const titleInput = document.getElementById('tlTitleInput');
+        if (titleInput) titleInput.value = tlState.title;
+
+        const hideCb = document.getElementById('tlHideEmptyCheckbox');
+        if (hideCb) hideCb.checked = tlState.hideEmptyOnExport;
+
+        tlState.selectedItemId = null;
+        tlState.selectedFromTierId = null;
+
+        tlRenderAll();
+
+        const overlay = document.getElementById('tierListOverlay');
+        if (overlay && !isScreenOpen('tierListOverlay')) {
+            history.pushState({ appLayer: 'tierList' }, '');
+            overlay.style.display = 'flex';
+        }
+    }
+
+    function closeTierListBuilder(fromPopState = false) {
+        if (!fromPopState && history.state?.appLayer === 'tierList') {
+            history.back();
+            return;
+        }
+        const overlay = document.getElementById('tierListOverlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+
+    function tlUpdateTitle(val) {
+        tlState.title = val;
+        tlSaveDraft();
+    }
+
+    function tlToggleHideEmpty(checked) {
+        tlState.hideEmptyOnExport = !!checked;
+        tlSaveDraft();
+    }
+
+    function tlSetSearch(val) {
+        tlState.filterSearch = String(val || '').trim().toLowerCase();
+        tlRenderPool();
+    }
+
+    function tlSetStatusFilter(val) {
+        tlState.filterStatus = val;
+        tlRenderPool();
+    }
+
+    function tlSetTypeFilter(val) {
+        tlState.filterType = val;
+        tlRenderPool();
+    }
+
+    function tlToggleOnePerSeries() {
+        tlState.onePerSeries = !tlState.onePerSeries;
+        const btn = document.getElementById('tlOnePerSeriesBtn');
+        if (btn) btn.classList.toggle('active', tlState.onePerSeries);
+        tlRenderPool();
+    }
+
+    function tlAddTier() {
+        const nextIdx = tlState.tiers.length;
+        const defaultNames = ['S', 'A', 'B', 'C', 'D', 'E', 'F'];
+        tlState.tiers.push({
+            id: 'tl_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+            label: defaultNames[nextIdx] || `T${nextIdx + 1}`,
+            color: TL_DEFAULT_COLORS[nextIdx % TL_DEFAULT_COLORS.length],
+            items: []
+        });
+        tlSaveDraft();
+        tlRenderAll();
+    }
+
+    function tlRemoveTier(tierId) {
+        if (tlState.tiers.length <= 1) return;
+        tlState.tiers = tlState.tiers.filter(t => t.id !== tierId);
+        if (tlState.selectedFromTierId === tierId) {
+            tlState.selectedItemId = null;
+            tlState.selectedFromTierId = null;
+        }
+        tlSaveDraft();
+        tlRenderAll();
+    }
+
+    function tlUpdateTierLabel(tierId, val) {
+        const tier = tlState.tiers.find(t => t.id === tierId);
+        if (!tier) return;
+        tier.label = val;
+        tlSaveDraft();
+        if (tlState.selectedItemId) tlRenderQuickBar();
+    }
+
+    function tlUpdateTierColor(tierId, color) {
+        const tier = tlState.tiers.find(t => t.id === tierId);
+        if (!tier) return;
+        tier.color = color;
+        tlSaveDraft();
+        tlRenderBoard();
+        tlRenderQuickBar();
+    }
+
+    function tlGetDisplayTitle(item) {
+        if (tlState.onePerSeries && item.series_id && typeof allSeries !== 'undefined' && Array.isArray(allSeries)) {
+            const s = allSeries.find(x => String(x.id) === String(item.series_id));
+            if (s && s.title) return s.title;
+        }
+        return item.title || 'Без назви';
+    }
+
+    function tlGetPlacedIdSet() {
+        const set = new Set();
+        tlState.tiers.forEach(t => t.items.forEach(id => set.add(String(id))));
+        return set;
+    }
+
+    function tlPlaceItemInTier(itemId, targetTierId, beforeItemId = null) {
+        const idStr = String(itemId);
+        if (!tlState.itemMap.has(idStr)) return;
+
+        // Видаляємо з усіх тирів, де обкладинка могла бути раніше
+        tlState.tiers.forEach(t => {
+            t.items = t.items.filter(x => x !== idStr);
+        });
+
+        const target = tlState.tiers.find(t => t.id === targetTierId);
+        if (!target) return;
+
+        if (beforeItemId) {
+            const idx = target.items.indexOf(String(beforeItemId));
+            if (idx >= 0) target.items.splice(idx, 0, idStr);
+            else target.items.push(idStr);
+        } else {
+            target.items.push(idStr);
+        }
+
+        tlSaveDraft();
+        tlRenderAll();
+    }
+
+    function tlRemoveItemFromBoard(itemId) {
+        const idStr = String(itemId);
+        tlState.tiers.forEach(t => {
+            t.items = t.items.filter(x => x !== idStr);
+        });
+        if (tlState.selectedItemId === idStr) {
+            tlState.selectedItemId = null;
+            tlState.selectedFromTierId = null;
+        }
+        tlSaveDraft();
+        tlRenderAll();
+    }
+
+    function tlShiftSelected(dir) {
+        if (!tlState.selectedItemId || !tlState.selectedFromTierId) return;
+        const tier = tlState.tiers.find(t => t.id === tlState.selectedFromTierId);
+        if (!tier) return;
+        const idx = tier.items.indexOf(tlState.selectedItemId);
+        const nextIdx = idx + dir;
+        if (idx < 0 || nextIdx < 0 || nextIdx >= tier.items.length) return;
+        const tmp = tier.items[idx];
+        tier.items[idx] = tier.items[nextIdx];
+        tier.items[nextIdx] = tmp;
+        tlSaveDraft();
+        tlRenderAll();
+    }
+
+    function tlSelectCover(itemId, sourceTierId, event) {
+        if (event) event.stopPropagation();
+        const idStr = String(itemId);
+
+        if (tlState.selectedItemId === idStr) {
+            tlState.selectedItemId = null;
+            tlState.selectedFromTierId = null;
+        } else {
+            tlState.selectedItemId = idStr;
+            tlState.selectedFromTierId = sourceTierId || null;
+        }
+        tlRenderAll();
+    }
+
+    function tlHandleTierRowClick(tierId) {
+        if (!tlState.selectedItemId) return;
+        const movingId = tlState.selectedItemId;
+        tlState.selectedItemId = null;
+        tlState.selectedFromTierId = null;
+        tlPlaceItemInTier(movingId, tierId);
+    }
+
+    function tlClearAllTiers() {
+        const hasAny = tlState.tiers.some(t => t.items.length > 0);
+        if (!hasAny) return;
+        if (!confirm('Очистити всі обкладинки з тір-ліста?')) return;
+        tlState.tiers.forEach(t => { t.items = []; });
+        tlState.selectedItemId = null;
+        tlState.selectedFromTierId = null;
+        tlSaveDraft();
+        tlRenderAll();
+    }
+
+    function tlAutoFillByRatings() {
+        const rated = tlGetFilteredCandidates(true).filter(i => parseFloat(i.rating) > 0);
+        if (rated.length === 0) {
+            alert('Немає оцінених творів із обкладинками для автозаповнення.');
+            return;
+        }
+
+        const hasExisting = tlState.tiers.some(t => t.items.length > 0);
+        if (hasExisting && !confirm('Замінити поточний тір-ліст автозаповненням за оцінками?')) {
+            return;
+        }
+
+        tlState.tiers.forEach(t => { t.items = []; });
+        const maxIdx = tlState.tiers.length - 1;
+
+        rated.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+
+        rated.forEach(item => {
+            const r = parseFloat(item.rating);
+            let idx = 4;
+            if (r >= 5) idx = 0;
+            else if (r >= 4.5) idx = 1;
+            else if (r >= 4) idx = 2;
+            else if (r >= 3.5) idx = 3;
+            else idx = 4;
+            tlState.tiers[Math.min(idx, maxIdx)].items.push(String(item.id));
+        });
+
+        tlState.selectedItemId = null;
+        tlState.selectedFromTierId = null;
+        tlSaveDraft();
+        tlRenderAll();
+    }
+
+    // Drag & Drop (ПК)
+    function tlOnDragStart(event, itemId) {
+        tlState.draggedItemId = String(itemId);
+        if (event.dataTransfer) {
+            event.dataTransfer.effectAllowed = 'move';
+            event.dataTransfer.setData('text/plain', String(itemId));
+        }
+    }
+
+    function tlOnTierDragOver(event) {
+        event.preventDefault();
+        const row = event.currentTarget.closest('.tl-tier-row');
+        if (row) row.classList.add('drag-over');
+    }
+
+    function tlOnTierDragLeave(event) {
+        const row = event.currentTarget.closest('.tl-tier-row');
+        if (row) row.classList.remove('drag-over');
+    }
+
+    function tlOnDropOnTier(event, tierId) {
+        event.preventDefault();
+        const row = event.currentTarget.closest('.tl-tier-row');
+        if (row) row.classList.remove('drag-over');
+        const id = tlState.draggedItemId || event.dataTransfer?.getData('text/plain');
+        tlState.draggedItemId = null;
+        if (id) tlPlaceItemInTier(id, tierId);
+    }
+
+    function tlOnItemDragOver(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.currentTarget.classList.add('drag-target');
+    }
+
+    function tlOnItemDragLeave(event) {
+        event.currentTarget.classList.remove('drag-target');
+    }
+
+    function tlOnDropOnItem(event, tierId, beforeItemId) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.currentTarget.classList.remove('drag-target');
+        const id = tlState.draggedItemId || event.dataTransfer?.getData('text/plain');
+        tlState.draggedItemId = null;
+        if (id && String(id) !== String(beforeItemId)) {
+            tlPlaceItemInTier(id, tierId, beforeItemId);
+        }
+    }
+
+    function tlOnPoolDragOver(event) {
+        event.preventDefault();
+        const panel = document.getElementById('tlPoolPanel');
+        if (panel) panel.classList.add('drag-over');
+    }
+
+    function tlOnPoolDragLeave() {
+        const panel = document.getElementById('tlPoolPanel');
+        if (panel) panel.classList.remove('drag-over');
+    }
+
+    function tlOnDropOnPool(event) {
+        event.preventDefault();
+        const panel = document.getElementById('tlPoolPanel');
+        if (panel) panel.classList.remove('drag-over');
+        const id = tlState.draggedItemId || event.dataTransfer?.getData('text/plain');
+        tlState.draggedItemId = null;
+        if (id) tlRemoveItemFromBoard(id);
+    }
+
+    function tlGetFilteredCandidates(ignorePlaced = false) {
+        const placedIds = ignorePlaced ? new Set() : tlGetPlacedIdSet();
+        const placedSeriesIds = new Set();
+        if (!ignorePlaced && tlState.onePerSeries) {
+            placedIds.forEach(id => {
+                const it = tlState.itemMap.get(id);
+                if (it && it.series_id) placedSeriesIds.add(String(it.series_id));
+            });
+        }
+
+        let list = tlState.library.slice();
+
+        if (tlState.filterStatus === 'read') {
+            list = list.filter(i => i.status === 'read');
+        } else if (tlState.filterStatus === 'rated') {
+            list = list.filter(i => parseFloat(i.rating) > 0);
+        }
+
+        if (tlState.filterType !== 'all') {
+            list = list.filter(i => (i.item_type || '').trim() === tlState.filterType);
+        }
+
+        if (tlState.filterSearch) {
+            const q = tlState.filterSearch;
+            list = list.filter(i => {
+                const title = (i.title || '').toLowerCase();
+                const author = (i.author || '').toLowerCase();
+                const display = tlGetDisplayTitle(i).toLowerCase();
+                return title.includes(q) || author.includes(q) || display.includes(q);
+            });
+        }
+
+        // Групуємо по серії (залишаємо 1-й том), якщо увімкнено перемикач
+        if (tlState.onePerSeries) {
+            const bySeries = new Map();
+            const singles = [];
+            list.forEach(item => {
+                if (!item.series_id) {
+                    singles.push(item);
+                } else {
+                    const sid = String(item.series_id);
+                    if (!bySeries.has(sid)) bySeries.set(sid, []);
+                    bySeries.get(sid).push(item);
+                }
+            });
+
+            const repSeriesItems = [];
+            bySeries.forEach((vols, sid) => {
+                if (placedSeriesIds.has(sid)) return;
+                vols.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'uk', { numeric: true, sensitivity: 'base' }));
+                // Для автозаповнення за оцінками беремо середню оцінку серії віртуально
+                const rep = Object.assign({}, vols[0]);
+                const ratedVols = vols.filter(v => parseFloat(v.rating) > 0);
+                if (ratedVols.length > 0 && !(parseFloat(rep.rating) > 0)) {
+                    rep.rating = ratedVols.reduce((s, v) => s + parseFloat(v.rating), 0) / ratedVols.length;
+                }
+                repSeriesItems.push(rep);
+            });
+            list = [...singles, ...repSeriesItems];
+        }
+
+        if (!ignorePlaced) {
+            list = list.filter(i => !placedIds.has(String(i.id)));
+        }
+
+        list.sort((a, b) => {
+            const ra = parseFloat(a.rating) || 0;
+            const rb = parseFloat(b.rating) || 0;
+            if (rb !== ra) return rb - ra;
+            return tlGetDisplayTitle(a).localeCompare(tlGetDisplayTitle(b), 'uk', { numeric: true, sensitivity: 'base' });
+        });
+
+        return list;
+    }
+
+    function tlRenderAll() {
+        tlRenderBoard();
+        tlRenderQuickBar();
+        tlRenderPool();
+    }
+
+    function tlRenderBoard() {
+        const board = document.getElementById('tlBoard');
+        if (!board) return;
+
+        const pickingMode = !!tlState.selectedItemId;
+
+        board.innerHTML = tlState.tiers.map(tier => {
+            const textColor = tlContrastColor(tier.color);
+            const coversHtml = tier.items.length > 0
+                ? tier.items.map(id => {
+                    const item = tlState.itemMap.get(String(id));
+                    if (!item) return '';
+                    const url = item.cover_url || item.image_url;
+                    const title = tlEscapeHtml(tlGetDisplayTitle(item));
+                    const selClass = tlState.selectedItemId === String(id) ? 'selected' : '';
+                    return `
+                        <div class="tl-cover-item ${selClass}"
+                             draggable="true"
+                             title="${title}"
+                             ondragstart="tlOnDragStart(event, '${id}')"
+                             ondragover="tlOnItemDragOver(event)"
+                             ondragleave="tlOnItemDragLeave(event)"
+                             ondrop="tlOnDropOnItem(event, '${tier.id}', '${id}')"
+                             onclick="tlSelectCover('${id}', '${tier.id}', event)">
+                            <img src="${url}" alt="${title}" loading="lazy">
+                        </div>
+                    `;
+                }).join('')
+                : `<span class="tl-tier-empty-hint">${pickingMode ? 'Натисни сюди, щоб перенести' : 'Перетягни обкладинки сюди'}</span>`;
+
+            return `
+                <div class="tl-tier-row ${pickingMode ? 'pick-target' : ''}">
+                    <div class="tl-tier-badge" style="background: ${tier.color}; color: ${textColor};">
+                        <input type="text"
+                               class="tl-tier-label-input"
+                               style="color: ${textColor};"
+                               value="${tlEscapeHtml(tier.label)}"
+                               maxlength="18"
+                               aria-label="Назва тиру"
+                               oninput="tlUpdateTierLabel('${tier.id}', this.value)">
+                        <div class="tl-tier-badge-tools">
+                            <label class="tl-color-dot" title="Змінити колір тиру">
+                                <i class="ph-fill ph-palette"></i>
+                                <input type="color" value="${tier.color}" oninput="tlUpdateTierColor('${tier.id}', this.value)">
+                            </label>
+                            ${tlState.tiers.length > 1 ? `
+                                <button type="button" class="tl-tier-del-btn" title="Видалити тир" onclick="tlRemoveTier('${tier.id}')">
+                                    <i class="ph ph-x"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <div class="tl-tier-items"
+                         onclick="tlHandleTierRowClick('${tier.id}')"
+                         ondragover="tlOnTierDragOver(event)"
+                         ondragleave="tlOnTierDragLeave(event)"
+                         ondrop="tlOnDropOnTier(event, '${tier.id}')">
+                        ${coversHtml}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function tlRenderQuickBar() {
+        const bar = document.getElementById('tlQuickBar');
+        if (!bar) return;
+
+        if (!tlState.selectedItemId) {
+            bar.classList.remove('open');
+            bar.innerHTML = '';
+            return;
+        }
+
+        const item = tlState.itemMap.get(tlState.selectedItemId);
+        if (!item) {
+            bar.classList.remove('open');
+            return;
+        }
+
+        const safeName = tlEscapeHtml(tlGetDisplayTitle(item));
+        const tierBtns = tlState.tiers.map(t => `
+            <button type="button"
+                    class="tl-quick-tier-btn"
+                    style="background: ${t.color}; color: ${tlContrastColor(t.color)};"
+                    onclick="tlHandleTierRowClick('${t.id}')">
+                ${tlEscapeHtml(t.label || '•')}
+            </button>
+        `).join('');
+
+        const orderControls = tlState.selectedFromTierId ? `
+            <button type="button" class="tl-btn" onclick="tlShiftSelected(-1)" title="Вліво"><i class="ph ph-arrow-left"></i></button>
+            <button type="button" class="tl-btn" onclick="tlShiftSelected(1)" title="Вправо"><i class="ph ph-arrow-right"></i></button>
+            <button type="button" class="tl-btn danger" onclick="tlRemoveItemFromBoard('${tlState.selectedItemId}')" title="Повернути в пул"><i class="ph ph-x"></i> Прибрати</button>
+        ` : `
+            <button type="button" class="tl-btn" onclick="tlSelectCover('${tlState.selectedItemId}', null, event)">Скасувати</button>
+        `;
+
+        bar.innerHTML = `
+            <span class="tl-quickbar-name">${safeName} →</span>
+            ${tierBtns}
+            <div style="margin-left: auto; display: flex; gap: 5px;">${orderControls}</div>
+        `;
+        bar.classList.add('open');
+    }
+
+    function tlRenderPool() {
+        const grid = document.getElementById('tlPoolGrid');
+        const countEl = document.getElementById('tlPoolCount');
+        if (!grid) return;
+
+        const candidates = tlGetFilteredCandidates(false);
+        if (countEl) countEl.innerText = `У пулі: ${candidates.length}`;
+
+        if (candidates.length === 0) {
+            grid.innerHTML = '<span style="color: var(--text-gray); font-size: 12px; margin: auto;">Усі відповідні обкладинки вже на дошці або нічого не знайдено</span>';
+            return;
+        }
+
+        grid.innerHTML = candidates.map(item => {
+            const id = String(item.id);
+            const url = item.cover_url || item.image_url;
+            const title = tlEscapeHtml(tlGetDisplayTitle(item));
+            const selClass = tlState.selectedItemId === id ? 'selected' : '';
+            return `
+                <div class="tl-cover-item ${selClass}"
+                     draggable="true"
+                     title="${title}"
+                     ondragstart="tlOnDragStart(event, '${id}')"
+                     onclick="tlSelectCover('${id}', null, event)">
+                    <img src="${url}" alt="${title}" loading="lazy">
+                </div>
+            `;
+        }).join('');
+    }
+
+    // --- Генерація PNG на Canvas ---
+    function tlRoundRectPath(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+    }
+
+    function tlLoadCorsImage(url) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = () => resolve(null);
+            // Невеликий query-параметр гарантує свіжу CORS-відповідь від CDN, не з кешу звичайного <img>
+            const sep = url.includes('?') ? '&' : '?';
+            img.src = url.startsWith('data:') ? url : (url + sep + 'tl_export=1');
+        });
+    }
+
+    function tlDrawCoverImage(ctx, img, x, y, w, h, r) {
+        ctx.save();
+        tlRoundRectPath(ctx, x, y, w, h, r);
+        ctx.clip();
+
+        const imgRatio = img.naturalWidth / img.naturalHeight;
+        const boxRatio = w / h;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+        if (imgRatio > boxRatio) {
+            sw = img.naturalHeight * boxRatio;
+            sx = (img.naturalWidth - sw) / 2;
+        } else {
+            sh = img.naturalWidth / boxRatio;
+            sy = (img.naturalHeight - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        ctx.restore();
+    }
+
+    function tlDrawTierBadgeText(ctx, text, cx, cy, maxW, color) {
+        const clean = String(text || '').trim() || '—';
+        let fontSize = 52;
+        if (clean.length >= 3) fontSize = 36;
+        if (clean.length >= 6) fontSize = 24;
+        if (clean.length >= 11) fontSize = 19;
+
+        ctx.fillStyle = color;
+        ctx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const words = clean.split(/\s+/);
+        const lines = [];
+        let current = '';
+        words.forEach(w => {
+            const test = current ? `${current} ${w}` : w;
+            if (ctx.measureText(test).width <= maxW || !current) {
+                current = test;
+            } else {
+                lines.push(current);
+                current = w;
+            }
+        });
+        if (current) lines.push(current);
+
+        const lineHeight = fontSize * 1.18;
+        const startY = cy - ((lines.length - 1) * lineHeight) / 2;
+        lines.slice(0, 3).forEach((line, i) => {
+            ctx.fillText(line, cx, startY + i * lineHeight, maxW);
+        });
+    }
+
+    async function exportTierListPng() {
+        const activeTiers = tlState.hideEmptyOnExport
+            ? tlState.tiers.filter(t => t.items.length > 0)
+            : tlState.tiers.slice();
+
+        if (activeTiers.length === 0) {
+            alert('Додай хоча б одну обкладинку в тір-ліст перед збереженням.');
+            return;
+        }
+
+        const btn = document.getElementById('tlExportBtn');
+        const prevBtnHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="ph ph-spinner"></i> Генерація...';
+        }
+
+        try {
+            // Завантажуємо всі потрібні зображення паралельно
+            const uniqueIds = Array.from(new Set(activeTiers.flatMap(t => t.items)));
+            const loadedImgs = new Map();
+            await Promise.all(uniqueIds.map(async id => {
+                const item = tlState.itemMap.get(String(id));
+                const url = item ? (item.cover_url || item.image_url) : null;
+                if (url) {
+                    const img = await tlLoadCorsImage(url);
+                    if (img) loadedImgs.set(String(id), img);
+                }
+            }));
+
+            const W = 1400;
+            const PAD = 36;
+            const BADGE_W = 148;
+            const ROW_PAD = 14;
+            const GAP = 10;
+            const COVER_W = 104;
+            const COVER_H = 156;
+            const COLS = 10;
+            const ROW_GAP = 12;
+
+            const titleText = (tlState.title || '').trim();
+            const headerH = titleText ? 68 : 0;
+            const footerH = 34;
+
+            const rowMetrics = activeTiers.map(tier => {
+                const rowsCount = Math.max(1, Math.ceil(tier.items.length / COLS));
+                const h = Math.max(184, rowsCount * COVER_H + (rowsCount - 1) * GAP + ROW_PAD * 2);
+                return { tier, h };
+            });
+
+            const totalRowsH = rowMetrics.reduce((s, r) => s + r.h, 0) + (rowMetrics.length - 1) * ROW_GAP;
+            const H = PAD + headerH + totalRowsH + footerH + PAD;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            // Фон
+            ctx.fillStyle = '#111111';
+            ctx.fillRect(0, 0, W, H);
+
+            // Заголовок
+            let cursorY = PAD;
+            if (titleText) {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(titleText, PAD, cursorY + 24, W - PAD * 2 - 160);
+
+                ctx.fillStyle = '#8e8e93';
+                ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText(`${uniqueIds.length} тайтлів`, W - PAD, cursorY + 26);
+
+                cursorY += headerH;
+            }
+
+            // Ряди тирів
+            rowMetrics.forEach(({ tier, h }) => {
+                const rowX = PAD;
+                const rowW = W - PAD * 2;
+
+                // Картка ряду
+                tlRoundRectPath(ctx, rowX, cursorY, rowW, h, 14);
+                ctx.fillStyle = '#191919';
+                ctx.fill();
+                ctx.strokeStyle = '#2a2a2a';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Кольоровий бейдж ліворуч
+                ctx.save();
+                tlRoundRectPath(ctx, rowX, cursorY, rowW, h, 14);
+                ctx.clip();
+                ctx.fillStyle = tier.color;
+                ctx.fillRect(rowX, cursorY, BADGE_W, h);
+                ctx.restore();
+
+                tlDrawTierBadgeText(
+                    ctx,
+                    tier.label,
+                    rowX + BADGE_W / 2,
+                    cursorY + h / 2,
+                    BADGE_W - 22,
+                    tlContrastColor(tier.color)
+                );
+
+                // Обкладинки праворуч
+                const gridStartX = rowX + BADGE_W + ROW_PAD;
+                const gridStartY = cursorY + ROW_PAD;
+
+                tier.items.forEach((id, idx) => {
+                    const col = idx % COLS;
+                    const row = Math.floor(idx / COLS);
+                    const x = gridStartX + col * (COVER_W + GAP);
+                    const y = gridStartY + row * (COVER_H + GAP);
+                    const img = loadedImgs.get(String(id));
+
+                    if (img) {
+                        tlDrawCoverImage(ctx, img, x, y, COVER_W, COVER_H, 8);
+                    } else {
+                        tlRoundRectPath(ctx, x, y, COVER_W, COVER_H, 8);
+                        ctx.fillStyle = '#262626';
+                        ctx.fill();
+                        const item = tlState.itemMap.get(String(id));
+                        ctx.fillStyle = '#cccccc';
+                        ctx.font = '600 12px -apple-system, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(
+                            (item?.title || '').slice(0, 14),
+                            x + COVER_W / 2,
+                            y + COVER_H / 2,
+                            COVER_W - 10
+                        );
+                    }
+                });
+
+                cursorY += h + ROW_GAP;
+            });
+
+            // Акуратний підпис унизу
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+            ctx.font = '600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText('Polychka • Tier List', W - PAD, H - 16);
+
+            // Збереження файлу
+            const safeSlug = (titleText || 'tierlist')
+                .toLowerCase()
+                .replace(/[^a-zа-яіїєґ0-9]+/gi, '-')
+                .replace(/^-|-$/g, '') || 'tierlist';
+
+            await new Promise((resolve) => {
+                canvas.toBlob((blob) => {
+                    if (!blob) return resolve();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.download = `${safeSlug}.png`;
+                    link.href = blobUrl;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+                    resolve();
+                }, 'image/png');
+            });
+        } catch (err) {
+            alert('Не вдалося згенерувати PNG: ' + err.message);
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = prevBtnHtml;
+            }
+        }
     }
 </script>
 </body>
