@@ -1179,43 +1179,88 @@
             box-sizing: border-box;
         }
 
-        .rating-avg-head {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .rating-avg-num {
-            font-size: 34px;
-            font-weight: 800;
-            line-height: 1;
-            color: var(--text-white);
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .rating-avg-num i {
-            font-size: 22px;
-            color: #f5b942;
-        }
-
-        .rating-avg-meta {
+.rating-types-block {
             display: flex;
             flex-direction: column;
-            gap: 2px;
-            min-width: 0;
+            gap: 8px;
         }
 
-        .rating-avg-title {
-            font-size: 13px;
+        .rating-types-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .rating-types-title {
+            font-size: 12px;
             font-weight: 700;
             color: var(--text-white);
         }
 
-        .rating-avg-sub {
+        .rating-median-pill {
             font-size: 11px;
             color: var(--text-gray);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid #2b2b2b;
+            border-radius: 999px;
+            padding: 2px 8px;
+            white-space: nowrap;
+        }
+
+        .rating-median-pill strong {
+            color: #f5b942;
+            font-weight: 700;
+        }
+
+        .rating-types-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .rating-type-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .rating-type-name {
+            color: var(--text-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rating-type-score {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 700;
+            color: var(--text-white);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .rating-type-score i {
+            font-size: 12px;
+            color: #f5b942;
+        }
+
+        .rating-type-score span {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        .rating-tiers-block {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid #242424;
         }
 
         .rating-tier-bar {
@@ -7122,7 +7167,7 @@
                 if (peakBadge) peakBadge.style.display = 'none';
                 chartWrap.innerHTML = '<p style="color: var(--text-gray); font-size: 13px; margin: 0;">Постав оцінки прочитаним творам, щоб побачити графік</p>';
             } else {
-// Знаходимо найчастішу оцінку (якщо нічия — беремо вищу)
+                // Знаходимо найчастішу оцінку (якщо нічия — беремо вищу)
                 let peakStep = steps[0];
                 steps.forEach(s => {
                     if (counts[s] >= counts[peakStep]) peakStep = s;
@@ -7134,7 +7179,40 @@
                 }
 
                 const totalRated = ratedItems.length;
-                const avgVal = (ratedItems.reduce((sum, i) => sum + parseFloat(i.rating), 0) / totalRated).toFixed(1);
+
+                // Медіанна оцінка
+                const sortedVals = ratedItems.map(i => parseFloat(i.rating)).sort((a, b) => a - b);
+                const mid = Math.floor(sortedVals.length / 2);
+                const medianRaw = sortedVals.length % 2 !== 0
+                    ? sortedVals[mid]
+                    : (sortedVals[mid - 1] + sortedVals[mid]) / 2;
+                const medianStr = Number.isInteger(medianRaw)
+                    ? String(medianRaw)
+                    : medianRaw.toFixed(1).replace(/\.0$/, '');
+
+                // Середня оцінка за типом творів
+                const byTypeMap = {};
+                ratedItems.forEach(item => {
+                    const raw = (item.item_type || 'Інше').trim();
+                    const label = raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+                    if (!byTypeMap[label]) byTypeMap[label] = { sum: 0, count: 0 };
+                    byTypeMap[label].sum += parseFloat(item.rating);
+                    byTypeMap[label].count += 1;
+                });
+
+                const typeRowsHtml = Object.entries(byTypeMap)
+                    .sort((a, b) => b[1].count - a[1].count || (b[1].sum / b[1].count) - (a[1].sum / a[1].count))
+                    .slice(0, 4)
+                    .map(([label, stat]) => {
+                        const typeAvg = (stat.sum / stat.count).toFixed(1);
+                        return `
+                            <div class="rating-type-row">
+                                <span class="rating-type-name">${ratingEscapeHtml(label)}</span>
+                                <span class="rating-type-score"><i class="ph-fill ph-star"></i>${typeAvg}<span>(${stat.count})</span></span>
+                            </div>
+                        `;
+                    }).join('');
+
                 const tier5 = counts[5] || 0;
                 const tierGood = (counts[4] || 0) + (counts[4.5] || 0);
                 const tierOther = Math.max(0, totalRated - tier5 - tierGood);
@@ -7172,30 +7250,32 @@
                 chartWrap.innerHTML = `
                     <div class="rating-dashboard">
                         <div class="rating-summary-panel">
-                            <div class="rating-avg-head">
-                                <div class="rating-avg-num">${avgVal}<i class="ph-fill ph-star"></i></div>
-                                <div class="rating-avg-meta">
-                                    <span class="rating-avg-title">Середня оцінка</span>
-                                    <span class="rating-avg-sub">${totalRated} ${ratingPlural(totalRated)} з оцінкою</span>
+                            <div class="rating-types-block">
+                                <div class="rating-types-head">
+                                    <span class="rating-types-title">Середня за типом</span>
+                                    <span class="rating-median-pill" title="Медіанна оцінка — середина всіх твоїх оцінок">Медіана: <strong>${medianStr} ★</strong></span>
                                 </div>
+                                <div class="rating-types-list">${typeRowsHtml}</div>
                             </div>
-                            <div class="rating-tier-bar">
-                                ${tier5 > 0 ? `<div class="rating-tier-seg t-five" style="width: ${w5}%;"></div>` : ''}
-                                ${tierGood > 0 ? `<div class="rating-tier-seg t-good" style="width: ${wGood}%;"></div>` : ''}
-                                ${tierOther > 0 ? `<div class="rating-tier-seg t-other" style="width: ${wOther}%;"></div>` : ''}
-                            </div>
-                            <div class="rating-tier-list">
-                                <div class="rating-tier-row ${tier5 > 0 ? 'clickable' : ''}" ${tier5 > 0 ? 'onclick="openRatingShowcase(5)" title="Відкрити всі пʼятірки"' : ''}>
-                                    <span class="rating-tier-label"><span class="rating-tier-dot t-five"></span>5 ★</span>
-                                    <span class="rating-tier-val">${tier5}<span>(${pct5}%)</span></span>
+                            <div class="rating-tiers-block">
+                                <div class="rating-tier-bar">
+                                    ${tier5 > 0 ? `<div class="rating-tier-seg t-five" style="width: ${w5}%;"></div>` : ''}
+                                    ${tierGood > 0 ? `<div class="rating-tier-seg t-good" style="width: ${wGood}%;"></div>` : ''}
+                                    ${tierOther > 0 ? `<div class="rating-tier-seg t-other" style="width: ${wOther}%;"></div>` : ''}
                                 </div>
-                                <div class="rating-tier-row">
-                                    <span class="rating-tier-label"><span class="rating-tier-dot t-good"></span>4–4.5 ★</span>
-                                    <span class="rating-tier-val">${tierGood}<span>(${pctGood}%)</span></span>
-                                </div>
-                                <div class="rating-tier-row">
-                                    <span class="rating-tier-label"><span class="rating-tier-dot t-other"></span>≤ 3.5 ★</span>
-                                    <span class="rating-tier-val">${tierOther}<span>(${pctOther}%)</span></span>
+                                <div class="rating-tier-list">
+                                    <div class="rating-tier-row ${tier5 > 0 ? 'clickable' : ''}" ${tier5 > 0 ? 'onclick="openRatingShowcase(5)" title="Відкрити всі пʼятірки"' : ''}>
+                                        <span class="rating-tier-label"><span class="rating-tier-dot t-five"></span>5 ★</span>
+                                        <span class="rating-tier-val">${tier5}<span>(${pct5}%)</span></span>
+                                    </div>
+                                    <div class="rating-tier-row">
+                                        <span class="rating-tier-label"><span class="rating-tier-dot t-good"></span>4–4.5 ★</span>
+                                        <span class="rating-tier-val">${tierGood}<span>(${pctGood}%)</span></span>
+                                    </div>
+                                    <div class="rating-tier-row">
+                                        <span class="rating-tier-label"><span class="rating-tier-dot t-other"></span>≤ 3.5 ★</span>
+                                        <span class="rating-tier-val">${tierOther}<span>(${pctOther}%)</span></span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
