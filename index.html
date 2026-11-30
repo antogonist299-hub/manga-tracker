@@ -5383,6 +5383,136 @@
         .tools-launch-grid {
             display: contents;
         }
+
+        /* Розширення тирів у 2+ ряди без обрізання */
+        .tl-tier-row {
+            flex-shrink: 0;
+            height: auto;
+        }
+
+        .tl-tier-items {
+            align-items: flex-start;
+        }
+
+        /* Кастомне вікно підтвердження / сповіщення (замість системних alert/confirm) */
+        .tl-dialog-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 2260;
+            box-sizing: border-box;
+        }
+
+        .tl-dialog-box {
+            width: 100%;
+            max-width: 380px;
+            background: #181818;
+            border: 1px solid #2e2e2e;
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.8);
+            box-sizing: border-box;
+            animation: tlDialogPop 0.16s ease-out;
+        }
+
+        @keyframes tlDialogPop {
+            from { opacity: 0; transform: scale(0.95) translateY(6px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .tl-dialog-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tl-dialog-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+            background: rgba(107, 208, 38, 0.14);
+            color: var(--accent-green);
+        }
+
+        .tl-dialog-icon.danger {
+            background: rgba(229, 72, 77, 0.15);
+            color: #ff6b6b;
+        }
+
+        .tl-dialog-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-white);
+            line-height: 1.25;
+        }
+
+        .tl-dialog-text {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .tl-dialog-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .tl-dialog-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid #303030;
+            background: #232323;
+            color: var(--text-white);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tl-dialog-btn:hover {
+            background: #2b2b2b;
+            border-color: #4a4a4a;
+        }
+
+        .tl-dialog-btn.confirm-primary {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #0e140a;
+            font-weight: 700;
+        }
+
+        .tl-dialog-btn.confirm-primary:hover {
+            filter: brightness(1.08);
+        }
+
+        .tl-dialog-btn.confirm-danger {
+            background: #e5484d;
+            border-color: #e5484d;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .tl-dialog-btn.confirm-danger:hover {
+            filter: brightness(1.1);
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
@@ -6025,8 +6155,8 @@
         
     </div>
 </div>
-
-<!-- Вікно рулетки «Що почитати?» -->
+    
+    <!-- Вікно рулетки «Що почитати?» -->
     <div id="rouletteModalOverlay" class="roulette-overlay" onclick="closeRouletteModal()">
         <div class="roulette-card" onclick="event.stopPropagation()">
             <div class="roulette-header">
@@ -6404,6 +6534,21 @@
                         </div>
                         <div id="tlPoolGrid" class="tl-pool-grid"></div>
                     </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Кастомне вікно підтвердження для тір-ліста -->
+        <div id="tlDialogOverlay" class="tl-dialog-overlay" onclick="tlResolveDialog(false)">
+            <div class="tl-dialog-box" onclick="event.stopPropagation()">
+                <div class="tl-dialog-head">
+                    <div id="tlDialogIcon" class="tl-dialog-icon"><i class="ph-fill ph-sparkle"></i></div>
+                    <div id="tlDialogTitle" class="tl-dialog-title">Підтвердження</div>
+                </div>
+                <p id="tlDialogText" class="tl-dialog-text"></p>
+                <div class="tl-dialog-actions">
+                    <button type="button" id="tlDialogCancelBtn" class="tl-dialog-btn" onclick="tlResolveDialog(false)">Скасувати</button>
+                    <button type="button" id="tlDialogConfirmBtn" class="tl-dialog-btn confirm-primary" onclick="tlResolveDialog(true)">Підтвердити</button>
                 </div>
             </div>
         </div>
@@ -13694,10 +13839,80 @@
         tlPlaceItemInTier(movingId, tierId);
     }
 
-    function tlClearAllTiers() {
+    let tlDialogResolver = null;
+
+    function tlShowDialog({
+        title = 'Підтвердження',
+        text = '',
+        confirmText = 'Підтвердити',
+        cancelText = 'Скасувати',
+        danger = false,
+        isAlert = false,
+        icon = 'ph-sparkle'
+    }) {
+        return new Promise((resolve) => {
+            tlDialogResolver = resolve;
+
+            const overlay = document.getElementById('tlDialogOverlay');
+            const iconEl = document.getElementById('tlDialogIcon');
+            const titleEl = document.getElementById('tlDialogTitle');
+            const textEl = document.getElementById('tlDialogText');
+            const cancelBtn = document.getElementById('tlDialogCancelBtn');
+            const confirmBtn = document.getElementById('tlDialogConfirmBtn');
+
+            if (!overlay) {
+                resolve(isAlert ? true : confirm(text));
+                return;
+            }
+
+            if (iconEl) {
+                iconEl.className = `tl-dialog-icon ${danger ? 'danger' : ''}`;
+                iconEl.innerHTML = `<i class="ph-fill ${icon}"></i>`;
+            }
+            if (titleEl) titleEl.innerText = title;
+            if (textEl) textEl.innerText = text;
+            if (cancelBtn) {
+                cancelBtn.innerText = cancelText;
+                cancelBtn.style.display = isAlert ? 'none' : 'inline-flex';
+            }
+            if (confirmBtn) {
+                confirmBtn.innerText = isAlert ? 'Зрозуміло' : confirmText;
+                confirmBtn.className = `tl-dialog-btn ${danger ? 'confirm-danger' : 'confirm-primary'}`;
+            }
+
+            overlay.style.display = 'flex';
+        });
+    }
+
+    function tlResolveDialog(result) {
+        const overlay = document.getElementById('tlDialogOverlay');
+        if (overlay) overlay.style.display = 'none';
+        if (tlDialogResolver) {
+            const fn = tlDialogResolver;
+            tlDialogResolver = null;
+            fn(result);
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && tlDialogResolver) {
+            tlResolveDialog(false);
+        }
+    });
+
+    async function tlClearAllTiers() {
         const hasAny = tlState.tiers.some(t => t.items.length > 0);
         if (!hasAny) return;
-        if (!confirm('Очистити всі обкладинки з тір-ліста?')) return;
+
+        const ok = await tlShowDialog({
+            title: 'Очистити тір-ліст?',
+            text: 'Усі обкладинки повернуться назад у нижній пул бібліотеки.',
+            confirmText: 'Очистити',
+            danger: true,
+            icon: 'ph-trash'
+        });
+        if (!ok) return;
+
         tlState.tiers.forEach(t => { t.items = []; });
         tlState.selectedItemId = null;
         tlState.selectedFromTierId = null;
@@ -13705,16 +13920,27 @@
         tlRenderAll();
     }
 
-    function tlAutoFillByRatings() {
+    async function tlAutoFillByRatings() {
         const rated = tlGetFilteredCandidates(true).filter(i => parseFloat(i.rating) > 0);
         if (rated.length === 0) {
-            alert('Немає оцінених творів із обкладинками для автозаповнення.');
+            await tlShowDialog({
+                title: 'Немає оцінених творів',
+                text: 'Постав оцінки творам із обкладинками, щоб спрацювало автозаповнення.',
+                isAlert: true,
+                icon: 'ph-info'
+            });
             return;
         }
 
         const hasExisting = tlState.tiers.some(t => t.items.length > 0);
-        if (hasExisting && !confirm('Замінити поточний тір-ліст автозаповненням за оцінками?')) {
-            return;
+        if (hasExisting) {
+            const ok = await tlShowDialog({
+                title: 'Автозаповнення за оцінками',
+                text: 'Поточне розташування обкладинок буде замінено на розподіл за твоїми оцінками (5★ → S, 4.5★ → A, 4★ → B, 3.5★ → C, ≤3★ → D).',
+                confirmText: 'Замінити',
+                icon: 'ph-magic-wand'
+            });
+            if (!ok) return;
         }
 
         tlState.tiers.forEach(t => { t.items = []; });
@@ -14108,7 +14334,12 @@
             : tlState.tiers.slice();
 
         if (activeTiers.length === 0) {
-            alert('Додай хоча б одну обкладинку в тір-ліст перед збереженням.');
+            await tlShowDialog({
+                title: 'Тір-ліст порожній',
+                text: 'Додай хоча б одну обкладинку в будь-який тир перед збереженням PNG.',
+                isAlert: true,
+                icon: 'ph-image'
+            });
             return;
         }
 
@@ -14273,7 +14504,13 @@
                 }, 'image/png');
             });
         } catch (err) {
-            alert('Не вдалося згенерувати PNG: ' + err.message);
+            await tlShowDialog({
+                title: 'Помилка експорту',
+                text: 'Не вдалося згенерувати PNG: ' + err.message,
+                danger: true,
+                isAlert: true,
+                icon: 'ph-warning'
+            });
         } finally {
             if (btn) {
                 btn.disabled = false;
