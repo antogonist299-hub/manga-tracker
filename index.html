@@ -4674,9 +4674,9 @@
             color: var(--text-gray);
         }
         
-        .budget-stats-grid {
+.budget-stats-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
             margin-bottom: 12px;
         }
@@ -4685,23 +4685,41 @@
             background: #1a1a1a;
             border: 1px solid #282828;
             border-radius: 12px;
-            padding: 10px;
+            padding: 10px 12px;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
             min-width: 0;
+            transition: border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .budget-mini-card.span-mobile {
+            grid-column: 1 / -1;
+        }
+
+        .budget-mini-card.clickable {
+            cursor: pointer;
+        }
+
+        .budget-mini-card.clickable:hover {
+            border-color: var(--accent-green);
+            background: #1e1e1e;
         }
         
         .budget-mini-label {
             font-size: 11px;
             color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         
         .budget-mini-val {
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 800;
             color: var(--text-white);
             white-space: nowrap;
@@ -4711,6 +4729,23 @@
         
         .budget-mini-val.accent {
             color: var(--accent-green);
+        }
+
+        .budget-mini-sub {
+            font-size: 11px;
+            color: var(--text-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (min-width: 640px) {
+            .budget-stats-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .budget-mini-card.span-mobile {
+                grid-column: auto;
+            }
         }
         
         .budget-tobuy-box {
@@ -12402,6 +12437,14 @@
         renderBudgetStatsUI();
     }
 
+    function openBookFromBudget(itemId) {
+        const found = budgetItemsCache.find(b => String(b.id) === String(itemId));
+        if (found && !loadedItems.find(b => String(b.id) === String(found.id))) {
+            loadedItems.push(found);
+        }
+        openBookDetail(itemId);
+    }
+
     function renderBudgetStatsUI() {
         const wrap = document.getElementById('budgetContentWrap');
         const badge = document.getElementById('budgetHeaderBadge');
@@ -12418,30 +12461,44 @@
 
         if (pricedOwned.length === 0 && plannedPriced.length === 0) {
             if (badge) badge.style.display = 'none';
-            wrap.innerHTML = '<p style="color: var(--text-gray); font-size: 13px; margin: 0;">Вкажи ціну для паперових томів на сторінці твору (або одразу для всієї серії) — і тут зʼявиться вартість колекції, витрати за період та прогноз на докупівлю.</p>';
+            wrap.innerHTML = '<p style="color: var(--text-gray); font-size: 13px; margin: 0;">Вкажи ціну для паперових томів на сторінці твору (або одразу для всієї серії) — і тут зʼявиться вартість колекції, статистика витрат та прогноз на докупівлю.</p>';
             return;
         }
 
         const totalValue = pricedOwned.reduce((sum, i) => sum + parsePriceValue(i.price), 0);
         const avgPrice = pricedOwned.length > 0 ? (totalValue / pricedOwned.length) : 0;
 
-        // Витрати за поточний місяць і рік (за датою додавання created_at)
-        const now = new Date();
-        const curYear = now.getFullYear();
-        const curMonth = now.getMonth();
+        // Найдорожче видання та діапазон цін
+        let mostExpensive = null;
+        let maxPrice = 0;
+        let minPrice = Infinity;
 
-        let yearSpent = 0;
-        let monthSpent = 0;
+        // Витрати за категоріями (типами творів)
+        const byTypeSpend = {};
+
         pricedOwned.forEach(item => {
             const p = parsePriceValue(item.price);
-            if (!item.created_at) return;
-            const d = new Date(item.created_at);
-            if (isNaN(d.getTime())) return;
-            if (d.getFullYear() === curYear) {
-                yearSpent += p;
-                if (d.getMonth() === curMonth) monthSpent += p;
+            if (p > maxPrice) {
+                maxPrice = p;
+                mostExpensive = item;
             }
+            if (p < minPrice) minPrice = p;
+
+            const rawType = (item.item_type || 'Інше').trim();
+            const typeLabel = rawType.charAt(0).toUpperCase() + rawType.slice(1).toLowerCase();
+            if (!byTypeSpend[typeLabel]) byTypeSpend[typeLabel] = { sum: 0, count: 0 };
+            byTypeSpend[typeLabel].sum += p;
+            byTypeSpend[typeLabel].count += 1;
         });
+
+        const topTypeEntry = Object.entries(byTypeSpend).sort((a, b) => b[1].sum - a[1].sum)[0] || null;
+        const topTypeName = topTypeEntry ? topTypeEntry[0] : null;
+        const topTypeSum = topTypeEntry ? topTypeEntry[1].sum : 0;
+        const topTypeShare = (topTypeEntry && totalValue > 0) ? Math.round((topTypeSum / totalValue) * 100) : 0;
+
+        const priceRangeSub = (pricedOwned.length > 1 && minPrice < maxPrice)
+            ? `від ${Math.round(minPrice)} до ${Math.round(maxPrice)} грн`
+            : (pricedOwned.length === 1 ? 'за 1 виданням' : '—');
 
         if (badge) {
             badge.innerText = `${pricedOwned.length} / ${ownedPaper.length} з ціною`;
@@ -12495,9 +12552,6 @@
 
         toBuyBreakdown.sort((a, b) => b.estCost - a.estCost);
 
-        const monthNamesShort = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
-        const curMonthLabel = monthNamesShort[curMonth] || 'Місяць';
-
         const mainNumFormatted = Math.round(totalValue).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
         let html = `
@@ -12509,16 +12563,22 @@
 
             <div class="budget-stats-grid">
                 <div class="budget-mini-card">
-                    <span class="budget-mini-label">${curMonthLabel}</span>
-                    <span class="budget-mini-val accent">${formatUAH(monthSpent)}</span>
-                </div>
-                <div class="budget-mini-card">
-                    <span class="budget-mini-label">За ${curYear} рік</span>
-                    <span class="budget-mini-val">${formatUAH(yearSpent)}</span>
-                </div>
-                <div class="budget-mini-card">
                     <span class="budget-mini-label">Середня ціна</span>
                     <span class="budget-mini-val">${avgPrice > 0 ? formatUAH(avgPrice) : '—'}</span>
+                    <span class="budget-mini-sub">${priceRangeSub}</span>
+                </div>
+                <div class="budget-mini-card">
+                    <span class="budget-mini-label">Топ за витратами</span>
+                    <span class="budget-mini-val accent">${topTypeName ? budgetEscapeHtml(topTypeName) : '—'}</span>
+                    <span class="budget-mini-sub">${topTypeEntry ? `${formatUAH(topTypeSum)} • ${topTypeShare}%` : 'Немає даних'}</span>
+                </div>
+                <div class="budget-mini-card span-mobile ${mostExpensive ? 'clickable' : ''}" ${mostExpensive ? `onclick="openBookFromBudget('${mostExpensive.id}')" title="Відкрити: ${budgetEscapeHtml(mostExpensive.title)}"` : ''}>
+                    <span class="budget-mini-label">
+                        <span>Найдорожче видання</span>
+                        ${mostExpensive ? '<i class="ph ph-arrow-up-right" style="font-size: 12px; opacity: 0.7;"></i>' : ''}
+                    </span>
+                    <span class="budget-mini-val">${mostExpensive ? formatUAH(maxPrice) : '—'}</span>
+                    <span class="budget-mini-sub">${mostExpensive ? budgetEscapeHtml(mostExpensive.title) : 'Немає даних'}</span>
                 </div>
             </div>
         `;
