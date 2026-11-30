@@ -5325,6 +5325,79 @@
                 width: 66px;
             }
         }
+
+        /* Відстань між картками Колажу 3×3 та Тір-ліста */
+        .tools-launch-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            margin-bottom: 14px;
+        }
+
+        .tools-launch-grid .collage-launch-card {
+            margin: 0 !important;
+            box-sizing: border-box;
+        }
+
+        /* Страховка, якщо картки лежать без обгортки .tools-launch-grid */
+        :not(.tools-launch-grid) > .collage-launch-card + .collage-launch-card {
+            margin-top: 14px;
+        }
+
+        /* Повноекранний режим конструктора тір-ліста на ПК */
+        @media (min-width: 768px) {
+            .tl-overlay {
+                padding: 0;
+            }
+
+            .tl-modal {
+                width: 100%;
+                max-width: none;
+                height: 100dvh;
+                border-radius: 0;
+                border: none;
+                padding: 18px 28px 20px;
+                gap: 12px;
+            }
+
+            .tl-board-scroll {
+                flex: 1.45;
+                gap: 9px;
+            }
+
+            .tl-pool-panel {
+                flex: 0.75;
+                min-height: 170px;
+                padding: 12px 14px;
+            }
+
+            .tl-tier-row {
+                min-height: 116px;
+            }
+
+            .tl-tier-badge {
+                width: 112px;
+            }
+
+            .tl-tier-label-input {
+                font-size: 26px !important;
+            }
+
+            .tl-cover-item {
+                width: 74px;
+            }
+
+            .tl-pool-grid .tl-cover-item {
+                width: 70px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .tl-cover-item {
+                width: 80px;
+            }
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
