@@ -1140,7 +1140,7 @@
             }
         }
         
-/* Графік розподілу оцінок у Кабінеті */
+        /* Графік розподілу оцінок у Кабінеті */
         .rating-peak-badge {
             font-size: 12px;
             font-weight: 600;
@@ -1153,11 +1153,13 @@
             gap: 4px;
         }
         
-.rating-chart-wrap {
+        .rating-chart-wrap {
             width: 100%;
+            max-width: none !important;
+            margin: 0 !important;
             box-sizing: border-box;
         }
-
+        
         .rating-dashboard {
             display: flex;
             flex-direction: column;
@@ -1412,17 +1414,17 @@
         .rating-col.is-peak .rating-label {
             color: var(--accent-green);
         }
-
+        
         @media (min-width: 768px) {
             .rating-dashboard {
                 display: grid;
-                grid-template-columns: 270px minmax(0, 1fr);
-                gap: 22px;
+                grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
+                gap: 28px;
                 align-items: stretch;
                 padding-top: 6px;
             }
             .rating-summary-panel {
-                padding: 16px;
+                padding: 18px;
             }
             .rating-tier-list {
                 display: flex;
@@ -1433,17 +1435,17 @@
                 flex-direction: row;
                 align-items: center;
                 justify-content: space-between;
-                padding: 6px 9px;
+                padding: 7px 10px;
             }
             .rating-bars-grid {
-                gap: 8px;
+                gap: 10px;
                 padding-top: 26px;
             }
             .rating-bar-stage {
                 height: 155px;
             }
             .rating-bar {
-                max-width: 72px;
+                max-width: 100%;
             }
             .rating-count {
                 font-size: 12px;
