@@ -16039,65 +16039,39 @@
         return 'записів';
     }
 
-    // Автоматично дістаємо цитати та нотатки з усіх полів твору
+    // Беремо реальні цитати й нотатки через існуючий getBookNotes (без відгуків review)
     function qcExtractEntriesFromItem(item) {
-        const result = [];
+        if (!item || typeof getBookNotes !== 'function') return [];
+        const rawNotes = getBookNotes(item);
+        if (!Array.isArray(rawNotes) || rawNotes.length === 0) return [];
+
         const base = {
             itemId: String(item.id),
             bookTitle: item.title || 'Без назви',
             author: (item.author || '').trim(),
             coverUrl: item.cover_url || item.image_url || '',
-            rating: parseFloat(item.rating) || 0,
-            dateKey: item.finished_at || item.created_at || ''
+            rating: parseFloat(item.rating) || 0
         };
 
-        const pushEntry = (text, kind, page = '') => {
-            const cleaned = String(text || '').trim();
-            if (!cleaned) return;
+        const result = [];
+        rawNotes.forEach((note, idx) => {
+            const text = String(note?.text || '').trim();
+            if (!text) return;
+
+            const isQuote = note.type !== 'note';
+            const rawLoc = String(note.loc || '').trim();
+            const locDisplay = rawLoc
+                ? (/^\d+$/.test(rawLoc) ? `с. / розд. ${rawLoc}` : rawLoc)
+                : '';
+
             result.push({
-                uid: `${base.itemId}_${kind}_${result.length}`,
-                kind,
-                text: cleaned,
-                page: page ? String(page).trim() : '',
+                uid: `${base.itemId}_${note.id || idx}`,
+                kind: isQuote ? 'quote' : 'note',
+                text,
+                loc: locDisplay,
+                dateKey: note.created_at || item.finished_at || item.created_at || '',
                 ...base
             });
-        };
-
-        // 1. Поле quotes (масив об'єктів/рядків, JSON-рядок або текст із розділювачем)
-        let rawQuotes = item.quotes;
-        if (typeof rawQuotes === 'string' && rawQuotes.trim()) {
-            const trimmed = rawQuotes.trim();
-            if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
-                try { rawQuotes = JSON.parse(trimmed); } catch (e) {}
-            }
-        }
-
-        if (Array.isArray(rawQuotes)) {
-            rawQuotes.forEach(q => {
-                if (typeof q === 'string') {
-                    pushEntry(q, 'quote');
-                } else if (q && typeof q === 'object') {
-                    pushEntry(q.text || q.quote || q.content || q.body, 'quote', q.page || q.chapter || '');
-                }
-            });
-        } else if (typeof rawQuotes === 'string' && rawQuotes.trim()) {
-            rawQuotes.split(/\n\s*(?:---|===)\s*\n|\n{2,}/).forEach(part => pushEntry(part, 'quote'));
-        }
-
-        // 2. Одиночне поле quote (якщо є)
-        if (typeof item.quote === 'string' && item.quote.trim()) {
-            pushEntry(item.quote, 'quote');
-        }
-
-        // 3. Нотатки та відгуки (notes / review / comment)
-        const noteFields = [item.notes, item.review, item.comment];
-        const seenTexts = new Set(result.map(r => r.text));
-        noteFields.forEach(raw => {
-            if (typeof raw !== 'string') return;
-            const trimmed = raw.trim();
-            if (!trimmed || seenTexts.has(trimmed)) return;
-            seenTexts.add(trimmed);
-            pushEntry(trimmed, 'note');
         });
 
         return result;
@@ -16165,31 +16139,37 @@
         const coverHtml = entry.coverUrl
             ? `<img class="quotes-source-cover" src="${entry.coverUrl}" alt="" loading="lazy">`
             : '<div class="quotes-source-cover"></div>';
-        const subMeta = [entry.author, entry.page ? `стор. ${entry.page}` : ''].filter(Boolean).join(' • ');
-
+        const isQuote = entry.kind === 'quote';
+        const label = isQuote ? 'Випадкова цитата' : 'Випадкова нотатка';
+        const coverHtml = entry.coverUrl
+            ? `<img class="quotes-source-cover" src="${entry.coverUrl}" alt="" loading="lazy">`
+            : '<div class="quotes-source-cover"></div>';
+        const subMeta = [entry.author, entry.loc].filter(Boolean).join(' • ');
+        const formattedText = isQuote ? `«${qcEscapeHtml(entry.text)}»` : qcEscapeHtml(entry.text);
+        
         container.innerHTML = `
-            <div class="quotes-random-box">
-                <span class="quotes-random-label"><i class="ph-fill ph-sparkle"></i> ${label}</span>
-                <p class="quotes-random-text">«${qcEscapeHtml(entry.text)}»</p>
-                <div class="quotes-random-foot">
-                    <div class="quotes-source-pill" onclick="openBookFromQuotes('${entry.itemId}')">
-                        ${coverHtml}
-                        <div class="quotes-source-info">
-                            <span class="quotes-source-title">${qcEscapeHtml(entry.bookTitle)}</span>
-                            ${subMeta ? `<span class="quotes-source-author">${qcEscapeHtml(subMeta)}</span>` : ''}
-                        </div>
-                    </div>
-                    <div class="qc-entry-btns">
-                        <button type="button" class="qc-btn icon-only" onclick="qcCopyQuote('${entry.uid}', this)" title="Копіювати текст">
-                            <i class="ph ph-copy"></i>
-                        </button>
-                        <button type="button" class="qc-btn primary" onclick="openQuotePoster('${entry.uid}')">
-                            <i class="ph ph-image"></i> Постер PNG
-                        </button>
-                    </div>
-                </div>
-            </div>
-        `;
+        <div class="quotes-random-box">
+              <span class="quotes-random-label"><i class="ph-fill ph-sparkle"></i> ${label}</span>
+              <p class="quotes-random-text">${formattedText}</p>
+              <div class="quotes-random-foot">
+                  <div class="quotes-source-pill" onclick="openBookFromQuotes('${entry.itemId}')">
+                      ${coverHtml}
+                      <div class="quotes-source-info">
+                          <span class="quotes-source-title">${qcEscapeHtml(entry.bookTitle)}</span>
+                          ${subMeta ? `<span class="quotes-source-author">${qcEscapeHtml(subMeta)}</span>` : ''}
+                      </div>
+                  </div>
+                  <div class="qc-entry-btns">
+                      <button type="button" class="qc-btn icon-only" onclick="qcCopyQuote('${entry.uid}', this)" title="Копіювати текст">
+                          <i class="ph ph-copy"></i>
+                      </button>
+                      <button type="button" class="qc-btn primary" onclick="openQuotePoster('${entry.uid}')">
+                          <i class="ph ph-image"></i> Постер PNG
+                      </button>
+                  </div>
+              </div>
+          </div>
+      `;
     }
 
     function openQuotesVault() {
@@ -16253,7 +16233,9 @@
 
         feed.innerHTML = list.map(entry => {
             const isNote = entry.kind === 'note';
-            const tagLabel = isNote ? 'Нотатка' : (entry.page ? `Цитата • с. ${qcEscapeHtml(entry.page)}` : 'Цитата');
+            const kindTitle = isNote ? 'Нотатка' : 'Цитата';
+            const tagLabel = entry.loc ? `${kindTitle} • ${qcEscapeHtml(entry.loc)}` : kindTitle;
+            const bodyText = isNote ? qcEscapeHtml(entry.text) : `«${qcEscapeHtml(entry.text)}»`;
             const coverHtml = entry.coverUrl
                 ? `<img class="quotes-source-cover" src="${entry.coverUrl}" alt="" loading="lazy">`
                 : '<div class="quotes-source-cover"></div>';
@@ -16265,7 +16247,7 @@
                             <span class="qc-entry-tag ${isNote ? 'is-note' : ''}">${tagLabel}</span>
                             ${entry.rating > 0 ? `<span style="font-size: 11px; color: #f5b942; font-weight: 700;">★ ${entry.rating}</span>` : ''}
                         </div>
-                        <p class="qc-entry-text">${qcEscapeHtml(entry.text)}</p>
+                        <p class="qc-entry-text">${bodyText}</p>
                     </div>
                     <div class="qc-entry-foot">
                         <div class="quotes-source-pill" onclick="openBookFromQuotes('${entry.itemId}')">
@@ -16293,7 +16275,9 @@
         const entry = qcState.entryMap.get(uid);
         if (!entry) return;
         const sourceLine = [entry.bookTitle, entry.author].filter(Boolean).join(' — ');
-        const formatted = `«${entry.text}»\n— ${sourceLine}`;
+        const formatted = entry.kind === 'quote'
+          ? `«${entry.text}»\n— ${sourceLine}`
+          : `${entry.text}\n— ${sourceLine}`;
 
         try {
             await navigator.clipboard.writeText(formatted);
@@ -16628,7 +16612,7 @@
 
         const subParts = [];
         if (entry.author) subParts.push(entry.author);
-        if (entry.page) subParts.push(`стор. ${entry.page}`);
+        if (entry.loc) subParts.push(entry.loc);
         const subLine = subParts.join(' • ');
 
         if (subLine) {
