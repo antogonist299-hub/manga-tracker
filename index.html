@@ -5904,6 +5904,526 @@
                 border-radius: 4px;
             }
         }
+
+        /* Глобальний Цитатник — віджет у Кабінеті */
+        .quotes-widget-card {
+            background: #1a1a1a;
+            border: 1px solid #282828;
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .quotes-widget-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quotes-widget-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quotes-widget-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin: 0;
+        }
+
+        .quotes-count-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-green);
+            background: rgba(107, 208, 38, 0.14);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .quotes-widget-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qc-btn {
+            padding: 7px 11px;
+            border-radius: 10px;
+            border: 1px solid #2f2f2f;
+            background: #222222;
+            color: var(--text-white);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+
+        .qc-btn:hover {
+            border-color: #4a4a4a;
+            background: #292929;
+        }
+
+        .qc-btn.primary {
+            background: rgba(107, 208, 38, 0.16);
+            border-color: rgba(107, 208, 38, 0.42);
+            color: var(--accent-green);
+        }
+
+        .qc-btn.primary:hover {
+            background: rgba(107, 208, 38, 0.24);
+            border-color: var(--accent-green);
+        }
+
+        .qc-btn.solid {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #0e140a;
+            font-weight: 700;
+        }
+
+        .qc-btn.solid:hover {
+            filter: brightness(1.08);
+        }
+
+        .qc-btn.icon-only {
+            padding: 7px 9px;
+        }
+
+        .quotes-random-box {
+            background: linear-gradient(135deg, rgba(107, 208, 38, 0.06) 0%, #141414 65%);
+            border: 1px solid #262626;
+            border-left: 3px solid var(--accent-green);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: qcFadeIn 0.2s ease;
+        }
+
+        @keyframes qcFadeIn {
+            from { opacity: 0; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quotes-random-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quotes-random-text {
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--text-white);
+            margin: 0;
+            white-space: pre-line;
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .quotes-random-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .quotes-source-pill {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .quotes-source-pill:hover .quotes-source-title {
+            color: var(--accent-green);
+        }
+
+        .quotes-source-cover {
+            width: 30px;
+            height: 44px;
+            border-radius: 5px;
+            object-fit: cover;
+            background: #252525;
+            flex-shrink: 0;
+        }
+
+        .quotes-source-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .quotes-source-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.15s;
+        }
+
+        .quotes-source-author {
+            font-size: 11px;
+            color: var(--text-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Модалка Глобального Цитатника */
+        .qc-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            z-index: 2215;
+            box-sizing: border-box;
+        }
+
+        .qc-modal {
+            width: 100%;
+            max-width: 960px;
+            height: 90dvh;
+            background: #151515;
+            border: 1px solid #2b2b2b;
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.82);
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .qc-vault-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .qc-search-input {
+            flex: 1;
+            min-width: 180px;
+            background: #111111 !important;
+            border: 1px solid #2e2e2e !important;
+            border-radius: 11px !important;
+            color: var(--text-white) !important;
+            font-size: 13px !important;
+            padding: 8px 12px !important;
+            outline: none;
+        }
+
+        .qc-search-input:focus {
+            border-color: var(--accent-green) !important;
+        }
+
+        .qc-filter-pills {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .qc-filter-pill {
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid #2e2e2e;
+            background: #1e1e1e;
+            color: var(--text-gray);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .qc-filter-pill.active {
+            background: rgba(107, 208, 38, 0.16);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .qc-vault-feed {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            align-content: start;
+            padding-right: 2px;
+        }
+
+        .qc-entry-card {
+            background: #1b1b1b;
+            border: 1px solid #282828;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: border-color 0.16s;
+        }
+
+        .qc-entry-card:hover {
+            border-color: #3a3a3a;
+        }
+
+        .qc-entry-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .qc-entry-tag {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(107, 208, 38, 0.13);
+            color: var(--accent-green);
+        }
+
+        .qc-entry-tag.is-note {
+            background: rgba(245, 185, 66, 0.13);
+            color: #f5b942;
+        }
+
+        .qc-entry-text {
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--text-white);
+            margin: 0;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        .qc-entry-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid #262626;
+        }
+
+        .qc-entry-btns {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Студія PNG-постера для цитати */
+        .qp-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            z-index: 2245;
+            box-sizing: border-box;
+        }
+
+        .qp-modal {
+            width: 100%;
+            max-width: 820px;
+            max-height: 92dvh;
+            background: #161616;
+            border: 1px solid #2c2c2c;
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.85);
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .qp-body {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .qp-preview-stage {
+            background: #0d0d0d;
+            border: 1px solid #252525;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 260px;
+        }
+
+        .qp-preview-canvas {
+            max-width: 100%;
+            max-height: 46dvh;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+            display: block;
+        }
+
+        .qp-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .qp-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .qp-group-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            color: var(--text-gray);
+        }
+
+        .qp-seg-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .qp-theme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .qp-opt-btn {
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid #2f2f2f;
+            background: #202020;
+            color: var(--text-white);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .qp-opt-btn:hover {
+            border-color: #4a4a4a;
+        }
+
+        .qp-opt-btn.active {
+            background: rgba(107, 208, 38, 0.16);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .qp-theme-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            flex-shrink: 0;
+        }
+
+        .qp-check-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .qp-check-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-white);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .qp-check-item input {
+            accent-color: var(--accent-green);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .qc-vault-feed {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            .qp-body {
+                display: grid;
+                grid-template-columns: minmax(0, 1.15fr) 290px;
+                gap: 18px;
+                align-items: stretch;
+                overflow: hidden;
+            }
+            .qp-preview-stage {
+                min-height: 440px;
+            }
+            .qp-preview-canvas {
+                max-height: 62dvh;
+            }
+            .qp-controls {
+                justify-content: space-between;
+            }
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
@@ -6105,36 +6625,56 @@
                </div>
 
                <!-- Теплова карта читання -->
-            <div class="heatmap-card" id="readingHeatmapCard">
-                <div class="heatmap-header">
-                    <div class="heatmap-title-group">
-                        <i class="ph-fill ph-fire" style="color: var(--accent-green); font-size: 18px;"></i>
-                        <h3 class="heatmap-title">Теплова карта читання</h3>
-                    </div>
-                    <div id="heatmapYearPills" class="heatmap-year-pills"></div>
-                </div>
-
+               <div class="heatmap-card" id="readingHeatmapCard">
+                   <div class="heatmap-header">
+                       <div class="heatmap-title-group">
+                           <i class="ph-fill ph-fire" style="color: var(--accent-green); font-size: 18px;"></i>
+                           <h3 class="heatmap-title">Теплова карта читання</h3>
+                       </div>
+                       <div id="heatmapYearPills" class="heatmap-year-pills"></div>
+                   </div>
+                   
                 <div id="heatmapStatsGrid" class="heatmap-stats-grid"></div>
+                   
+                   <div id="heatmapScrollWrap" class="heatmap-scroll-wrap">
+                       <div id="heatmapGridShell" class="heatmap-grid-shell"></div>
+                   </div>
+                   
+                   <div class="heatmap-footer">
+                       <span id="heatmapFooterHint">Натисни на зелений квадратик, щоб побачити прочитане в цей день</span>
+                       <div class="heatmap-legend">
+                           <span>Менше</span>
+                           <span class="heatmap-legend-swatch" style="background: #222222;"></span>
+                           <span class="heatmap-legend-swatch" style="background: #234d14;"></span>
+                           <span class="heatmap-legend-swatch" style="background: #3a8019;"></span>
+                           <span class="heatmap-legend-swatch" style="background: #58b822;"></span>
+                           <span class="heatmap-legend-swatch" style="background: #86ef3c;"></span>
+                           <span>Більше</span>
+                       </div>
+                   </div>
+                   
+                   <div id="heatmapDayPanel" class="heatmap-day-panel"></div>
+               </div>
 
-                <div id="heatmapScrollWrap" class="heatmap-scroll-wrap">
-                    <div id="heatmapGridShell" class="heatmap-grid-shell"></div>
-                </div>
-
-                <div class="heatmap-footer">
-                    <span id="heatmapFooterHint">Натисни на зелений квадратик, щоб побачити прочитане в цей день</span>
-                    <div class="heatmap-legend">
-                        <span>Менше</span>
-                        <span class="heatmap-legend-swatch" style="background: #222222;"></span>
-                        <span class="heatmap-legend-swatch" style="background: #234d14;"></span>
-                        <span class="heatmap-legend-swatch" style="background: #3a8019;"></span>
-                        <span class="heatmap-legend-swatch" style="background: #58b822;"></span>
-                        <span class="heatmap-legend-swatch" style="background: #86ef3c;"></span>
-                        <span>Більше</span>
-                    </div>
-                </div>
-
-                <div id="heatmapDayPanel" class="heatmap-day-panel"></div>
-            </div>
+               <!-- Глобальний Цитатник + віджет «Випадкова цитата» -->
+               <div class="quotes-widget-card" id="quotesWidgetCard">
+                   <div class="quotes-widget-head">
+                       <div class="quotes-widget-title-wrap">
+                           <i class="ph-fill ph-quotes" style="color: var(--accent-green); font-size: 18px;"></i>
+                           <h3 class="quotes-widget-title">Цитатник</h3>
+                           <span id="quotesCountBadge" class="quotes-count-badge" style="display: none;">0</span>
+                       </div>
+                       <div class="quotes-widget-actions">
+                           <button type="button" id="quotesShuffleBtn" class="qc-btn icon-only" onclick="shuffleRandomQuote()" title="Інша випадкова цитата">
+                               <i class="ph ph-shuffle"></i>
+                           </button>
+                           <button type="button" class="qc-btn primary" onclick="openQuotesVault()">
+                               <i class="ph ph-books"></i> Усі цитати
+                           </button>
+                       </div>
+                   </div>
+                   <div id="quotesRandomContainer"></div>
+               </div>
 
                <!-- Міні-блок «Зараз читаю» -->
                <div class="analytics-card" id="profileReadingSection">
@@ -6975,6 +7515,107 @@
                 </div>
             </div>
         </div>
+
+    <!-- Модалка: Глобальний Цитатник -->
+        <div id="quotesVaultOverlay" class="qc-overlay" onclick="closeQuotesVault()">
+            <div class="qc-modal" onclick="event.stopPropagation()">
+                <div class="poster-modal-header">
+                    <div class="poster-modal-title">
+                        <i class="ph-fill ph-quotes" style="color: var(--accent-green);"></i>
+                        <span>Глобальний Цитатник</span>
+                        <span id="qcVaultCounter" class="quotes-count-badge">0</span>
+                    </div>
+                    <button type="button" class="modal-close" onclick="closeQuotesVault()"><i class="ph ph-x"></i></button>
+                </div>
+
+                <div class="qc-vault-controls">
+                    <input type="text" id="qcSearchInput" class="qc-search-input" placeholder="Пошук за цитатою, твором або автором..." oninput="qcSetSearch(this.value)">
+                    <div class="qc-filter-pills" id="qcFilterPills">
+                        <button type="button" class="qc-filter-pill active" data-kind="all" onclick="qcSetKindFilter('all')">Усі</button>
+                        <button type="button" class="qc-filter-pill" data-kind="quote" onclick="qcSetKindFilter('quote')">Цитати</button>
+                        <button type="button" class="qc-filter-pill" data-kind="note" onclick="qcSetKindFilter('note')">Нотатки</button>
+                    </div>
+                    <button type="button" class="qc-btn" onclick="qcOpenRandomPoster()" title="Зробити постер із випадкової цитати">
+                        <i class="ph ph-sparkle"></i> Випадковий постер
+                    </button>
+                </div>
+
+                <div id="qcVaultFeed" class="qc-vault-feed"></div>
+            </div>
+        </div>
+
+        <!-- Модалка: Студія PNG-постера для цитати -->
+        <div id="quotePosterOverlay" class="qp-overlay" onclick="closeQuotePoster()">
+            <div class="qp-modal" onclick="event.stopPropagation()">
+                <div class="poster-modal-header">
+                    <div class="poster-modal-title">
+                        <i class="ph-fill ph-image" style="color: var(--accent-green);"></i>
+                        <span>Постер для цитати</span>
+                    </div>
+                    <button type="button" class="modal-close" onclick="closeQuotePoster()"><i class="ph ph-x"></i></button>
+                </div>
+
+                <div class="qp-body">
+                    <div class="qp-preview-stage">
+                        <canvas id="qpPreviewCanvas" class="qp-preview-canvas"></canvas>
+                    </div>
+
+                    <div class="qp-controls">
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <div class="qp-group">
+                                <span class="qp-group-label">Формат</span>
+                                <div class="qp-seg-row">
+                                    <button type="button" class="qp-opt-btn active" data-qp-format="square" onclick="qpSetFormat('square')">
+                                        <i class="ph ph-square"></i> Telegram 1:1
+                                    </button>
+                                    <button type="button" class="qp-opt-btn" data-qp-format="story" onclick="qpSetFormat('story')">
+                                        <i class="ph ph-device-mobile"></i> Stories 9:16
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="qp-group">
+                                <span class="qp-group-label">Стиль картки</span>
+                                <div class="qp-theme-grid">
+                                    <button type="button" class="qp-opt-btn active" data-qp-theme="dark" onclick="qpSetTheme('dark')">
+                                        <span class="qp-theme-dot" style="background: #141414;"></span> Обсидіан
+                                    </button>
+                                    <button type="button" class="qp-opt-btn" data-qp-theme="paper" onclick="qpSetTheme('paper')">
+                                        <span class="qp-theme-dot" style="background: #f4efe6;"></span> Папір
+                                    </button>
+                                    <button type="button" class="qp-opt-btn" data-qp-theme="glass" onclick="qpSetTheme('glass')">
+                                        <span class="qp-theme-dot" style="background: linear-gradient(135deg, #4b5563, #111827);"></span> Скло
+                                    </button>
+                                    <button type="button" class="qp-opt-btn" data-qp-theme="emerald" onclick="qpSetTheme('emerald')">
+                                        <span class="qp-theme-dot" style="background: #102418;"></span> Смарагд
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="qp-group">
+                                <span class="qp-group-label">Деталі</span>
+                                <div class="qp-check-row">
+                                    <label class="qp-check-item">
+                                        <input type="checkbox" id="qpShowCoverCb" checked onchange="qpToggleOption('showCover', this.checked)">
+                                        Міні-обкладинка
+                                    </label>
+                                    <label class="qp-check-item">
+                                        <input type="checkbox" id="qpShowWatermarkCb" checked onchange="qpToggleOption('showWatermark', this.checked)">
+                                        Підпис Polychka
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid #262626;">
+                            <button type="button" id="qpDownloadBtn" class="qc-btn solid" style="justify-content: center; padding: 11px;" onclick="downloadQuotePosterPng()">
+                                <i class="ph ph-download-simple"></i> Зберегти PNG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     
 <script>
     // ВСТАВ СВОЇ ДАНІ ТУТ:
@@ -7013,6 +7654,14 @@
     
     // Реакція на системну кнопку «Назад» на телефоні
     window.addEventListener('popstate', () => {
+        if (isScreenOpen('quotePosterOverlay')) {
+            closeQuotePoster(true);
+            return;
+        }
+        if (isScreenOpen('quotesVaultOverlay')) {
+            closeQuotesVault(true);
+            return;
+        }
         if (isScreenOpen('tierListOverlay')) {
             closeTierListBuilder(true);
             return;
@@ -8468,6 +9117,7 @@
         }
         renderProfileGoalAndDiary(data);
         renderReadingHeatmap(data);
+        renderQuotesVault(data);
     }
 
     let profileTopItems = [];
@@ -15350,6 +16000,708 @@
             loadedItems.push(found);
         }
         openBookDetail(itemId);
+    }
+
+    // --- Глобальний Цитатник + PNG-постер для цитат ---
+    let qcState = {
+        rawItems: [],
+        entries: [],
+        entryMap: new Map(),
+        randomUid: null,
+        search: '',
+        kindFilter: 'all'
+    };
+
+    let qpState = {
+        entry: null,
+        format: 'square', // 'square' (1080x1080) | 'story' (1080x1920)
+        theme: 'dark',    // 'dark' | 'paper' | 'glass' | 'emerald'
+        showCover: true,
+        showWatermark: true
+    };
+
+    const qpImageCache = new Map();
+
+    function qcEscapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function qcPlural(n) {
+        const abs = Math.abs(n) % 100;
+        const last = abs % 10;
+        if (abs > 10 && abs < 20) return 'записів';
+        if (last > 1 && last < 5) return 'записи';
+        if (last === 1) return 'запис';
+        return 'записів';
+    }
+
+    // Автоматично дістаємо цитати та нотатки з усіх полів твору
+    function qcExtractEntriesFromItem(item) {
+        const result = [];
+        const base = {
+            itemId: String(item.id),
+            bookTitle: item.title || 'Без назви',
+            author: (item.author || '').trim(),
+            coverUrl: item.cover_url || item.image_url || '',
+            rating: parseFloat(item.rating) || 0,
+            dateKey: item.finished_at || item.created_at || ''
+        };
+
+        const pushEntry = (text, kind, page = '') => {
+            const cleaned = String(text || '').trim();
+            if (!cleaned) return;
+            result.push({
+                uid: `${base.itemId}_${kind}_${result.length}`,
+                kind,
+                text: cleaned,
+                page: page ? String(page).trim() : '',
+                ...base
+            });
+        };
+
+        // 1. Поле quotes (масив об'єктів/рядків, JSON-рядок або текст із розділювачем)
+        let rawQuotes = item.quotes;
+        if (typeof rawQuotes === 'string' && rawQuotes.trim()) {
+            const trimmed = rawQuotes.trim();
+            if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+                try { rawQuotes = JSON.parse(trimmed); } catch (e) {}
+            }
+        }
+
+        if (Array.isArray(rawQuotes)) {
+            rawQuotes.forEach(q => {
+                if (typeof q === 'string') {
+                    pushEntry(q, 'quote');
+                } else if (q && typeof q === 'object') {
+                    pushEntry(q.text || q.quote || q.content || q.body, 'quote', q.page || q.chapter || '');
+                }
+            });
+        } else if (typeof rawQuotes === 'string' && rawQuotes.trim()) {
+            rawQuotes.split(/\n\s*(?:---|===)\s*\n|\n{2,}/).forEach(part => pushEntry(part, 'quote'));
+        }
+
+        // 2. Одиночне поле quote (якщо є)
+        if (typeof item.quote === 'string' && item.quote.trim()) {
+            pushEntry(item.quote, 'quote');
+        }
+
+        // 3. Нотатки та відгуки (notes / review / comment)
+        const noteFields = [item.notes, item.review, item.comment];
+        const seenTexts = new Set(result.map(r => r.text));
+        noteFields.forEach(raw => {
+            if (typeof raw !== 'string') return;
+            const trimmed = raw.trim();
+            if (!trimmed || seenTexts.has(trimmed)) return;
+            seenTexts.add(trimmed);
+            pushEntry(trimmed, 'note');
+        });
+
+        return result;
+    }
+
+    function renderQuotesVault(items) {
+        qcState.rawItems = Array.isArray(items) ? items : [];
+        const allEntries = [];
+
+        qcState.rawItems.forEach(item => {
+            const extracted = qcExtractEntriesFromItem(item);
+            extracted.forEach(e => allEntries.push(e));
+        });
+
+        // Сортуємо: свіжіші зверху
+        allEntries.sort((a, b) => (b.dateKey || '').localeCompare(a.dateKey || ''));
+
+        qcState.entries = allEntries;
+        qcState.entryMap = new Map(allEntries.map(e => [e.uid, e]));
+
+        const badge = document.getElementById('quotesCountBadge');
+        const shuffleBtn = document.getElementById('quotesShuffleBtn');
+        if (badge) {
+            badge.innerText = allEntries.length;
+            badge.style.display = allEntries.length > 0 ? 'inline-block' : 'none';
+        }
+        if (shuffleBtn) {
+            shuffleBtn.style.display = allEntries.length > 1 ? 'inline-flex' : 'none';
+        }
+
+        if (allEntries.length > 0 && !qcState.entryMap.has(qcState.randomUid)) {
+            const pick = allEntries[Math.floor(Math.random() * allEntries.length)];
+            qcState.randomUid = pick.uid;
+        } else if (allEntries.length === 0) {
+            qcState.randomUid = null;
+        }
+
+        renderRandomQuoteWidget();
+        if (isScreenOpen('quotesVaultOverlay')) {
+            renderQuotesVaultFeed();
+        }
+    }
+
+    function shuffleRandomQuote() {
+        if (qcState.entries.length <= 1) return;
+        const pool = qcState.entries.filter(e => e.uid !== qcState.randomUid);
+        const next = pool[Math.floor(Math.random() * pool.length)];
+        if (next) {
+            qcState.randomUid = next.uid;
+            renderRandomQuoteWidget();
+        }
+    }
+
+    function renderRandomQuoteWidget() {
+        const container = document.getElementById('quotesRandomContainer');
+        if (!container) return;
+
+        if (qcState.entries.length === 0) {
+            container.innerHTML = '<p style="color: var(--text-gray); font-size: 13px; margin: 0;">Додай цитати або нотатки на сторінці будь-якого твору — вони автоматично зберуться тут у стрічку, а з будь-якої можна буде зробити PNG-постер.</p>';
+            return;
+        }
+
+        const entry = qcState.entryMap.get(qcState.randomUid) || qcState.entries[0];
+        const label = entry.kind === 'quote' ? 'Випадкова цитата' : 'Випадкова нотатка';
+        const coverHtml = entry.coverUrl
+            ? `<img class="quotes-source-cover" src="${entry.coverUrl}" alt="" loading="lazy">`
+            : '<div class="quotes-source-cover"></div>';
+        const subMeta = [entry.author, entry.page ? `стор. ${entry.page}` : ''].filter(Boolean).join(' • ');
+
+        container.innerHTML = `
+            <div class="quotes-random-box">
+                <span class="quotes-random-label"><i class="ph-fill ph-sparkle"></i> ${label}</span>
+                <p class="quotes-random-text">«${qcEscapeHtml(entry.text)}»</p>
+                <div class="quotes-random-foot">
+                    <div class="quotes-source-pill" onclick="openBookFromQuotes('${entry.itemId}')">
+                        ${coverHtml}
+                        <div class="quotes-source-info">
+                            <span class="quotes-source-title">${qcEscapeHtml(entry.bookTitle)}</span>
+                            ${subMeta ? `<span class="quotes-source-author">${qcEscapeHtml(subMeta)}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="qc-entry-btns">
+                        <button type="button" class="qc-btn icon-only" onclick="qcCopyQuote('${entry.uid}', this)" title="Копіювати текст">
+                            <i class="ph ph-copy"></i>
+                        </button>
+                        <button type="button" class="qc-btn primary" onclick="openQuotePoster('${entry.uid}')">
+                            <i class="ph ph-image"></i> Постер PNG
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function openQuotesVault() {
+        const searchEl = document.getElementById('qcSearchInput');
+        if (searchEl) searchEl.value = qcState.search;
+        renderQuotesVaultFeed();
+
+        const overlay = document.getElementById('quotesVaultOverlay');
+        if (overlay && !isScreenOpen('quotesVaultOverlay')) {
+            history.pushState({ appLayer: 'quotesVault' }, '');
+            overlay.style.display = 'flex';
+        }
+    }
+
+    function closeQuotesVault(fromPopState = false) {
+        if (!fromPopState && history.state?.appLayer === 'quotesVault') {
+            history.back();
+            return;
+        }
+        const overlay = document.getElementById('quotesVaultOverlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+
+    function qcSetSearch(val) {
+        qcState.search = String(val || '').trim().toLowerCase();
+        renderQuotesVaultFeed();
+    }
+
+    function qcSetKindFilter(kind) {
+        qcState.kindFilter = kind;
+        document.querySelectorAll('#qcFilterPills .qc-filter-pill').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.kind === kind);
+        });
+        renderQuotesVaultFeed();
+    }
+
+    function renderQuotesVaultFeed() {
+        const feed = document.getElementById('qcVaultFeed');
+        const counter = document.getElementById('qcVaultCounter');
+        if (!feed) return;
+
+        let list = qcState.entries.slice();
+        if (qcState.kindFilter !== 'all') {
+            list = list.filter(e => e.kind === qcState.kindFilter);
+        }
+        if (qcState.search) {
+            const q = qcState.search;
+            list = list.filter(e =>
+                e.text.toLowerCase().includes(q) ||
+                e.bookTitle.toLowerCase().includes(q) ||
+                e.author.toLowerCase().includes(q)
+            );
+        }
+
+        if (counter) counter.innerText = `${list.length} ${qcPlural(list.length)}`;
+
+        if (list.length === 0) {
+            feed.innerHTML = '<p style="grid-column: 1 / -1; color: var(--text-gray); font-size: 13px; text-align: center; margin: 28px 0;">Нічого не знайдено за цим фільтром.</p>';
+            return;
+        }
+
+        feed.innerHTML = list.map(entry => {
+            const isNote = entry.kind === 'note';
+            const tagLabel = isNote ? 'Нотатка' : (entry.page ? `Цитата • с. ${qcEscapeHtml(entry.page)}` : 'Цитата');
+            const coverHtml = entry.coverUrl
+                ? `<img class="quotes-source-cover" src="${entry.coverUrl}" alt="" loading="lazy">`
+                : '<div class="quotes-source-cover"></div>';
+
+            return `
+                <div class="qc-entry-card">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div class="qc-entry-top">
+                            <span class="qc-entry-tag ${isNote ? 'is-note' : ''}">${tagLabel}</span>
+                            ${entry.rating > 0 ? `<span style="font-size: 11px; color: #f5b942; font-weight: 700;">★ ${entry.rating}</span>` : ''}
+                        </div>
+                        <p class="qc-entry-text">${qcEscapeHtml(entry.text)}</p>
+                    </div>
+                    <div class="qc-entry-foot">
+                        <div class="quotes-source-pill" onclick="openBookFromQuotes('${entry.itemId}')">
+                            ${coverHtml}
+                            <div class="quotes-source-info">
+                                <span class="quotes-source-title">${qcEscapeHtml(entry.bookTitle)}</span>
+                                ${entry.author ? `<span class="quotes-source-author">${qcEscapeHtml(entry.author)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="qc-entry-btns">
+                            <button type="button" class="qc-btn icon-only" onclick="qcCopyQuote('${entry.uid}', this)" title="Копіювати">
+                                <i class="ph ph-copy"></i>
+                            </button>
+                            <button type="button" class="qc-btn primary" onclick="openQuotePoster('${entry.uid}')" title="Створити PNG-постер">
+                                <i class="ph ph-image"></i> PNG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    async function qcCopyQuote(uid, btnEl) {
+        const entry = qcState.entryMap.get(uid);
+        if (!entry) return;
+        const sourceLine = [entry.bookTitle, entry.author].filter(Boolean).join(' — ');
+        const formatted = `«${entry.text}»\n— ${sourceLine}`;
+
+        try {
+            await navigator.clipboard.writeText(formatted);
+            if (btnEl) {
+                const prev = btnEl.innerHTML;
+                btnEl.innerHTML = '<i class="ph ph-check" style="color: var(--accent-green);"></i>';
+                setTimeout(() => { btnEl.innerHTML = prev; }, 1400);
+            }
+        } catch (e) {}
+    }
+
+    function openBookFromQuotes(itemId) {
+        const found = qcState.rawItems.find(b => String(b.id) === String(itemId));
+        if (found && !loadedItems.find(b => String(b.id) === String(found.id))) {
+            loadedItems.push(found);
+        }
+        const vault = document.getElementById('quotesVaultOverlay');
+        if (vault) vault.style.display = 'none';
+        openBookDetail(itemId);
+    }
+
+    function qcOpenRandomPoster() {
+        if (qcState.entries.length === 0) return;
+        const pick = qcState.entries[Math.floor(Math.random() * qcState.entries.length)];
+        openQuotePoster(pick.uid);
+    }
+
+    // --- Студія PNG-постера для цитати ---
+    function openQuotePoster(uid) {
+        const entry = qcState.entryMap.get(uid);
+        if (!entry) return;
+        qpState.entry = entry;
+
+        const overlay = document.getElementById('quotePosterOverlay');
+        if (overlay && !isScreenOpen('quotePosterOverlay')) {
+            history.pushState({ appLayer: 'quotePoster' }, '');
+            overlay.style.display = 'flex';
+        }
+
+        renderQuotePosterCanvas();
+    }
+
+    function closeQuotePoster(fromPopState = false) {
+        if (!fromPopState && history.state?.appLayer === 'quotePoster') {
+            history.back();
+            return;
+        }
+        const overlay = document.getElementById('quotePosterOverlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+
+    function qpSetFormat(fmt) {
+        qpState.format = fmt;
+        document.querySelectorAll('[data-qp-format]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.qpFormat === fmt);
+        });
+        renderQuotePosterCanvas();
+    }
+
+    function qpSetTheme(theme) {
+        qpState.theme = theme;
+        document.querySelectorAll('[data-qp-theme]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.qpTheme === theme);
+        });
+        renderQuotePosterCanvas();
+    }
+
+    function qpToggleOption(key, val) {
+        qpState[key] = !!val;
+        renderQuotePosterCanvas();
+    }
+
+    function qpLoadCorsImage(url) {
+        if (!url) return Promise.resolve(null);
+        if (qpImageCache.has(url)) return Promise.resolve(qpImageCache.get(url));
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => {
+                qpImageCache.set(url, img);
+                resolve(img);
+            };
+            img.onerror = () => resolve(null);
+            const sep = url.includes('?') ? '&' : '?';
+            img.src = url.startsWith('data:') ? url : (url + sep + 'qp_export=1');
+        });
+    }
+
+    function qpRoundRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+    }
+
+    function qpDrawCoverCrop(ctx, img, x, y, w, h, r) {
+        ctx.save();
+        if (r > 0) {
+            qpRoundRect(ctx, x, y, w, h, r);
+            ctx.clip();
+        }
+        const imgRatio = img.naturalWidth / img.naturalHeight;
+        const boxRatio = w / h;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+        if (imgRatio > boxRatio) {
+            sw = img.naturalHeight * boxRatio;
+            sx = (img.naturalWidth - sw) / 2;
+        } else {
+            sh = img.naturalWidth / boxRatio;
+            sy = (img.naturalHeight - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        ctx.restore();
+    }
+
+    function qpWrapParagraphs(ctx, text, maxWidth) {
+        const paragraphs = String(text || '').split('\n');
+        const lines = [];
+
+        paragraphs.forEach((para, pIdx) => {
+            const trimmed = para.trim();
+            if (!trimmed) {
+                if (lines.length > 0 && lines[lines.length - 1] !== '') lines.push('');
+                return;
+            }
+            const words = trimmed.split(/\s+/);
+            let current = '';
+            words.forEach(word => {
+                const test = current ? `${current} ${word}` : word;
+                if (ctx.measureText(test).width <= maxWidth) {
+                    current = test;
+                } else {
+                    if (current) lines.push(current);
+                    current = word;
+                }
+            });
+            if (current) lines.push(current);
+            if (pIdx < paragraphs.length - 1) lines.push('');
+        });
+
+        while (lines.length > 0 && lines[lines.length - 1] === '') lines.pop();
+        return lines;
+    }
+
+    async function renderQuotePosterCanvas() {
+        const canvas = document.getElementById('qpPreviewCanvas');
+        const entry = qpState.entry;
+        if (!canvas || !entry) return;
+
+        const isStory = qpState.format === 'story';
+        const W = 1080;
+        const H = isStory ? 1920 : 1080;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const coverImg = entry.coverUrl ? await qpLoadCorsImage(entry.coverUrl) : null;
+
+        const palettes = {
+            dark: {
+                bg: '#111111',
+                card: '#191919',
+                border: '#2c2c2c',
+                accent: '#7de333',
+                text: '#f5f5f5',
+                muted: '#9a9aa0',
+                quoteMark: 'rgba(125, 227, 51, 0.24)',
+                watermark: 'rgba(255, 255, 255, 0.24)'
+            },
+            paper: {
+                bg: '#efe9dd',
+                card: '#faf6ee',
+                border: '#dfd5c3',
+                accent: '#4a8f1c',
+                text: '#1b1a17',
+                muted: '#6e685d',
+                quoteMark: 'rgba(74, 143, 28, 0.22)',
+                watermark: 'rgba(27, 26, 23, 0.3)'
+            },
+            glass: {
+                bg: '#101216',
+                card: 'rgba(16, 17, 20, 0.78)',
+                border: 'rgba(255, 255, 255, 0.16)',
+                accent: '#86ef3c',
+                text: '#ffffff',
+                muted: '#c2c6ce',
+                quoteMark: 'rgba(255, 255, 255, 0.22)',
+                watermark: 'rgba(255, 255, 255, 0.38)'
+            },
+            emerald: {
+                bg: '#0b140f',
+                card: '#112018',
+                border: '#1f3a2a',
+                accent: '#86ef3c',
+                text: '#f2f9f4',
+                muted: '#8fb19b',
+                quoteMark: 'rgba(134, 239, 60, 0.22)',
+                watermark: 'rgba(143, 177, 155, 0.35)'
+            }
+        };
+
+        const pal = palettes[qpState.theme] || palettes.dark;
+        const fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+        // 1. Фон полотна
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        if (qpState.theme === 'glass' && coverImg) {
+            ctx.save();
+            ctx.filter = 'blur(42px) brightness(0.45) saturate(1.25)';
+            qpDrawCoverCrop(ctx, coverImg, -60, -60, W + 120, H + 120, 0);
+            ctx.restore();
+        } else {
+            // Легке декоративне сяйво у кутку
+            const grad = ctx.createRadialGradient(W * 0.15, H * 0.15, 40, W * 0.15, H * 0.15, W * 0.9);
+            grad.addColorStop(0, qpState.theme === 'paper' ? 'rgba(74, 143, 28, 0.08)' : 'rgba(107, 208, 38, 0.11)');
+            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+        }
+
+        // 2. Внутрішня мінімалістична картка
+        const cardMarginX = 76;
+        const cardMarginY = isStory ? 230 : 76;
+        const cardX = cardMarginX;
+        const cardY = cardMarginY;
+        const cardW = W - cardMarginX * 2;
+        const cardH = H - cardMarginY * 2;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
+        ctx.shadowBlur = 48;
+        ctx.shadowOffsetY = 20;
+        qpRoundRect(ctx, cardX, cardY, cardW, cardH, 36);
+        ctx.fillStyle = pal.card;
+        ctx.fill();
+        ctx.restore();
+
+        qpRoundRect(ctx, cardX, cardY, cardW, cardH, 36);
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        const innerPadX = 78;
+        const innerPadTop = 86;
+        const innerPadBottom = 74;
+        const contentX = cardX + innerPadX;
+        const contentW = cardW - innerPadX * 2;
+
+        // 3. Декоративні лапки зверху
+        ctx.fillStyle = pal.quoteMark;
+        ctx.font = `900 130px Georgia, serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('“', contentX - 8, cardY + innerPadTop - 36);
+
+        // 4. Розрахунок області тексту та автопідбір шрифту
+        const footerBlockH = 148;
+        const textAreaTop = cardY + innerPadTop + 72;
+        const textAreaBottom = cardY + cardH - innerPadBottom - footerBlockH - 36;
+        const maxTextH = Math.max(200, textAreaBottom - textAreaTop);
+
+        let fontSize = isStory ? 54 : 48;
+        let lineHeight = fontSize * 1.44;
+        let lines = [];
+
+        while (fontSize >= 26) {
+            ctx.font = `600 ${fontSize}px ${fontFamily}`;
+            lineHeight = Math.round(fontSize * 1.44);
+            lines = qpWrapParagraphs(ctx, entry.text, contentW);
+            const totalH = lines.length * lineHeight;
+            if (totalH <= maxTextH) break;
+            fontSize -= 2;
+        }
+
+        // Якщо текст дуже довгий навіть при 26px — охайно обрізаємо з трикрапкою
+        const maxLines = Math.max(1, Math.floor(maxTextH / lineHeight));
+        if (lines.length > maxLines) {
+            lines = lines.slice(0, maxLines);
+            lines[lines.length - 1] = lines[lines.length - 1].replace(/[.,;:\s]*$/, '') + '…';
+        }
+
+        // Центруємо текстовий блок по вертикалі всередині доступної зони
+        const finalBlockH = lines.length * lineHeight;
+        let textCursorY = textAreaTop + Math.max(0, (maxTextH - finalBlockH) / 2);
+
+        ctx.fillStyle = pal.text;
+        ctx.font = `600 ${fontSize}px ${fontFamily}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        lines.forEach(line => {
+            if (line) ctx.fillText(line, contentX, textCursorY, contentW);
+            textCursorY += lineHeight;
+        });
+
+        // 5. Розділювач і нижній блок (міні-обкладинка + назва + автор)
+        const footTop = cardY + cardH - innerPadBottom - footerBlockH;
+
+        ctx.fillStyle = pal.accent;
+        qpRoundRect(ctx, contentX, footTop, 64, 5, 3);
+        ctx.fill();
+
+        const metaY = footTop + 34;
+        const coverW = 74;
+        const coverH = 110;
+        let metaTextX = contentX;
+
+        if (qpState.showCover && coverImg) {
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+            ctx.shadowBlur = 18;
+            ctx.shadowOffsetY = 6;
+            qpRoundRect(ctx, contentX, metaY, coverW, coverH, 10);
+            ctx.fillStyle = '#222';
+            ctx.fill();
+            ctx.restore();
+
+            qpDrawCoverCrop(ctx, coverImg, contentX, metaY, coverW, coverH, 10);
+            metaTextX = contentX + coverW + 24;
+        }
+
+        const metaMaxW = (contentX + contentW) - metaTextX;
+        const titleCenterY = qpState.showCover && coverImg ? (metaY + coverH / 2) : (metaY + 34);
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+
+        const subParts = [];
+        if (entry.author) subParts.push(entry.author);
+        if (entry.page) subParts.push(`стор. ${entry.page}`);
+        const subLine = subParts.join(' • ');
+
+        if (subLine) {
+            ctx.fillStyle = pal.text;
+            ctx.font = `700 30px ${fontFamily}`;
+            ctx.fillText(entry.bookTitle, metaTextX, titleCenterY - 18, metaMaxW);
+
+            ctx.fillStyle = pal.muted;
+            ctx.font = `500 24px ${fontFamily}`;
+            ctx.fillText(subLine, metaTextX, titleCenterY + 20, metaMaxW);
+        } else {
+            ctx.fillStyle = pal.text;
+            ctx.font = `700 32px ${fontFamily}`;
+            ctx.fillText(entry.bookTitle, metaTextX, titleCenterY, metaMaxW);
+        }
+
+        // 6. Акуратний підпис унизу полотна
+        if (qpState.showWatermark) {
+            ctx.fillStyle = pal.watermark;
+            ctx.font = `600 22px ${fontFamily}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Polychka', W / 2, isStory ? H - 115 : H - 36);
+        }
+    }
+
+    async function downloadQuotePosterPng() {
+        const canvas = document.getElementById('qpPreviewCanvas');
+        const btn = document.getElementById('qpDownloadBtn');
+        if (!canvas || !qpState.entry) return;
+
+        const prevHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="ph ph-spinner"></i> Збереження...';
+        }
+
+        try {
+            await renderQuotePosterCanvas();
+            const safeName = (qpState.entry.bookTitle || 'quote')
+                .toLowerCase()
+                .replace(/[^a-zа-яіїєґ0-9]+/gi, '-')
+                .replace(/^-|-$/g, '') || 'quote';
+            const suffix = qpState.format === 'story' ? 'stories' : 'post';
+
+            await new Promise((resolve) => {
+                canvas.toBlob((blob) => {
+                    if (!blob) return resolve();
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.download = `quote-${safeName}-${suffix}.png`;
+                    a.href = url;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 2500);
+                    resolve();
+                }, 'image/png');
+            });
+
+            if (btn) {
+                btn.innerHTML = '<i class="ph ph-check"></i> Збережено!';
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = prevHtml;
+                }, 1500);
+            }
+        } catch (e) {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = prevHtml;
+            }
+        }
     }
 </script>
 </body>
