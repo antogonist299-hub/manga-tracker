@@ -16135,10 +16135,6 @@
         }
 
         const entry = qcState.entryMap.get(qcState.randomUid) || qcState.entries[0];
-        const label = entry.kind === 'quote' ? 'Випадкова цитата' : 'Випадкова нотатка';
-        const coverHtml = entry.coverUrl
-            ? `<img class="quotes-source-cover" src="${entry.coverUrl}" alt="" loading="lazy">`
-            : '<div class="quotes-source-cover"></div>';
         const isQuote = entry.kind === 'quote';
         const label = isQuote ? 'Випадкова цитата' : 'Випадкова нотатка';
         const coverHtml = entry.coverUrl
@@ -16146,30 +16142,30 @@
             : '<div class="quotes-source-cover"></div>';
         const subMeta = [entry.author, entry.loc].filter(Boolean).join(' • ');
         const formattedText = isQuote ? `«${qcEscapeHtml(entry.text)}»` : qcEscapeHtml(entry.text);
-        
+
         container.innerHTML = `
-        <div class="quotes-random-box">
-              <span class="quotes-random-label"><i class="ph-fill ph-sparkle"></i> ${label}</span>
-              <p class="quotes-random-text">${formattedText}</p>
-              <div class="quotes-random-foot">
-                  <div class="quotes-source-pill" onclick="openBookFromQuotes('${entry.itemId}')">
-                      ${coverHtml}
-                      <div class="quotes-source-info">
-                          <span class="quotes-source-title">${qcEscapeHtml(entry.bookTitle)}</span>
-                          ${subMeta ? `<span class="quotes-source-author">${qcEscapeHtml(subMeta)}</span>` : ''}
-                      </div>
-                  </div>
-                  <div class="qc-entry-btns">
-                      <button type="button" class="qc-btn icon-only" onclick="qcCopyQuote('${entry.uid}', this)" title="Копіювати текст">
-                          <i class="ph ph-copy"></i>
-                      </button>
-                      <button type="button" class="qc-btn primary" onclick="openQuotePoster('${entry.uid}')">
-                          <i class="ph ph-image"></i> Постер PNG
-                      </button>
-                  </div>
-              </div>
-          </div>
-      `;
+            <div class="quotes-random-box">
+                <span class="quotes-random-label"><i class="ph-fill ph-sparkle"></i> ${label}</span>
+                <p class="quotes-random-text">${formattedText}</p>
+                <div class="quotes-random-foot">
+                    <div class="quotes-source-pill" onclick="openBookFromQuotes('${entry.itemId}')">
+                        ${coverHtml}
+                        <div class="quotes-source-info">
+                            <span class="quotes-source-title">${qcEscapeHtml(entry.bookTitle)}</span>
+                            ${subMeta ? `<span class="quotes-source-author">${qcEscapeHtml(subMeta)}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="qc-entry-btns">
+                        <button type="button" class="qc-btn icon-only" onclick="qcCopyQuote('${entry.uid}', this)" title="Копіювати текст">
+                            <i class="ph ph-copy"></i>
+                        </button>
+                        <button type="button" class="qc-btn primary" onclick="openQuotePoster('${entry.uid}')">
+                            <i class="ph ph-image"></i> Постер PNG
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
     }
 
     function openQuotesVault() {
