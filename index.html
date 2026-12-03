@@ -7773,6 +7773,39 @@
                 box-sizing: border-box;
             }
         }
+
+        /* Однакова висота обох рядків і розмір іконок у всіх 4 картках */
+        .tools-launch-grid {
+            grid-auto-rows: 1fr !important;
+        }
+
+        .tools-launch-grid > div > div:first-child {
+            gap: 11px !important;
+        }
+
+        .tools-launch-grid > div > div:first-child > div:first-child {
+            width: 38px !important;
+            height: 38px !important;
+            border-radius: 10px !important;
+            font-size: 19px !important;
+            flex-shrink: 0 !important;
+        }
+
+        .tools-launch-grid > div > i {
+            font-size: 15px !important;
+            flex-shrink: 0 !important;
+        }
+
+        .tools-launch-grid > div > div:first-child > div:last-child > div:first-child {
+            font-size: 14px !important;
+            line-height: 1.2 !important;
+        }
+
+        .tools-launch-grid > div > div:first-child > div:last-child > div:last-child {
+            font-size: 11.5px !important;
+            line-height: 1.3 !important;
+            margin-top: 2px !important;
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
