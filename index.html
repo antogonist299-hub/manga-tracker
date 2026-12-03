@@ -7220,6 +7220,296 @@
         .ach-badge-desc {
             white-space: normal;
         }
+
+        /* Таймер сесій та прогноз до фіналу */
+        .rs-timer-card {
+            width: 100%;
+            background: #171717;
+            border: 1px solid #282828;
+            border-radius: 14px;
+            padding: 13px 14px;
+            display: none;
+            flex-direction: column;
+            gap: 11px;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+
+        .rs-timer-card.is-running {
+            border-color: rgba(107, 208, 38, 0.55);
+            background: linear-gradient(135deg, rgba(107, 208, 38, 0.08) 0%, #171717 65%);
+        }
+
+        .rs-timer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .rs-clock-wrap {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .rs-live-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #444;
+            flex-shrink: 0;
+        }
+
+        .rs-timer-card.is-running .rs-live-dot {
+            background: var(--accent-green);
+            box-shadow: 0 0 10px rgba(107, 208, 38, 0.8);
+            animation: rsPulse 1.3s infinite ease-in-out;
+        }
+
+        @keyframes rsPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .rs-clock-display {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-white);
+            letter-spacing: 0.5px;
+        }
+
+        .rs-timer-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rs-btn {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid #303030;
+            background: #222222;
+            color: var(--text-white);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s ease;
+        }
+
+        .rs-btn:hover {
+            border-color: #4a4a4a;
+            background: #2a2a2a;
+        }
+
+        .rs-btn.start {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #0e140a;
+        }
+
+        .rs-btn.start:hover {
+            filter: brightness(1.08);
+        }
+
+        .rs-btn.stop {
+            background: rgba(229, 72, 77, 0.16);
+            border-color: rgba(229, 72, 77, 0.5);
+            color: #ff7b7b;
+        }
+
+        .rs-btn.stop:hover {
+            background: rgba(229, 72, 77, 0.26);
+        }
+
+        .rs-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 7px;
+        }
+
+        .rs-metric-box {
+            background: #121212;
+            border: 1px solid #242424;
+            border-radius: 10px;
+            padding: 8px 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .rs-metric-label {
+            font-size: 10px;
+            color: var(--text-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rs-metric-val {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rs-metric-val.accent {
+            color: var(--accent-green);
+        }
+
+        .rs-history-toggle {
+            align-self: flex-start;
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .rs-history-toggle:hover {
+            color: var(--text-white);
+        }
+
+        .rs-history-list {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding-top: 6px;
+            border-top: 1px solid #252525;
+        }
+
+        .rs-history-list.open {
+            display: flex;
+        }
+
+        .rs-history-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--text-gray);
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: #121212;
+        }
+
+        .rs-history-row strong {
+            color: var(--text-white);
+        }
+
+        .rs-history-del {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            padding: 2px 4px;
+            font-size: 12px;
+        }
+
+        .rs-history-del:hover {
+            color: #ff6b6b;
+        }
+
+        /* Модалка завершення сесії */
+        .rs-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 2270;
+            box-sizing: border-box;
+        }
+
+        .rs-modal-box {
+            width: 100%;
+            max-width: 380px;
+            background: #181818;
+            border: 1px solid #2e2e2e;
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+            box-sizing: border-box;
+        }
+
+        .rs-modal-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rs-modal-summary {
+            font-size: 13px;
+            color: var(--text-gray);
+            background: #121212;
+            border: 1px solid #262626;
+            border-radius: 11px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rs-modal-summary strong {
+            color: var(--accent-green);
+            font-size: 15px;
+        }
+
+        .rs-page-input {
+            width: 100%;
+            background: #111111 !important;
+            border: 1px solid #303030 !important;
+            border-radius: 11px !important;
+            color: var(--text-white) !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            padding: 10px 12px !important;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .rs-page-input:focus {
+            border-color: var(--accent-green) !important;
+        }
+
+        .rs-modal-hint {
+            font-size: 12px;
+            color: var(--text-gray);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .rs-modal-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 4px;
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
@@ -7740,6 +8030,22 @@
                                 <button type="button" class="progress-quick-btn" onclick="addProgress(10)">+10</button>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- Таймер сесій та прогноз до фіналу -->
+                    <div id="detailTimerBox" class="rs-timer-card">
+                        <div class="rs-timer-top">
+                            <div class="rs-clock-wrap">
+                                <span class="rs-live-dot"></span>
+                                <span id="rsClockDisplay" class="rs-clock-display">00:00:00</span>
+                            </div>
+                            <div class="rs-timer-actions" id="rsTimerActions"></div>
+                        </div>
+                        <div id="rsMetricsGrid" class="rs-metrics-grid"></div>
+                        <button type="button" id="rsHistoryToggle" class="rs-history-toggle" style="display: none;" onclick="rsToggleHistory()">
+                            <i class="ph ph-clock-counter-clockwise"></i> Історія сесій
+                        </button>
+                        <div id="rsHistoryList" class="rs-history-list"></div>
                     </div>
 
                     <div class="detail-row" id="detailFinishedRow" style="display: none;">
@@ -8571,6 +8877,34 @@
 
         <!-- Контейнер для спливаючих сповіщень про нові ачівки -->
         <div id="achToastHost" class="ach-toast-host"></div>
+    <!-- Модалка завершення сесії читання -->
+    <div id="rsStopOverlay" class="rs-modal-overlay" onclick="rsCloseStopModal()">
+        <div class="rs-modal-box" onclick="event.stopPropagation()">
+            <div class="rs-modal-title">
+                <i class="ph-fill ph-timer" style="color: var(--accent-green);"></i>
+                <span>Завершити сесію</span>
+            </div>
+            <div class="rs-modal-summary">
+                <span>Тривалість сесії</span>
+                <strong id="rsStopDurationText">0 хв</strong>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label for="rsStopPageInput" style="font-size: 12px; color: var(--text-gray); font-weight: 600;">
+                    На якій сторінці зупинився?
+                </label>
+                <input type="number" id="rsStopPageInput" class="rs-page-input" min="0" inputmode="numeric" oninput="rsUpdateStopPreview()">
+                <div class="rs-modal-hint">
+                    <span id="rsStopPrevPageHint">Було: 0</span>
+                    <span id="rsStopDeltaHint" style="color: var(--accent-green); font-weight: 700;">+0 стор.</span>
+                </div>
+            </div>
+            <div class="rs-modal-actions">
+                <button type="button" class="rs-btn" onclick="rsDiscardSession()" title="Скинути таймер без збереження">Скинути</button>
+                <button type="button" class="rs-btn" onclick="rsCloseStopModal()">Продовжити</button>
+                <button type="button" id="rsSaveSessionBtn" class="rs-btn start" onclick="rsSaveSession()">Зберегти</button>
+            </div>
+        </div>
+    </div>
     
 <script>
     // ВСТАВ СВОЇ ДАНІ ТУТ:
@@ -9294,6 +9628,7 @@
         document.getElementById('detailTotalPages').value = book.total_pages || 0;
         renderDetailProgress(book.current_page, book.total_pages);
         document.getElementById('detailProgressRow').style.display = book.status === 'reading' ? 'flex' : 'none';
+        renderDetailTimer(book);
         
         // Важливо викликати ПІСЛЯ того, як екран став видимим, щоб правильно порахувати висоту
         autoResizeTextarea(reviewInput);
@@ -9399,6 +9734,7 @@
         await supaClient.from('reading_items').update(updatePayload).eq('id', currentBookId);
 
         document.getElementById('detailProgressRow').style.display = newStatus === 'reading' ? 'flex' : 'none';
+        renderDetailTimer(book);
 
         const finRow = document.getElementById('detailFinishedRow');
         const finInput = document.getElementById('detailFinishedAt');
@@ -19458,6 +19794,379 @@
 
         host.appendChild(toast);
         setTimeout(dismiss, 4200);
+    }
+
+    // --- Таймер сесій читання + прогноз до фіналу ---
+    const RS_ACTIVE_KEY = 'polychka_active_reading_timer_v1';
+    let rsTickInterval = null;
+    let rsHistoryOpen = false;
+    let rsPendingDurationSec = 0;
+
+    function rsLoadActiveTimer() {
+        try {
+            const raw = localStorage.getItem(RS_ACTIVE_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function rsSaveActiveTimer(data) {
+        try {
+            if (!data) localStorage.removeItem(RS_ACTIVE_KEY);
+            else localStorage.setItem(RS_ACTIVE_KEY, JSON.stringify(data));
+        } catch (e) {}
+    }
+
+    function rsGetSessions(book) {
+        if (!book) return [];
+        let raw = book.reading_sessions;
+        if (typeof raw === 'string') {
+            try { raw = JSON.parse(raw); } catch (e) { raw = []; }
+        }
+        return Array.isArray(raw) ? raw : [];
+    }
+
+    function rsFormatClock(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    function rsFormatHumanDuration(totalSec) {
+        const mins = Math.round(totalSec / 60);
+        if (mins < 1) return `${Math.max(1, Math.round(totalSec))} сек`;
+        if (mins < 60) return `${mins} хв`;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return m > 0 ? `${h} год ${m} хв` : `${h} год`;
+    }
+
+    function rsGetElapsedSec(timerObj) {
+        if (!timerObj) return 0;
+        let sec = Number(timerObj.accumulatedSec) || 0;
+        if (timerObj.running && timerObj.startedAt) {
+            sec += Math.floor((Date.now() - timerObj.startedAt) / 1000);
+        }
+        return Math.max(0, sec);
+    }
+
+    function renderDetailTimer(book) {
+        const box = document.getElementById('detailTimerBox');
+        if (!box || !book) return;
+
+        const sessions = rsGetSessions(book);
+        const active = rsLoadActiveTimer();
+        const isForThisBook = active && String(active.bookId) === String(book.id);
+
+        // Показуємо блок, якщо статус «Читаю» або вже є збережені сесії / активний таймер
+        const shouldShow = book.status === 'reading' || sessions.length > 0 || isForThisBook;
+        box.style.display = shouldShow ? 'flex' : 'none';
+        if (!shouldShow) {
+            if (rsTickInterval) { clearInterval(rsTickInterval); rsTickInterval = null; }
+            return;
+        }
+
+        rsHistoryOpen = false;
+        rsUpdateTimerUI(book);
+        rsStartTickLoop();
+    }
+
+    function rsStartTickLoop() {
+        if (rsTickInterval) clearInterval(rsTickInterval);
+        rsTickInterval = setInterval(() => {
+            if (!isScreenOpen('bookDetailScreen')) return;
+            const active = rsLoadActiveTimer();
+            if (!active || !active.running || String(active.bookId) !== String(currentBookId)) return;
+            const clockEl = document.getElementById('rsClockDisplay');
+            if (clockEl) clockEl.innerText = rsFormatClock(rsGetElapsedSec(active));
+        }, 1000);
+    }
+
+    function rsUpdateTimerUI(book) {
+        if (!book) book = loadedItems.find(b => String(b.id) === String(currentBookId));
+        if (!book) return;
+
+        const box = document.getElementById('detailTimerBox');
+        const clockEl = document.getElementById('rsClockDisplay');
+        const actionsEl = document.getElementById('rsTimerActions');
+        const metricsEl = document.getElementById('rsMetricsGrid');
+        const histBtn = document.getElementById('rsHistoryToggle');
+        const histList = document.getElementById('rsHistoryList');
+
+        const active = rsLoadActiveTimer();
+        const isThisBook = active && String(active.bookId) === String(book.id);
+        const elapsed = isThisBook ? rsGetElapsedSec(active) : 0;
+        const isRunning = !!(isThisBook && active.running);
+        const isPaused = !!(isThisBook && !active.running && elapsed > 0);
+
+        if (box) box.classList.toggle('is-running', isRunning);
+        if (clockEl) clockEl.innerText = rsFormatClock(elapsed);
+
+        if (actionsEl) {
+            if (isRunning) {
+                actionsEl.innerHTML = `
+                    <button type="button" class="rs-btn" onclick="rsPauseTimer()"><i class="ph-fill ph-pause"></i> Пауза</button>
+                    <button type="button" class="rs-btn stop" onclick="rsOpenStopModal()"><i class="ph-fill ph-stop"></i> Стоп</button>
+                `;
+            } else if (isPaused) {
+                actionsEl.innerHTML = `
+                    <button type="button" class="rs-btn start" onclick="rsStartTimer()"><i class="ph-fill ph-play"></i> Далі</button>
+                    <button type="button" class="rs-btn stop" onclick="rsOpenStopModal()"><i class="ph-fill ph-stop"></i> Стоп</button>
+                `;
+            } else {
+                actionsEl.innerHTML = `
+                    <button type="button" class="rs-btn start" onclick="rsStartTimer()"><i class="ph-fill ph-play"></i> Читаю зараз</button>
+                `;
+            }
+        }
+
+        // Розрахунок швидкості (стор./год) та прогнозу до фіналу
+        const sessions = rsGetSessions(book);
+        const totalSec = sessions.reduce((s, x) => s + (Number(x.duration_sec) || 0), 0);
+        const totalPagesRead = sessions.reduce((s, x) => s + Math.max(0, Number(x.pages_read) || 0), 0);
+
+        const speedPerHour = (totalSec >= 60 && totalPagesRead > 0)
+            ? (totalPagesRead / (totalSec / 3600))
+            : 0;
+
+        const curPage = parseInt(book.current_page, 10) || 0;
+        const totPages = parseInt(book.total_pages, 10) || 0;
+        const pagesLeft = Math.max(0, totPages - curPage);
+
+        let etaText = '—';
+        if (totPages > 0 && pagesLeft === 0) {
+            etaText = 'Фінал!';
+        } else if (speedPerHour > 0 && pagesLeft > 0) {
+            const leftSec = (pagesLeft / speedPerHour) * 3600;
+            etaText = `≈ ${rsFormatHumanDuration(leftSec)}`;
+        } else if (totPages <= 0) {
+            etaText = 'Вкажи стор.';
+        }
+
+        if (metricsEl) {
+            metricsEl.innerHTML = `
+                <div class="rs-metric-box">
+                    <span class="rs-metric-label">Швидкість</span>
+                    <span class="rs-metric-val">${speedPerHour > 0 ? `${Math.round(speedPerHour)} стор./год` : '—'}</span>
+                </div>
+                <div class="rs-metric-box">
+                    <span class="rs-metric-label">До фіналу</span>
+                    <span class="rs-metric-val accent">${etaText}</span>
+                </div>
+                <div class="rs-metric-box">
+                    <span class="rs-metric-label">Усього часу</span>
+                    <span class="rs-metric-val">${totalSec > 0 ? rsFormatHumanDuration(totalSec) : '0 хв'}</span>
+                </div>
+            `;
+        }
+
+        if (histBtn && histList) {
+            if (sessions.length > 0) {
+                histBtn.style.display = 'inline-flex';
+                histBtn.innerHTML = `<i class="ph ph-clock-counter-clockwise"></i> Сесії (${sessions.length})`;
+                histList.classList.toggle('open', rsHistoryOpen);
+                histList.innerHTML = sessions.slice().reverse().slice(0, 6).map((s, revIdx) => {
+                    const realIdx = sessions.length - 1 - revIdx;
+                    const d = s.ended_at ? new Date(s.ended_at).toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit' }) : '';
+                    const pagesStr = s.pages_read > 0 ? `+${s.pages_read} стор.` : 'без змін стор.';
+                    return `
+                        <div class="rs-history-row">
+                            <span>${d} • <strong>${rsFormatHumanDuration(s.duration_sec)}</strong> (${pagesStr})</span>
+                            <button type="button" class="rs-history-del" onclick="rsDeleteSession(${realIdx})" title="Видалити сесію">
+                                <i class="ph ph-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                histBtn.style.display = 'none';
+                histList.classList.remove('open');
+                histList.innerHTML = '';
+            }
+        }
+    }
+
+    function rsToggleHistory() {
+        rsHistoryOpen = !rsHistoryOpen;
+        const list = document.getElementById('rsHistoryList');
+        if (list) list.classList.toggle('open', rsHistoryOpen);
+    }
+
+    function rsStartTimer() {
+        const book = loadedItems.find(b => String(b.id) === String(currentBookId));
+        if (!book) return;
+
+        const existing = rsLoadActiveTimer();
+        if (existing && String(existing.bookId) === String(book.id)) {
+            existing.running = true;
+            existing.startedAt = Date.now();
+            rsSaveActiveTimer(existing);
+        } else {
+            rsSaveActiveTimer({
+                bookId: String(book.id),
+                running: true,
+                startedAt: Date.now(),
+                accumulatedSec: 0,
+                startPage: parseInt(book.current_page, 10) || 0
+            });
+        }
+        rsUpdateTimerUI(book);
+        rsStartTickLoop();
+    }
+
+    function rsPauseTimer() {
+        const active = rsLoadActiveTimer();
+        if (!active || !active.running) return;
+        active.accumulatedSec = rsGetElapsedSec(active);
+        active.running = false;
+        active.startedAt = null;
+        rsSaveActiveTimer(active);
+        rsUpdateTimerUI();
+    }
+
+    function rsOpenStopModal() {
+        const book = loadedItems.find(b => String(b.id) === String(currentBookId));
+        const active = rsLoadActiveTimer();
+        if (!book || !active) return;
+
+        // Ставимо на паузу, поки користувач вводить сторінку
+        if (active.running) {
+            active.accumulatedSec = rsGetElapsedSec(active);
+            active.running = false;
+            active.startedAt = null;
+            rsSaveActiveTimer(active);
+            rsUpdateTimerUI(book);
+        }
+
+        rsPendingDurationSec = Math.max(1, rsGetElapsedSec(active));
+        const curPage = parseInt(book.current_page, 10) || 0;
+        const totPages = parseInt(book.total_pages, 10) || 0;
+
+        const durEl = document.getElementById('rsStopDurationText');
+        const inputEl = document.getElementById('rsStopPageInput');
+        const prevEl = document.getElementById('rsStopPrevPageHint');
+        if (durEl) durEl.innerText = rsFormatHumanDuration(rsPendingDurationSec);
+        if (inputEl) {
+            inputEl.value = curPage;
+            if (totPages > 0) inputEl.max = totPages;
+            else inputEl.removeAttribute('max');
+        }
+        if (prevEl) prevEl.innerText = totPages > 0 ? `Було: ${curPage} / ${totPages}` : `Було: ${curPage}`;
+
+        rsUpdateStopPreview();
+        const overlay = document.getElementById('rsStopOverlay');
+        if (overlay) overlay.style.display = 'flex';
+        if (inputEl) setTimeout(() => { inputEl.focus(); inputEl.select(); }, 80);
+    }
+
+    function rsUpdateStopPreview() {
+        const book = loadedItems.find(b => String(b.id) === String(currentBookId));
+        const inputEl = document.getElementById('rsStopPageInput');
+        const deltaEl = document.getElementById('rsStopDeltaHint');
+        if (!book || !inputEl || !deltaEl) return;
+
+        const startPage = parseInt(book.current_page, 10) || 0;
+        const nextPage = Math.max(0, parseInt(inputEl.value, 10) || 0);
+        const diff = Math.max(0, nextPage - startPage);
+        deltaEl.innerText = `+${diff} стор.`;
+    }
+
+    function rsCloseStopModal() {
+        const overlay = document.getElementById('rsStopOverlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+
+    function rsDiscardSession() {
+        rsSaveActiveTimer(null);
+        rsCloseStopModal();
+        rsUpdateTimerUI();
+    }
+
+    async function rsSaveSession() {
+        const book = loadedItems.find(b => String(b.id) === String(currentBookId));
+        const inputEl = document.getElementById('rsStopPageInput');
+        const btn = document.getElementById('rsSaveSessionBtn');
+        if (!book || !inputEl) return;
+
+        const startPage = parseInt(book.current_page, 10) || 0;
+        const totPages = parseInt(book.total_pages, 10) || 0;
+        let endPage = Math.max(0, parseInt(inputEl.value, 10) || 0);
+        if (totPages > 0 && endPage > totPages) endPage = totPages;
+
+        const pagesRead = Math.max(0, endPage - startPage);
+        const newSession = {
+            ended_at: new Date().toISOString(),
+            duration_sec: rsPendingDurationSec,
+            start_page: startPage,
+            end_page: endPage,
+            pages_read: pagesRead
+        };
+
+        const updatedSessions = [...rsGetSessions(book), newSession];
+
+        if (btn) { btn.disabled = true; btn.innerText = 'Збереження...'; }
+
+        const { error } = await supaClient
+            .from('reading_items')
+            .update({
+                current_page: endPage,
+                reading_sessions: updatedSessions
+            })
+            .eq('id', book.id);
+
+        if (btn) { btn.disabled = false; btn.innerText = 'Зберегти'; }
+
+        if (error) {
+            alert('Помилка збереження сесії: ' + error.message);
+            return;
+        }
+
+        // Синхронізуємо локальні кеші та UI сторінки книги
+        book.current_page = endPage;
+        book.reading_sessions = updatedSessions;
+        if (typeof diaryAllItems !== 'undefined' && Array.isArray(diaryAllItems)) {
+            const cached = diaryAllItems.find(b => String(b.id) === String(book.id));
+            if (cached) {
+                cached.current_page = endPage;
+                cached.reading_sessions = updatedSessions;
+            }
+        }
+
+        const curInput = document.getElementById('detailCurrentPage');
+        if (curInput) curInput.value = endPage;
+        if (typeof renderDetailProgress === 'function') {
+            renderDetailProgress(endPage, book.total_pages || 0);
+        }
+
+        rsSaveActiveTimer(null);
+        rsCloseStopModal();
+        rsUpdateTimerUI(book);
+    }
+
+    async function rsDeleteSession(sessionIndex) {
+        const book = loadedItems.find(b => String(b.id) === String(currentBookId));
+        if (!book) return;
+
+        const sessions = rsGetSessions(book).slice();
+        if (sessionIndex < 0 || sessionIndex >= sessions.length) return;
+        sessions.splice(sessionIndex, 1);
+
+        const { error } = await supaClient
+            .from('reading_items')
+            .update({ reading_sessions: sessions })
+            .eq('id', book.id);
+
+        if (error) return;
+
+        book.reading_sessions = sessions;
+        if (typeof diaryAllItems !== 'undefined' && Array.isArray(diaryAllItems)) {
+            const cached = diaryAllItems.find(b => String(b.id) === String(book.id));
+            if (cached) cached.reading_sessions = sessions;
+        }
+        rsUpdateTimerUI(book);
     }
 </script>
 </body>
