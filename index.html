@@ -9217,12 +9217,19 @@
             .from('reading_items')
             .select('*')
             .eq('status', status);
-        
+
+        if (!navigator.onLine && typeof offlineHydrateIfNeeded === 'function') {
+            await offlineHydrateIfNeeded();
+            return;
+        }        
         if (error) return grid.innerHTML = '<p style="text-align:center; grid-column: 1 / -1; color: red;">Помилка БД.</p>';
         
         loadedItems = (data || []).sort((a, b) => 
             a.title.localeCompare(b.title, 'uk', { numeric: true, sensitivity: 'base' })
                                        );
+        if (typeof offlineCacheSave === 'function') {
+            offlineCacheSave(loadedItems, typeof allSeries !== 'undefined' ? allSeries : []);
+        }
         
         searchItems();
     }
