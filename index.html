@@ -7204,6 +7204,22 @@
                 gap: 10px;
             }
         }
+
+        /* Фікс висоти карток ачівок у модалці, щоб не стискалися */
+        .ach-modal-grid {
+            grid-auto-rows: max-content;
+            align-items: start;
+        }
+
+        .ach-badge-card {
+            min-height: 78px;
+            height: auto;
+            box-sizing: border-box;
+        }
+
+        .ach-badge-desc {
+            white-space: normal;
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
@@ -18920,41 +18936,291 @@
     }
 
     function achBuildCatalog(m) {
-        return [
-            // Читання
-            { id: 'read_1', cat: 'reading', rarity: 'common', xp: 25, icon: 'ph-book-open', title: 'Перша сторінка', desc: 'Прочитати свій перший твір', cur: m.totalRead, target: 1 },
-            { id: 'read_10', cat: 'reading', rarity: 'common', xp: 40, icon: 'ph-books', title: 'Десятка в кишені', desc: 'Прочитати 10 творів', cur: m.totalRead, target: 10 },
-            { id: 'read_25', cat: 'reading', rarity: 'rare', xp: 60, icon: 'ph-bookmark-simple', title: 'Чверть сотні', desc: 'Прочитати 25 творів', cur: m.totalRead, target: 25 },
-            { id: 'read_50', cat: 'reading', rarity: 'epic', xp: 100, icon: 'ph-crown', title: 'Півсотні історій', desc: 'Прочитати 50 творів', cur: m.totalRead, target: 50 },
-            { id: 'read_100', cat: 'reading', rarity: 'legendary', xp: 200, icon: 'ph-trophy', title: 'Перша сотка', desc: 'Прочитати 100 творів', cur: m.totalRead, target: 100 },
-            { id: 'web_10', cat: 'reading', rarity: 'common', xp: 35, icon: 'ph-device-mobile', title: 'Цифровий формат', desc: 'Мати 10+ веб-творів у бібліотеці', cur: m.webCount, target: 10 },
+        const list = [];
+
+        // Хелпер: додає всі відкриті кроки ланцюжка + 1 наступну ціль (і генерує нові, якщо побито максимум)
+        const addChain = ({ baseId, cat, icon, cur, steps, autoStep = 0, formatDesc, titles }) => {
+            const allSteps = steps.slice();
+            // Якщо користувач перевищив останній поріг — автоматично добудовуємо нові рівні
+            if (autoStep > 0) {
+                while (cur >= allSteps[allSteps.length - 1].target) {
+                    const last = allSteps[allSteps.length - 1];
+                    const nextTarget = last.target + autoStep;
+                    allSteps.push({
+                        target: nextTarget,
+                        rarity: 'legendary',
+                        xp: Math.min(400, last.xp + 50),
+                        title: `${titles.infinite || last.title} (${nextTarget})`
+                    });
+                }
+            }
+
+            let shownLocked = false;
+            for (let i = 0; i < allSteps.length; i++) {
+                const st = allSteps[i];
+                const isUnlocked = cur >= st.target;
+                if (isUnlocked || !shownLocked) {
+                    list.push({
+                        id: `${baseId}_${st.target}`,
+                        cat,
+                        rarity: st.rarity,
+                        xp: st.xp,
+                        icon,
+                        title: st.title,
+                        desc: formatDesc(st.target),
+                        cur,
+                        target: st.target
+                    });
+                    if (!isUnlocked) shownLocked = true;
+                }
+            }
+        };
+
+        // 1. Прочитані твори (нескінченний ланцюжок)
+        addChain({
+            baseId: 'read',
+            cat: 'reading',
+            icon: 'ph-book-open',
+            cur: m.totalRead,
+            autoStep: 100,
+            titles: { infinite: 'Легенда читання' },
+            formatDesc: t => `Прочитати ${t} ${t === 1 ? 'твір' : (t < 5 ? 'твори' : 'творів')}`,
+            steps: [
+                { target: 1, rarity: 'common', xp: 25, title: 'Перша сторінка' },
+                { target: 10, rarity: 'common', xp: 40, title: 'Десятка в кишені' },
+                { target: 25, rarity: 'rare', xp: 60, title: 'Чверть сотні' },
+                { target: 50, rarity: 'epic', xp: 100, title: 'Півсотні історій' },
+                { target: 100, rarity: 'legendary', xp: 200, title: 'Перша сотка' },
+                { target: 150, rarity: 'legendary', xp: 250, title: 'Книжковий титан' },
+                { target: 250, rarity: 'legendary', xp: 300, title: 'Чверть тисячі' }
+            ]
+        });
+
+        // 2. Розмір бібліотеки (нескінченний ланцюжок)
+        addChain({
+            baseId: 'own',
+            cat: 'collection',
+            icon: 'ph-stack',
+            cur: m.totalOwned,
+            autoStep: 100,
+            titles: { infinite: 'Мега-архів' },
+            formatDesc: t => `Зібрати ${t} творів у бібліотеці`,
+            steps: [
+                { target: 10, rarity: 'common', xp: 25, title: 'Стартовий набір' },
+                { target: 25, rarity: 'common', xp: 35, title: 'Перша полиця' },
+                { target: 50, rarity: 'rare', xp: 55, title: 'Півсотні на полиці' },
+                { target: 75, rarity: 'rare', xp: 70, title: 'Домашній архів' },
+                { target: 100, rarity: 'epic', xp: 120, title: 'Клуб сотні' },
+                { target: 150, rarity: 'legendary', xp: 180, title: 'Хранитель бібліотеки' },
+                { target: 250, rarity: 'legendary', xp: 260, title: 'Власна книгарня' }
+            ]
+        });
+
+        // 3. Закриті серії на 100%
+        addChain({
+            baseId: 'series',
+            cat: 'collection',
+            icon: 'ph-seal-check',
+            cur: m.completedSeries,
+            autoStep: 5,
+            titles: { infinite: 'Володар серій' },
+            formatDesc: t => `Закрити ${t} ${t === 1 ? 'серію' : (t < 5 ? 'серії' : 'серій')} на 100%`,
+            steps: [
+                { target: 1, rarity: 'rare', xp: 60, title: 'Зібрано на 100%' },
+                { target: 3, rarity: 'rare', xp: 85, title: 'Мисливець за фіналами' },
+                { target: 5, rarity: 'epic', xp: 120, title: 'Перфекціоніст серій' },
+                { target: 10, rarity: 'legendary', xp: 200, title: 'Завершувач світів' }
+            ]
+        });
+
+        // 4. Вартість паперової колекції
+        addChain({
+            baseId: 'budget',
+            cat: 'collection',
+            icon: 'ph-coins',
+            cur: m.totalBudget,
+            autoStep: 25000,
+            titles: { infinite: 'Скарбниця паперу' },
+            formatDesc: t => `Вартість паперової колекції від ${t.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} грн`,
+            steps: [
+                { target: 5000, rarity: 'common', xp: 40, title: 'Перший капітал' },
+                { target: 10000, rarity: 'rare', xp: 75, title: 'Інвестиція в папір' },
+                { target: 25000, rarity: 'epic', xp: 140, title: 'Золота полиця' },
+                { target: 50000, rarity: 'legendary', xp: 240, title: 'Бібліотечний магнат' }
+            ]
+        });
+
+        // 5. Унікальні автори
+        addChain({
+            baseId: 'authors',
+            cat: 'collection',
+            icon: 'ph-users-three',
+            cur: m.uniqueAuthors,
+            autoStep: 25,
+            titles: { infinite: 'Всесвіт авторів' },
+            formatDesc: t => `Зібрати твори ${t}+ різних авторів`,
+            steps: [
+                { target: 5, rarity: 'common', xp: 25, title: 'Знайомство' },
+                { target: 15, rarity: 'common', xp: 45, title: 'Різні голоси' },
+                { target: 30, rarity: 'rare', xp: 75, title: 'Широкий кругозір' },
+                { target: 50, rarity: 'epic', xp: 130, title: 'Енциклопедист' }
+            ]
+        });
+
+        // 6. Твори одного автора
+        addChain({
+            baseId: 'fan_author',
+            cat: 'collection',
+            icon: 'ph-heart',
+            cur: m.maxSingleAuthor,
+            autoStep: 10,
+            titles: { infinite: 'Головний фанат' },
+            formatDesc: t => `Мати ${t}+ творів одного автора`,
+            steps: [
+                { target: 5, rarity: 'rare', xp: 55, title: 'Відданий фанат' },
+                { target: 10, rarity: 'epic', xp: 95, title: 'Повне зібрання' },
+                { target: 20, rarity: 'legendary', xp: 170, title: 'Амбасадор автора' }
+            ]
+        });
+
+        // 7. Відгуки та критика
+        addChain({
+            baseId: 'critic',
+            cat: 'activity',
+            icon: 'ph-pen-nib',
+            cur: m.reviewsCount,
+            autoStep: 25,
+            titles: { infinite: 'Метр рецензій' },
+            formatDesc: t => `Написати ${t}+ відгуків`,
+            steps: [
+                { target: 1, rarity: 'common', xp: 20, title: 'Перша думка' },
+                { target: 5, rarity: 'common', xp: 35, title: 'Перші рецензії' },
+                { target: 20, rarity: 'epic', xp: 100, title: 'Критик' },
+                { target: 50, rarity: 'legendary', xp: 200, title: 'Головний редактор' }
+            ]
+        });
+
+        // 8. Цитати та нотатки
+        addChain({
+            baseId: 'quotes',
+            cat: 'activity',
+            icon: 'ph-quotes',
+            cur: m.totalQuotesAndNotes,
+            autoStep: 25,
+            titles: { infinite: 'Хранитель слів' },
+            formatDesc: t => `Зберегти ${t}+ цитат або нотаток`,
+            steps: [
+                { target: 1, rarity: 'common', xp: 20, title: 'Перша закладка' },
+                { target: 10, rarity: 'rare', xp: 55, title: 'Збирач мудрості' },
+                { target: 25, rarity: 'epic', xp: 100, title: 'Цитоманія' },
+                { target: 50, rarity: 'legendary', xp: 180, title: 'Літописець' }
+            ]
+        });
+
+        // 9. Оцінки 5★
+        addChain({
+            baseId: 'five_stars',
+            cat: 'activity',
+            icon: 'ph-star',
+            cur: m.fiveStars,
+            autoStep: 25,
+            titles: { infinite: 'Мисливець за 5★' },
+            formatDesc: t => `Поставити ${t}+ оцінок 5★`,
+            steps: [
+                { target: 5, rarity: 'common', xp: 30, title: 'Перші фаворити' },
+                { target: 10, rarity: 'rare', xp: 55, title: 'Поціновувач шедеврів' },
+                { target: 25, rarity: 'epic', xp: 110, title: 'Золотий фонд' },
+                { target: 50, rarity: 'legendary', xp: 200, title: 'Колекція ідеалів' }
+            ]
+        });
+
+        // 10. Стрік днів поспіль
+        addChain({
+            baseId: 'streak',
+            cat: 'activity',
+            icon: 'ph-flame',
+            cur: m.bestStreak,
+            autoStep: 30,
+            titles: { infinite: 'Нестримний ритм' },
+            formatDesc: t => `Серія читання ${t} днів поспіль`,
+            steps: [
+                { target: 3, rarity: 'common', xp: 35, title: 'Увійшов у ритм' },
+                { target: 7, rarity: 'epic', xp: 110, title: 'Тиждень без пауз' },
+                { target: 14, rarity: 'epic', xp: 160, title: 'Залізна звичка' },
+                { target: 30, rarity: 'legendary', xp: 260, title: 'Місяць у книгах' }
+            ]
+        });
+
+        // 11. Темп за тиждень
+        addChain({
+            baseId: 'marathon',
+            cat: 'activity',
+            icon: 'ph-lightning',
+            cur: m.maxInWeek,
+            autoStep: 10,
+            titles: { infinite: 'Гіперчитач' },
+            formatDesc: t => `Прочитати ${t}+ творів за 7 днів`,
+            steps: [
+                { target: 5, rarity: 'rare', xp: 65, title: 'Марафонець' },
+                { target: 10, rarity: 'epic', xp: 120, title: 'Турбо-тиждень' },
+                { target: 20, rarity: 'legendary', xp: 220, title: 'Швидкість світла' }
+            ]
+        });
+
+        // 12. Темп за один день
+        addChain({
+            baseId: 'sprint',
+            cat: 'activity',
+            icon: 'ph-rocket-launch',
+            cur: m.maxInOneDay,
+            autoStep: 5,
+            titles: { infinite: 'Денний рекорд' },
+            formatDesc: t => `Завершити ${t}+ творів в один день`,
+            steps: [
+                { target: 3, rarity: 'epic', xp: 90, title: 'Залпом за день' },
+                { target: 5, rarity: 'legendary', xp: 160, title: 'Не відірватися' }
+            ]
+        });
+
+        // 13. Веб-формат та «В планах»
+        addChain({
+            baseId: 'web',
+            cat: 'reading',
+            icon: 'ph-device-mobile',
+            cur: m.webCount,
+            autoStep: 25,
+            titles: { infinite: 'Кіберчитач' },
+            formatDesc: t => `Мати ${t}+ веб-творів у бібліотеці`,
+            steps: [
+                { target: 10, rarity: 'common', xp: 35, title: 'Цифровий формат' },
+                { target: 25, rarity: 'rare', xp: 70, title: 'Цифровий архів' },
+                { target: 50, rarity: 'epic', xp: 120, title: 'Онлайн-бібліотека' }
+            ]
+        });
+
+        addChain({
+            baseId: 'wishlist',
+            cat: 'collection',
+            icon: 'ph-list-heart',
+            cur: m.totalPlanned,
+            autoStep: 25,
+            titles: { infinite: 'Нескінченний вішліст' },
+            formatDesc: t => `Додати ${t}+ творів у «В планах»`,
+            steps: [
+                { target: 10, rarity: 'common', xp: 20, title: 'Список бажань' },
+                { target: 25, rarity: 'common', xp: 35, title: 'Апетит росте' },
+                { target: 50, rarity: 'rare', xp: 65, title: 'Планів на роки' }
+            ]
+        });
+
+        // Окремі унікальні бейджі
+        list.push(
             { id: 'polymath', cat: 'reading', rarity: 'rare', xp: 50, icon: 'ph-compass', title: 'Універсальний читач', desc: 'Мати твори 3+ різних типів (книги, манґа, комікси...)', cur: m.uniqueTypes, target: 3 },
+            { id: 'strict_judge', cat: 'activity', rarity: 'common', xp: 30, icon: 'ph-scales', title: 'Суворий суддя', desc: 'Поставити оцінку ≤ 2.5★', cur: m.lowRated, target: 1 }
+        );
 
-            // Колекція
-            { id: 'own_25', cat: 'collection', rarity: 'common', xp: 30, icon: 'ph-stack', title: 'Перша полиця', desc: 'Зібрати 25 творів у бібліотеці', cur: m.totalOwned, target: 25 },
-            { id: 'own_75', cat: 'collection', rarity: 'rare', xp: 65, icon: 'ph-archive-box', title: 'Домашній архів', desc: 'Зібрати 75 творів у бібліотеці', cur: m.totalOwned, target: 75 },
-            { id: 'own_150', cat: 'collection', rarity: 'legendary', xp: 180, icon: 'ph-buildings', title: 'Хранитель бібліотеки', desc: 'Зібрати 150 творів у бібліотеці', cur: m.totalOwned, target: 150 },
-            { id: 'series_1', cat: 'collection', rarity: 'rare', xp: 60, icon: 'ph-check-circle', title: 'Зібрано на 100%', desc: 'Закрити хоча б одну серію повністю', cur: m.completedSeries, target: 1 },
-            { id: 'series_5', cat: 'collection', rarity: 'epic', xp: 120, icon: 'ph-seal-check', title: 'Перфекціоніст серій', desc: 'Закрити 5 серій на 100%', cur: m.completedSeries, target: 5 },
-            { id: 'fan_author', cat: 'collection', rarity: 'rare', xp: 55, icon: 'ph-heart', title: 'Відданий фанат', desc: 'Мати 5+ творів одного автора', cur: m.maxSingleAuthor, target: 5 },
-            { id: 'authors_15', cat: 'collection', rarity: 'common', xp: 40, icon: 'ph-users-three', title: 'Різні голоси', desc: 'Зібрати твори 15+ різних авторів', cur: m.uniqueAuthors, target: 15 },
-            { id: 'wishlist_20', cat: 'collection', rarity: 'common', xp: 25, icon: 'ph-list-heart', title: 'Апетит росте', desc: 'Додати 20+ творів у «В планах»', cur: m.totalPlanned, target: 20 },
-            { id: 'budget_10k', cat: 'collection', rarity: 'epic', xp: 100, icon: 'ph-coins', title: 'Інвестиція в папір', desc: 'Вартість паперової колекції від 10 000 грн', cur: m.totalBudget, target: 10000 },
-            { id: 'budget_25k', cat: 'collection', rarity: 'legendary', xp: 180, icon: 'ph-gem', title: 'Золота полиця', desc: 'Вартість паперової колекції від 25 000 грн', cur: m.totalBudget, target: 25000 },
-
-            // Темп, оцінки, критика й цитати
-            { id: 'marathon_5', cat: 'activity', rarity: 'rare', xp: 65, icon: 'ph-lightning', title: 'Марафонець', desc: 'Прочитати 5+ творів за 7 днів', cur: m.maxInWeek, target: 5 },
-            { id: 'sprint_3', cat: 'activity', rarity: 'epic', xp: 90, icon: 'ph-rocket-launch', title: 'Залпом за день', desc: 'Завершити 3+ твори в один день', cur: m.maxInOneDay, target: 3 },
-            { id: 'streak_3', cat: 'activity', rarity: 'common', xp: 35, icon: 'ph-fire', title: 'Увійшов у ритм', desc: 'Серія читання 3 дні поспіль', cur: m.bestStreak, target: 3 },
-            { id: 'streak_7', cat: 'activity', rarity: 'epic', xp: 110, icon: 'ph-flame', title: 'Тиждень без пауз', desc: 'Серія читання 7 днів поспіль', cur: m.bestStreak, target: 7 },
-            { id: 'critic_5', cat: 'activity', rarity: 'common', xp: 35, icon: 'ph-pen-nib', title: 'Перші рецензії', desc: 'Написати 5+ відгуків', cur: m.reviewsCount, target: 5 },
-            { id: 'critic_20', cat: 'activity', rarity: 'epic', xp: 100, icon: 'ph-newspaper', title: 'Критик', desc: 'Написати 20+ відгуків', cur: m.reviewsCount, target: 20 },
-            { id: 'five_stars_10', cat: 'activity', rarity: 'rare', xp: 55, icon: 'ph-star', title: 'Поціновувач шедеврів', desc: 'Поставити 10+ оцінок 5★', cur: m.fiveStars, target: 10 },
-            { id: 'strict_judge', cat: 'activity', rarity: 'common', xp: 30, icon: 'ph-scales', title: 'Суворий суддя', desc: 'Поставити оцінку ≤ 2.5★', cur: m.lowRated, target: 1 },
-            { id: 'quotes_10', cat: 'activity', rarity: 'rare', xp: 55, icon: 'ph-quotes', title: 'Збирач мудрості', desc: 'Зберегти 10+ цитат або нотаток', cur: m.totalQuotesAndNotes, target: 10 }
-        ];
+        return list;
     }
-
     function achGetSeenSet() {
         try {
             const raw = localStorage.getItem(ACH_SEEN_KEY);
