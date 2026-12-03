@@ -9217,11 +9217,11 @@
             .from('reading_items')
             .select('*')
             .eq('status', status);
-
-        if (!navigator.onLine && typeof offlineHydrateIfNeeded === 'function') {
-            await offlineHydrateIfNeeded();
-            return;
-        }        
+        
+        if (typeof offlineHydrateIfNeeded === 'function') {
+            const loadedFromCache = await offlineHydrateIfNeeded(true);
+            if (loadedFromCache) return;
+        }   
         if (error) return grid.innerHTML = '<p style="text-align:center; grid-column: 1 / -1; color: red;">Помилка БД.</p>';
         
         loadedItems = (data || []).sort((a, b) => 
@@ -20348,14 +20348,19 @@
         banner.classList.add('visible');
     }
 
-    async function offlineHydrateIfNeeded() {
-        if (navigator.onLine) {
+    async function offlineHydrateIfNeeded(force = false) {
+        if (!force && navigator.onLine) {
             offlineUpdateBanner(false);
-            return;
+            return false;
         }
 
         const cached = await offlineCacheLoad();
-        offlineUpdateBanner(true, cached?.savedAt || null);
+        if (!cached || !Array.isArray(cached.items) || cached.items.length === 0) {
+            offlineUpdateBanner(true, null);
+            return false;
+        }
+
+        offlineUpdateBanner(true, cached.savedAt || null);
 
         if (!cached || !Array.isArray(cached.items) || cached.items.length === 0) return;
 
@@ -20385,6 +20390,8 @@
         if (typeof renderReadingHeatmap === 'function') renderReadingHeatmap(cached.items);
         if (typeof renderQuotesVault === 'function') renderQuotesVault(cached.items);
         if (typeof evaluateAndRenderAchievements === 'function') evaluateAndRenderAchievements(cached.items);
+
+        return true;
     }
 
     window.addEventListener('offline', () => {
