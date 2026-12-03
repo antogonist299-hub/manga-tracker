@@ -7510,9 +7510,86 @@
             gap: 8px;
             margin-top: 4px;
         }
+
+        /* Офлайн-банер для книгарень */
+        .offline-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 2600;
+            background: rgba(24, 24, 24, 0.96);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(245, 185, 66, 0.4);
+            padding: 8px 14px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-white);
+            box-sizing: border-box;
+        }
+
+        .offline-banner.visible {
+            display: flex;
+        }
+
+        .offline-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .offline-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f5b942;
+            flex-shrink: 0;
+        }
+
+        .offline-banner-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .offline-banner-text strong {
+            color: #f5b942;
+        }
+
+        .offline-retry-btn {
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid #383838;
+            background: #242424;
+            color: var(--text-white);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .offline-retry-btn:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
+    <!-- Банер офлайн-режиму -->
+    <div id="offlineBanner" class="offline-banner">
+        <div class="offline-banner-left">
+            <span class="offline-dot"></span>
+            <span id="offlineBannerText" class="offline-banner-text">
+                <strong>Офлайн-режим</strong> • Показано локальний кеш
+            </span>
+        </div>
+        <button type="button" class="offline-retry-btn" onclick="location.reload()">Оновити</button>
+    </div>
 
 <div class="app-container">
     <div id="authScreen">
@@ -10422,6 +10499,7 @@
         renderReadingHeatmap(data);
         renderQuotesVault(data);
         evaluateAndRenderAchievements(data);
+        offlineCacheSave(data, typeof allSeries !== 'undefined' ? allSeries : []);
     }
 
     let profileTopItems = [];
@@ -20168,6 +20246,154 @@
         }
         rsUpdateTimerUI(book);
     }
+
+    // --- Офлайн-кеш для книгарень (IndexedDB + Service Worker) ---
+    const OFFLINE_DB_NAME = 'polychka_offline_db';
+    const OFFLINE_STORE = 'snapshots';
+    const OFFLINE_KEY = 'library_v1';
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+    }
+
+    function offlineOpenDb() {
+        return new Promise((resolve, reject) => {
+            if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+            const req = indexedDB.open(OFFLINE_DB_NAME, 1);
+            req.onupgradeneeded = () => {
+                const db = req.result;
+                if (!db.objectStoreNames.contains(OFFLINE_STORE)) {
+                    db.createObjectStore(OFFLINE_STORE);
+                }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function offlineCacheSave(items, series = []) {
+        if (!Array.isArray(items) || items.length === 0) return;
+        const payload = {
+            items,
+            series: Array.isArray(series) ? series : [],
+            savedAt: Date.now()
+        };
+
+        try {
+            const db = await offlineOpenDb();
+            await new Promise((resolve, reject) => {
+                const tx = db.transaction(OFFLINE_STORE, 'readwrite');
+                tx.objectStore(OFFLINE_STORE).put(payload, OFFLINE_KEY);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        } catch (e) {
+            // Резервний варіант у localStorage (без важких полів, якщо раптом IndexedDB недоступний)
+            try {
+                localStorage.setItem(OFFLINE_KEY, JSON.stringify(payload));
+            } catch (err) {}
+        }
+    }
+
+    async function offlineCacheLoad() {
+        try {
+            const db = await offlineOpenDb();
+            const data = await new Promise((resolve, reject) => {
+                const tx = db.transaction(OFFLINE_STORE, 'readonly');
+                const req = tx.objectStore(OFFLINE_STORE).get(OFFLINE_KEY);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+            if (data) return data;
+        } catch (e) {}
+
+        try {
+            const raw = localStorage.getItem(OFFLINE_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function offlineUpdateBanner(isOffline, savedAt = null) {
+        const banner = document.getElementById('offlineBanner');
+        const textEl = document.getElementById('offlineBannerText');
+        if (!banner) return;
+
+        if (!isOffline) {
+            banner.classList.remove('visible');
+            return;
+        }
+
+        let timeStr = '';
+        if (savedAt) {
+            const d = new Date(savedAt);
+            const datePart = d.toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit' });
+            const timePart = d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+            timeStr = ` • Кеш від ${datePart} ${timePart}`;
+        }
+
+        if (textEl) {
+            textEl.innerHTML = `<strong>Офлайн-режим</strong>${timeStr}`;
+        }
+        banner.classList.add('visible');
+    }
+
+    async function offlineHydrateIfNeeded() {
+        if (navigator.onLine) {
+            offlineUpdateBanner(false);
+            return;
+        }
+
+        const cached = await offlineCacheLoad();
+        offlineUpdateBanner(true, cached?.savedAt || null);
+
+        if (!cached || !Array.isArray(cached.items) || cached.items.length === 0) return;
+
+        // Підставляємо кешовані дані в глобальні змінні трекера
+        if (typeof loadedItems !== 'undefined') {
+            loadedItems = cached.items;
+        }
+        if (typeof diaryAllItems !== 'undefined') {
+            diaryAllItems = cached.items;
+        }
+        if (typeof allSeries !== 'undefined' && Array.isArray(cached.series) && cached.series.length > 0) {
+            allSeries = cached.series;
+        }
+
+        // Ховаємо екран входу, якщо він показався через відсутність мережі, і відкриваємо трекер
+        const authScreen = document.getElementById('authScreen');
+        const trackerScreen = document.getElementById('trackerScreen');
+        const headerSection = document.getElementById('headerSection');
+        if (authScreen) authScreen.style.display = 'none';
+        if (headerSection) headerSection.style.display = '';
+        if (trackerScreen) trackerScreen.style.display = '';
+
+        // Перемальовуємо список книг та модулі Кабінету з кешу
+        if (typeof renderItems === 'function') renderItems(cached.items);
+        else if (typeof filterAndRender === 'function') filterAndRender();
+
+        if (typeof renderReadingHeatmap === 'function') renderReadingHeatmap(cached.items);
+        if (typeof renderQuotesVault === 'function') renderQuotesVault(cached.items);
+        if (typeof evaluateAndRenderAchievements === 'function') evaluateAndRenderAchievements(cached.items);
+    }
+
+    window.addEventListener('offline', () => {
+        offlineHydrateIfNeeded();
+    });
+
+    window.addEventListener('online', () => {
+        offlineUpdateBanner(false);
+    });
+
+    // Автоматична перевірка при старті сторінки
+    window.addEventListener('load', () => {
+        if (!navigator.onLine) {
+            offlineHydrateIfNeeded();
+        }
+    });
 </script>
 </body>
 </html>
