@@ -7511,6 +7511,199 @@
             margin-top: 4px;
         }
 
+        /* Видавництво та мова на сторінці книги */
+        .pub-detail-row {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        .pub-detail-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .pub-detail-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pub-detail-input {
+            width: 100%;
+            background: #171717 !important;
+            border: 1px solid #2b2b2b !important;
+            border-radius: 10px !important;
+            color: var(--text-white) !important;
+            font-size: 13px !important;
+            padding: 8px 10px !important;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.15s;
+        }
+
+        .pub-detail-input:focus {
+            border-color: var(--accent-green) !important;
+        }
+
+        /* Віджет рейтингу видавництв і мов у Кабінеті */
+        .pub-widget-card {
+            background: #1a1a1a;
+            border: 1px solid #282828;
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .pub-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pub-seg-group {
+            display: inline-flex;
+            background: #121212;
+            border: 1px solid #262626;
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .pub-seg-btn {
+            padding: 5px 10px;
+            border-radius: 7px;
+            border: none;
+            background: transparent;
+            color: var(--text-gray);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .pub-seg-btn.active {
+            background: rgba(107, 208, 38, 0.16);
+            color: var(--accent-green);
+        }
+
+        .pub-rank-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .pub-rank-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .pub-rank-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .pub-rank-name {
+            color: var(--text-white);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .pub-rank-num {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background: #232323;
+            color: var(--text-gray);
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pub-rank-item:nth-child(1) .pub-rank-num {
+            background: rgba(245, 185, 66, 0.2);
+            color: #f5b942;
+        }
+
+        .pub-rank-item:nth-child(2) .pub-rank-num {
+            background: rgba(203, 213, 225, 0.18);
+            color: #cbd5e1;
+        }
+
+        .pub-rank-item:nth-child(3) .pub-rank-num {
+            background: rgba(217, 119, 6, 0.2);
+            color: #f59e0b;
+        }
+
+        .pub-rank-meta {
+            font-size: 12px;
+            color: var(--text-gray);
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-rank-meta strong {
+            color: var(--text-white);
+        }
+
+        .pub-bar-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: #242424;
+            overflow: hidden;
+        }
+
+        .pub-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #4e9e1a, #7de333);
+            transition: width 0.3s ease;
+        }
+
+        .pub-show-more-btn {
+            align-self: flex-start;
+            background: none;
+            border: none;
+            color: var(--accent-green);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 0 0;
+            cursor: pointer;
+        }
+
+        .pub-show-more-btn:hover {
+            text-decoration: underline;
+        }
+
     </style>
 </head>
 <body onclick="closeAllMenus()">
@@ -7780,6 +7973,31 @@
                    <div id="achLevelBannerWrap"></div>
                    <div id="achPreviewGrid" class="ach-preview-grid"></div>
                </div>
+
+               <!-- Рейтинг видавництв та мов -->
+               <div class="pub-widget-card" id="publishersWidgetCard">
+                   <div class="quotes-widget-head">
+                       <div class="quotes-widget-title-wrap">
+                           <i class="ph-fill ph-buildings" style="color: var(--accent-green); font-size: 18px;"></i>
+                           <h3 class="quotes-widget-title">Видавництва та мови</h3>
+                           <span id="pubWidgetBadge" class="quotes-count-badge">0</span>
+                       </div>
+                   </div>
+                   
+                   <div class="pub-controls-row">
+                       <div class="pub-seg-group">
+                           <button type="button" class="pub-seg-btn active" data-pub-tab="publisher" onclick="setPubWidgetTab('publisher')">Видавництва</button>
+                           <button type="button" class="pub-seg-btn" data-pub-tab="language" onclick="setPubWidgetTab('language')">Мови</button>
+                       </div>
+                       <div class="pub-seg-group">
+                           <button type="button" class="pub-seg-btn active" data-pub-fmt="all" onclick="setPubWidgetFormat('all')">Усі</button>
+                           <button type="button" class="pub-seg-btn" data-pub-fmt="paper" onclick="setPubWidgetFormat('paper')">Папір</button>
+                           <button type="button" class="pub-seg-btn" data-pub-fmt="web" onclick="setPubWidgetFormat('web')">Веб</button>
+                       </div>
+                   </div>
+                   
+                   <div id="pubRankList" class="pub-rank-list"></div>
+               </div>
                
                <!-- Міні-блок «Зараз читаю» -->
                <div class="analytics-card" id="profileReadingSection">
@@ -8048,6 +8266,28 @@
                             <i class="ph ph-clock-counter-clockwise"></i> Історія сесій
                         </button>
                         <div id="rsHistoryList" class="rs-history-list"></div>
+                    </div>
+
+                    <!-- Видавництво / Платформа та Мова -->
+                    <div class="pub-detail-row" id="detailPublisherLangRow">
+                        <div class="pub-detail-field">
+                            <label class="pub-detail-label" for="detailPublisherInput">
+                                <i class="ph ph-buildings"></i> Видавництво / Платформа
+                            </label>
+                            <input type="text" id="detailPublisherInput" class="pub-detail-input"
+                                list="pubSuggestionsList" placeholder="Nasha Idea, Vivat, Webtoon..."
+                                onchange="saveDetailPublisherLang()">
+                        </div>
+                        <div class="pub-detail-field">
+                            <label class="pub-detail-label" for="detailLanguageInput">
+                                <i class="ph ph-translate"></i> Мова
+                            </label>
+                            <input type="text" id="detailLanguageInput" class="pub-detail-input"
+                                list="langSuggestionsList" placeholder="Українська, Англійська..."
+                                onchange="saveDetailPublisherLang()">
+                        </div>
+                        <datalist id="pubSuggestionsList"></datalist>
+                        <datalist id="langSuggestionsList"></datalist>
                     </div>
 
                     <div class="detail-row" id="detailFinishedRow" style="display: none;">
@@ -9606,6 +9846,7 @@
         renderDetailShelves(book);
         renderDetailFormatPills(book.format || 'paper');
         renderDetailPriceField(book);
+        renderDetailPublisherLang(book);
         const finRow = document.getElementById('detailFinishedRow');
         const finInput = document.getElementById('detailFinishedAt');
         if (finRow) finRow.style.display = book.status === 'read' ? 'flex' : 'none';
@@ -10424,6 +10665,7 @@
         renderReadingHeatmap(data);
         renderQuotesVault(data);
         evaluateAndRenderAchievements(data);
+        renderPublishersWidget(data);
     }
 
     let profileTopItems = [];
@@ -20169,6 +20411,206 @@
             if (cached) cached.reading_sessions = sessions;
         }
         rsUpdateTimerUI(book);
+    }
+
+    // --- Видавництва та мови видання ---
+    const PUB_DEFAULT_SUGGESTIONS = [
+        'Nasha Idea', "MAL'OPUS", 'Vovkulaka', 'Vivat', 'КСД',
+        'Видавництво Старого Лева', 'Лабораторія', 'Рідна мова',
+        'А-БА-БА-ГА-ЛА-МА-ГА', 'Фабула', 'BookChef', 'Видавництво',
+        'MangaDex', 'Webtoon', 'MANGA Plus', 'Самвидав'
+    ];
+
+    const LANG_DEFAULT_SUGGESTIONS = [
+        'Українська', 'Англійська', 'Японська', 'Польська', 'Корейська', 'Німецька', 'Французька'
+    ];
+
+    let pubWidgetState = {
+        items: [],
+        tab: 'publisher',   // 'publisher' | 'language'
+        format: 'all',      // 'all' | 'paper' | 'web'
+        expanded: false
+    };
+
+    function pubEscapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function pubRefreshDatalists() {
+        const pubList = document.getElementById('pubSuggestionsList');
+        const langList = document.getElementById('langSuggestionsList');
+        const source = (typeof loadedItems !== 'undefined' && Array.isArray(loadedItems)) ? loadedItems : [];
+
+        if (pubList) {
+            const set = new Set(PUB_DEFAULT_SUGGESTIONS);
+            source.forEach(i => {
+                const v = String(i.publisher || '').trim();
+                if (v) set.add(v);
+            });
+            pubList.innerHTML = Array.from(set)
+                .map(v => `<option value="${pubEscapeHtml(v)}"></option>`)
+                .join('');
+        }
+
+        if (langList) {
+            const set = new Set(LANG_DEFAULT_SUGGESTIONS);
+            source.forEach(i => {
+                const v = String(i.language || '').trim();
+                if (v) set.add(v);
+            });
+            langList.innerHTML = Array.from(set)
+                .map(v => `<option value="${pubEscapeHtml(v)}"></option>`)
+                .join('');
+        }
+    }
+
+    function renderDetailPublisherLang(book) {
+        if (!book) return;
+        pubRefreshDatalists();
+        const pubInput = document.getElementById('detailPublisherInput');
+        const langInput = document.getElementById('detailLanguageInput');
+        if (pubInput) pubInput.value = book.publisher || '';
+        if (langInput) langInput.value = book.language || '';
+    }
+
+    async function saveDetailPublisherLang() {
+        const book = loadedItems.find(b => String(b.id) === String(currentBookId));
+        if (!book) return;
+
+        const pubInput = document.getElementById('detailPublisherInput');
+        const langInput = document.getElementById('detailLanguageInput');
+        const publisher = pubInput ? pubInput.value.trim() : (book.publisher || '');
+        const language = langInput ? langInput.value.trim() : (book.language || '');
+
+        if (publisher === (book.publisher || '') && language === (book.language || '')) return;
+
+        const { error } = await supaClient
+            .from('reading_items')
+            .update({ publisher, language })
+            .eq('id', book.id);
+
+        if (error) {
+            alert('Помилка збереження видавництва/мови: ' + error.message);
+            return;
+        }
+
+        book.publisher = publisher;
+        book.language = language;
+
+        if (typeof diaryAllItems !== 'undefined' && Array.isArray(diaryAllItems)) {
+            const cached = diaryAllItems.find(b => String(b.id) === String(book.id));
+            if (cached) {
+                cached.publisher = publisher;
+                cached.language = language;
+            }
+            renderPublishersWidget(diaryAllItems);
+        } else {
+            renderPublishersWidget(loadedItems);
+        }
+
+        pubRefreshDatalists();
+    }
+
+    function setPubWidgetTab(tab) {
+        pubWidgetState.tab = tab;
+        pubWidgetState.expanded = false;
+        document.querySelectorAll('[data-pub-tab]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.pubTab === tab);
+        });
+        renderPublishersWidget(pubWidgetState.items);
+    }
+
+    function setPubWidgetFormat(fmt) {
+        pubWidgetState.format = fmt;
+        pubWidgetState.expanded = false;
+        document.querySelectorAll('[data-pub-fmt]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.pubFmt === fmt);
+        });
+        renderPublishersWidget(pubWidgetState.items);
+    }
+
+    function togglePubWidgetExpand() {
+        pubWidgetState.expanded = !pubWidgetState.expanded;
+        renderPublishersWidget(pubWidgetState.items);
+    }
+
+    function renderPublishersWidget(items) {
+        if (Array.isArray(items)) pubWidgetState.items = items;
+        const listEl = document.getElementById('pubRankList');
+        const badgeEl = document.getElementById('pubWidgetBadge');
+        if (!listEl) return;
+
+        // Беремо твори з колекції (окрім «В планах»)
+        let pool = pubWidgetState.items.filter(i => i.status !== 'planned');
+        if (pubWidgetState.format === 'paper') {
+            pool = pool.filter(i => (i.format || 'paper') !== 'web');
+        } else if (pubWidgetState.format === 'web') {
+            pool = pool.filter(i => (i.format || 'paper') === 'web');
+        }
+
+        const field = pubWidgetState.tab === 'language' ? 'language' : 'publisher';
+        const counts = new Map();
+        const displayNames = new Map();
+        let filledTotal = 0;
+
+        pool.forEach(item => {
+            const raw = String(item[field] || '').trim();
+            if (!raw) return;
+            const key = raw.toLowerCase();
+            counts.set(key, (counts.get(key) || 0) + 1);
+            if (!displayNames.has(key)) displayNames.set(key, raw);
+            filledTotal += 1;
+        });
+
+        const sorted = Array.from(counts.entries())
+            .map(([key, count]) => ({ name: displayNames.get(key), count }))
+            .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'uk'));
+
+        if (badgeEl) badgeEl.innerText = String(sorted.length);
+
+        if (sorted.length === 0) {
+            const hint = pubWidgetState.tab === 'language'
+                ? 'Вкажи мову на сторінці будь-якого твору — тут зʼявиться статистика мов твоєї бібліотеки.'
+                : 'Вкажи видавництво або платформу на сторінці твору — тут зʼявиться рейтинг твоїх полиць.';
+            listEl.innerHTML = `<p style="color: var(--text-gray); font-size: 13px; margin: 4px 0 0;">${hint}</p>`;
+            return;
+        }
+
+        const maxCount = sorted[0].count;
+        const limit = pubWidgetState.expanded ? sorted.length : 6;
+        const visible = sorted.slice(0, limit);
+
+        let html = visible.map((row, idx) => {
+            const barPct = Math.max(6, Math.round((row.count / maxCount) * 100));
+            const sharePct = filledTotal > 0 ? Math.round((row.count / filledTotal) * 100) : 0;
+            return `
+                <div class="pub-rank-item">
+                    <div class="pub-rank-top">
+                        <span class="pub-rank-name">
+                            <span class="pub-rank-num">${idx + 1}</span>
+                            ${pubEscapeHtml(row.name)}
+                        </span>
+                        <span class="pub-rank-meta"><strong>${row.count}</strong> • ${sharePct}%</span>
+                    </div>
+                    <div class="pub-bar-track">
+                        <div class="pub-bar-fill" style="width: ${barPct}%;"></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        if (sorted.length > 6) {
+            const btnLabel = pubWidgetState.expanded
+                ? 'Згорнути'
+                : `Показати всі (${sorted.length})`;
+            html += `<button type="button" class="pub-show-more-btn" onclick="togglePubWidgetExpand()">${btnLabel}</button>`;
+        }
+
+        listEl.innerHTML = html;
     }
 </script>
 </body>
