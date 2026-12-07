@@ -7938,6 +7938,27 @@
             box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
             box-sizing: border-box;
         }
+
+        /* Бейдж перечитувань (×2, ×3) на обкладинці в сітці бібліотеки */
+        .rr-cover-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 4;
+            padding: 3px 7px;
+            border-radius: 8px;
+            background: rgba(14, 14, 16, 0.86);
+            border: 1px solid rgba(107, 208, 38, 0.65);
+            color: var(--accent-green);
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: 0.2px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
@@ -9598,6 +9619,7 @@
             <div class="card-image-wrapper">
                 <div class="bulk-checkbox"><i class="ph-bold ph-check"></i></div>
                 <img src="${item.cover_url || 'https://via.placeholder.com/150'}" alt="Обкладинка" loading="lazy">
+                ${rrGetCoverBadgeHtml(item)}
                 ${progressHtml}
                 ${item.format === 'web' ? '<span class="web-format-badge"><i class="ph ph-globe"></i> Веб</span>' : ''}
                 <button type="button" class="options-btn" onclick="toggleMenu(event, 'menu-${item.id}')"><i class="ph ph-dots-three"></i></button>
@@ -9613,7 +9635,7 @@
         </div>
         `;
     }
-
+    
     function toggleMenu(event, menuId) {
         event.stopPropagation(); 
         closeAllMenus(); 
@@ -21072,6 +21094,13 @@
         }
 
         renderDetailRereads(book);
+    }
+    
+    function rrGetCoverBadgeHtml(book) {
+        if (!book || typeof rrGetTotalReads !== 'function') return '';
+        const total = rrGetTotalReads(book);
+        if (total < 2) return '';
+        return `<span class="rr-cover-badge">×${total}</span>`;
     }
 </script>
 </body>
