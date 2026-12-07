@@ -7806,6 +7806,138 @@
             line-height: 1.3 !important;
             margin-top: 2px !important;
         }
+
+        /* Трекер перечитувань (Re-reads) */
+        .rr-box {
+            width: 100%;
+            background: #171717;
+            border: 1px solid #282828;
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+
+        .rr-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .rr-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rr-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .rr-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(107, 208, 38, 0.16);
+            border: 1px solid rgba(107, 208, 38, 0.45);
+            color: var(--accent-green);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .rr-btn {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(107, 208, 38, 0.4);
+            background: rgba(107, 208, 38, 0.12);
+            color: var(--accent-green);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s ease;
+        }
+
+        .rr-btn:hover {
+            background: rgba(107, 208, 38, 0.22);
+        }
+
+        .rr-dates-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-top: 8px;
+            border-top: 1px solid #252525;
+        }
+
+        .rr-date-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #121212;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .rr-date-row strong {
+            color: var(--text-white);
+        }
+
+        .rr-del-btn {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            padding: 2px 4px;
+            font-size: 13px;
+        }
+
+        .rr-del-btn:hover {
+            color: #ff6b6b;
+        }
+
+        /* Модалка додавання перечитування */
+        .rr-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 2275;
+            box-sizing: border-box;
+        }
+
+        .rr-modal-box {
+            width: 100%;
+            max-width: 360px;
+            background: #181818;
+            border: 1px solid #2e2e2e;
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+            box-sizing: border-box;
+        }
     </style>
 </head>
 <body onclick="closeAllMenus()">
@@ -8398,6 +8530,21 @@
                             <input type="date" id="detailFinishedAt" class="modal-input diary-date-input" onchange="updateBookFinishedDate(this.value)">
                             <button type="button" class="detail-date-today-btn" onclick="setBookFinishedToday()">Сьогодні</button>
                         </div>
+                    </div>
+
+                    <!-- Трекер перечитувань (Re-reads) -->
+                    <div id="detailRereadBox" class="rr-box">
+                        <div class="rr-head">
+                            <div class="rr-title-wrap">
+                                <i class="ph-fill ph-arrows-clockwise" style="color: var(--accent-green); font-size: 16px;"></i>
+                                <span class="rr-title">Перечитування</span>
+                                <span id="rrCountBadge" class="rr-badge" style="display: none;">×2</span>
+                            </div>
+                            <button type="button" class="rr-btn" onclick="openRereadModal()">
+                                <i class="ph ph-plus"></i> Перечитати ще раз
+                            </button>
+                        </div>
+                        <div id="rrDatesList" class="rr-dates-list" style="display: none;"></div>
                     </div>
 
                     <div class="detail-row" style="flex-direction: row; align-items: center; justify-content: space-between; margin-top: 10px;">
@@ -9249,6 +9396,29 @@
             </div>
         </div>
     </div>
+
+    <!-- Модалка: Додати перечитування -->
+    <div id="rrModalOverlay" class="rr-modal-overlay" onclick="closeRereadModal()">
+        <div class="rr-modal-box" onclick="event.stopPropagation()">
+            <div class="rs-modal-title">
+                <i class="ph-fill ph-arrows-clockwise" style="color: var(--accent-green);"></i>
+                <span>Нове перечитування</span>
+            </div>
+            <p style="margin: 0; font-size: 12px; color: var(--text-gray); line-height: 1.4;">
+                Обери дату завершення повторного прочитання — вона автоматично врахується в Щоденнику, Річній цілі та Підсумках.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label for="rrDateInput" style="font-size: 12px; color: var(--text-gray); font-weight: 600;">
+                    Дата прочитання
+                </label>
+                <input type="date" id="rrDateInput" class="rs-page-input">
+            </div>
+            <div class="rs-modal-actions">
+                <button type="button" class="rs-btn" onclick="closeRereadModal()">Скасувати</button>
+                <button type="button" id="rrSaveBtn" class="rs-btn start" onclick="saveNewReread()">Зберегти</button>
+            </div>
+        </div>
+    </div>
     
 <script>
     // ВСТАВ СВОЇ ДАНІ ТУТ:
@@ -9949,6 +10119,7 @@
         renderDetailFormatPills(book.format || 'paper');
         renderDetailPriceField(book);
         renderDetailPublisherLang(book);
+        renderDetailRereads(book);
         const finRow = document.getElementById('detailFinishedRow');
         const finInput = document.getElementById('detailFinishedAt');
         if (finRow) finRow.style.display = book.status === 'read' ? 'flex' : 'none';
@@ -10087,6 +10258,7 @@
         if (finInput && newStatus === 'read') {
             finInput.value = (book && book.finished_at) ? book.finished_at : '';
         }
+        renderDetailRereads(book);
     }
 
     async function updateBookRating(event, starIndex) {
@@ -11039,8 +11211,11 @@
     function renderGoalUI() {
         const currentYear = new Date().getFullYear();
         const goalTarget = cachedYearlyGoals[String(currentYear)] || 30;
+        const analyticsItems = typeof rrExpandItemsForAnalytics === 'function'
+            ? rrExpandItemsForAnalytics(diaryAllItems)
+            : diaryAllItems;
 
-        const finishedThisYear = diaryAllItems.filter(item => {
+        const finishedThisYear = analyticsItems.filter(item => {
             if (item.status !== 'read' || !item.finished_at) return false;
             return String(item.finished_at).startsWith(String(currentYear));
         }).length;
@@ -11127,7 +11302,11 @@
         const monthsWrap = document.getElementById('diaryMonthsWrap');
         if (!tabsWrap || !monthsWrap) return;
 
-        const datedItems = diaryAllItems.filter(i => i.status === 'read' && i.finished_at);
+        const analyticsItems = typeof rrExpandItemsForAnalytics === 'function'
+            ? rrExpandItemsForAnalytics(diaryAllItems)
+            : diaryAllItems;
+
+        const datedItems = analyticsItems.filter(i => i.status === 'read' && i.finished_at);
         const currentYear = new Date().getFullYear();
 
         const yearSet = new Set([currentYear]);
@@ -11178,6 +11357,9 @@
             const rowsHtml = entries.map(({ item, day }) => {
                 const cover = item.cover_url || item.image_url || '';
                 const safeTitle = (item.title || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const rereadTag = item._isReread
+                    ? ` <span style="color: var(--accent-green); font-size: 11px; font-weight: 700;">(×${item._readNumber})</span>`
+                    : '';
                 const ratingHtml = parseFloat(item.rating) > 0
                     ? `<div class="diary-rating">★ ${item.rating}</div>`
                     : '';
@@ -11190,7 +11372,7 @@
                             : `<div class="diary-cover"></div>`
                         }
                         <div class="diary-info">
-                            <div class="diary-title">${safeTitle}</div>
+                            <div class="diary-title">${safeTitle}${rereadTag}</div>
                             <div class="diary-type">${item.item_type || ''}</div>
                         </div>
                         ${ratingHtml}
@@ -12575,8 +12757,12 @@
     }
 
     async function ensureWrappedLibrary() {
+        const expand = (arr) => (typeof rrExpandItemsForAnalytics === 'function'
+            ? rrExpandItemsForAnalytics(arr || [])
+            : (arr || []));
+
         if (typeof diaryAllItems !== 'undefined' && Array.isArray(diaryAllItems) && diaryAllItems.length > 0) {
-            wrappedLibrary = diaryAllItems;
+            wrappedLibrary = expand(diaryAllItems);
             return;
         }
         const { data: { session } } = await supaClient.auth.getSession();
@@ -12585,7 +12771,7 @@
             .from('reading_items')
             .select('*')
             .eq('user_id', session.user.id);
-        wrappedLibrary = data || [];
+        wrappedLibrary = expand(data || []);
     }
 
     function getWrappedPeriods(mode) {
@@ -17307,7 +17493,7 @@
     }
 
     function renderReadingHeatmap(items) {
-        heatmapItemsCache = Array.isArray(items) ? items : [];
+        heatmapItemsCache = Array.isArray(items) ? rrExpandItemsForAnalytics(items) : [];
         const yearsSet = new Set([new Date().getFullYear()]);
 
         heatmapItemsCache.forEach(item => {
@@ -20713,6 +20899,179 @@
         }
 
         listEl.innerHTML = html;
+    }
+
+    // --- Трекер перечитувань (Re-reads) ---
+    function rrGetDates(book) {
+        if (!book) return [];
+        let raw = book.reread_dates;
+        if (typeof raw === 'string') {
+            try { raw = JSON.parse(raw); } catch (e) { raw = []; }
+        }
+        if (!Array.isArray(raw)) return [];
+        return raw.filter(d => typeof d === 'string' && d.trim().length >= 8);
+    }
+
+    function rrGetTotalReads(book) {
+        if (!book) return 0;
+        const base = book.status === 'read' ? 1 : 0;
+        return base + rrGetDates(book).length;
+    }
+
+    // Розгортає масив книг для Щоденника, Річної цілі, Heatmap та Підсумків
+    function rrExpandItemsForAnalytics(items) {
+        if (!Array.isArray(items)) return [];
+        const expanded = [];
+        items.forEach(item => {
+            expanded.push(item);
+            const rereads = rrGetDates(item);
+            rereads.forEach((dateStr, idx) => {
+                expanded.push({
+                    ...item,
+                    status: 'read',
+                    finished_at: dateStr,
+                    _isReread: true,
+                    _readNumber: idx + 2
+                });
+            });
+        });
+        return expanded;
+    }
+
+    function rrFormatDateUk(dateStr) {
+        if (!dateStr) return 'дата не вказана';
+        const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return dateStr;
+        return `${m[3]}.${m[2]}.${m[1]}`;
+    }
+
+    function renderDetailRereads(book) {
+        const box = document.getElementById('detailRereadBox');
+        const badge = document.getElementById('rrCountBadge');
+        const listEl = document.getElementById('rrDatesList');
+        if (!box || !book) return;
+
+        const rereads = rrGetDates(book);
+        const shouldShow = book.status === 'read' || rereads.length > 0;
+        box.style.display = shouldShow ? 'flex' : 'none';
+        if (!shouldShow) return;
+
+        const total = rrGetTotalReads(book);
+        if (badge) {
+            if (total >= 2) {
+                badge.innerText = `×${total}`;
+                badge.style.display = 'inline-flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        if (listEl) {
+            if (rereads.length === 0) {
+                listEl.style.display = 'none';
+                listEl.innerHTML = '';
+            } else {
+                listEl.style.display = 'flex';
+                const rows = [];
+
+                // 1-ше прочитання (основне finished_at)
+                rows.push(`
+                    <div class="rr-date-row">
+                        <span>1-ше прочитання • <strong>${rrFormatDateUk(book.finished_at)}</strong></span>
+                        <span style="font-size: 11px; opacity: 0.6;">основне</span>
+                    </div>
+                `);
+
+                // Повторні прочитання
+                rereads.forEach((d, idx) => {
+                    rows.push(`
+                        <div class="rr-date-row">
+                            <span>${idx + 2}-ге прочитання • <strong>${rrFormatDateUk(d)}</strong></span>
+                            <button type="button" class="rr-del-btn" onclick="deleteRereadDate(${idx})" title="Видалити дату">
+                                <i class="ph ph-trash"></i>
+                            </button>
+                        </div>
+                    `);
+                });
+
+                listEl.innerHTML = rows.join('');
+            }
+        }
+    }
+
+    function openRereadModal() {
+        const input = document.getElementById('rrDateInput');
+        if (input) {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            input.value = `${y}-${m}-${d}`;
+        }
+        const overlay = document.getElementById('rrModalOverlay');
+        if (overlay) overlay.style.display = 'flex';
+    }
+
+    function closeRereadModal() {
+        const overlay = document.getElementById('rrModalOverlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+
+    async function saveNewReread() {
+        const book = loadedItems.find(b => String(b.id) === String(currentBookId));
+        const input = document.getElementById('rrDateInput');
+        const btn = document.getElementById('rrSaveBtn');
+        if (!book || !input || !input.value) return;
+
+        const newDate = input.value;
+        const updated = [...rrGetDates(book), newDate].sort();
+
+        if (btn) { btn.disabled = true; btn.innerText = 'Збереження...'; }
+
+        const { error } = await supaClient
+            .from('reading_items')
+            .update({ reread_dates: updated })
+            .eq('id', book.id);
+
+        if (btn) { btn.disabled = false; btn.innerText = 'Зберегти'; }
+
+        if (error) {
+            alert('Помилка збереження перечитування: ' + error.message);
+            return;
+        }
+
+        book.reread_dates = updated;
+        if (typeof diaryAllItems !== 'undefined' && Array.isArray(diaryAllItems)) {
+            const cached = diaryAllItems.find(b => String(b.id) === String(book.id));
+            if (cached) cached.reread_dates = updated;
+        }
+
+        closeRereadModal();
+        renderDetailRereads(book);
+    }
+
+    async function deleteRereadDate(index) {
+        const book = loadedItems.find(b => String(b.id) === String(currentBookId));
+        if (!book) return;
+
+        const updated = rrGetDates(book).slice();
+        if (index < 0 || index >= updated.length) return;
+        updated.splice(index, 1);
+
+        const { error } = await supaClient
+            .from('reading_items')
+            .update({ reread_dates: updated })
+            .eq('id', book.id);
+
+        if (error) return;
+
+        book.reread_dates = updated;
+        if (typeof diaryAllItems !== 'undefined' && Array.isArray(diaryAllItems)) {
+            const cached = diaryAllItems.find(b => String(b.id) === String(book.id));
+            if (cached) cached.reread_dates = updated;
+        }
+
+        renderDetailRereads(book);
     }
 </script>
 </body>
