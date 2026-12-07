@@ -7943,9 +7943,12 @@
         .rr-cover-badge {
             position: absolute;
             top: 8px;
-            right: auto;
             left: 8px;
-            z-index: 6;
+            right: auto;
+            bottom: auto;
+            width: max-content;
+            max-width: calc(100% - 16px);
+            z-index: 4;
             padding: 3px 7px;
             border-radius: 8px;
             background: rgba(14, 14, 16, 0.86);
@@ -7959,6 +7962,12 @@
             -webkit-backdrop-filter: blur(4px);
             pointer-events: none;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+        }
+
+        /* На картці серії ставимо під бейджем "2 т.", який займає верхній лівий кут */
+        .card.is-series .rr-cover-badge {
+            top: 40px;
+            left: 8px;
         }
     </style>
 </head>
@@ -21105,13 +21114,12 @@
         return `<span class="rr-cover-badge">×${total}</span>`;
     }
 
-    function rrGetSeriesCoverBadgeHtml(seriesItems) {
-        if (!Array.isArray(seriesItems) || typeof rrGetTotalReads !== 'function') return '';
-        const totalReads = seriesItems.reduce((sum, item) => sum + rrGetTotalReads(item), 0);
-        const readVolumesCount = seriesItems.filter(item => item.status === 'read').length;
-        const extraReads = totalReads - readVolumesCount;
-        if (extraReads < 1) return '';
-        return `<span class="rr-cover-badge" style="top: auto; bottom: 8px; right: 8px;">×${totalReads}</span>`;
+    ffunction rrGetSeriesCoverBadgeHtml(seriesItems) {
+        if (!Array.isArray(seriesItems) || seriesItems.length === 0 || typeof rrGetTotalReads !== 'function') return '';
+        const readsPerVolume = seriesItems.map(item => rrGetTotalReads(item));
+        const minReads = Math.min(...readsPerVolume);
+        if (minReads < 2) return '';
+        return `<span class="rr-cover-badge">×${minReads}</span>`;
     }
 </script>
 </body>
