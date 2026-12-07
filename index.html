@@ -9940,12 +9940,13 @@
         currentSeriesVolumes = volumes;
 
         const grid = document.getElementById('seriesVolumesGrid');
-
+        
         const volumesHtml = volumes.map(item => `
         <div class="card ${isBulkItemSelected(item.id) ? 'bulk-selected' : ''}" data-item-id="${item.id}" onclick="handleCardClick('${item.id}')">
             <div class="card-image-wrapper">
                 <div class="bulk-checkbox"><i class="ph-bold ph-check"></i></div>
                 <img src="${item.cover_url || 'https://via.placeholder.com/150'}" alt="Обкладинка" loading="lazy">
+                ${rrGetCoverBadgeHtml(item)}
                 <span class="vol-status-badge">${statusLabels[item.status] || ''}</span>
                 ${item.format === 'web' ? '<span class="web-format-badge"><i class="ph ph-globe"></i> Веб</span>' : ''}
                 <button type="button" class="options-btn" onclick="toggleMenu(event, 'smenu-${item.id}')"><i class="ph ph-dots-three"></i></button>
