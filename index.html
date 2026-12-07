@@ -9701,6 +9701,7 @@
                 <div class="bulk-checkbox"><i class="ph-bold ph-check"></i></div>
                 <span class="series-badge"><i class="ph-fill ph-books"></i> ${totalText}</span>
                 <img src="${firstItem.cover_url || 'https://via.placeholder.com/150'}" alt="Обкладинка" loading="lazy">
+                ${rrGetSeriesCoverBadgeHtml(items)}
                 ${items.length > 0 && items.every(v => v.format === 'web') ? '<span class="web-format-badge"><i class="ph ph-globe"></i> Веб</span>' : ''}
             </div>
             <div class="card-type">${firstItem.item_type} • СЕРІЯ</div>
@@ -21102,6 +21103,15 @@
         const total = rrGetTotalReads(book);
         if (total < 2) return '';
         return `<span class="rr-cover-badge">×${total}</span>`;
+    }
+
+    function rrGetSeriesCoverBadgeHtml(seriesItems) {
+        if (!Array.isArray(seriesItems) || typeof rrGetTotalReads !== 'function') return '';
+        const totalReads = seriesItems.reduce((sum, item) => sum + rrGetTotalReads(item), 0);
+        const readVolumesCount = seriesItems.filter(item => item.status === 'read').length;
+        const extraReads = totalReads - readVolumesCount;
+        if (extraReads < 1) return '';
+        return `<span class="rr-cover-badge" style="top: auto; bottom: 8px; right: 8px;">×${totalReads}</span>`;
     }
 </script>
 </body>
