@@ -21114,7 +21114,7 @@
         return `<span class="rr-cover-badge">×${total}</span>`;
     }
 
-    ffunction rrGetSeriesCoverBadgeHtml(seriesItems) {
+    function rrGetSeriesCoverBadgeHtml(seriesItems) {
         if (!Array.isArray(seriesItems) || seriesItems.length === 0 || typeof rrGetTotalReads !== 'function') return '';
         const readsPerVolume = seriesItems.map(item => rrGetTotalReads(item));
         const minReads = Math.min(...readsPerVolume);
