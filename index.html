@@ -377,8 +377,34 @@
         }
         
         /* Модальні вікна */
-        .modal-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 200; display: none; flex-direction: column; justify-content: flex-end; }
-        .modal-content { background-color: var(--bg-card); width: 100%; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 16px 24px 32px; display: flex; flex-direction: column; gap: 20px; animation: slideUp 0.3s ease-out; }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            width: 100%;
+            max-height: 92dvh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 16px 24px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: slideUp 0.3s ease-out;
+        }
         @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
         
         #deleteModalOverlay .modal-content { justify-content: center; align-items: center; padding: 32px; gap: 24px; border-radius: 16px; width: 80%; margin: auto; margin-bottom: auto; animation: scaleUp 0.2s ease-out; }
